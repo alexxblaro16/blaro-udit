@@ -2,7 +2,7 @@
 VARIANT ?= aula
 SUDO ?= sudo
 
-.PHONY: ayuda arte paquetes iso iso-robot repo pruebas persistencia limpiar
+.PHONY: ayuda arte paquetes iso iso-robot repo pruebas persistencia documentos limpiar
 
 ayuda:
 	@echo "make arte          genera las imágenes de la identidad visual (artwork/build)"
@@ -11,6 +11,7 @@ ayuda:
 	@echo "make repo          genera el repositorio APT firmado (apt/public)"
 	@echo "make pruebas       pruebas estáticas del repositorio"
 	@echo "make persistencia  crea persistence.dat para Ventoy (TAM=4096 MB)"
+	@echo "make documentos    PDF de los entregables (out/entregables; WSL + Edge)"
 	@echo "make limpiar       borra out/ y el directorio de trabajo"
 
 arte:
@@ -33,6 +34,9 @@ pruebas:
 
 persistencia:
 	$(SUDO) tools/crear-persistencia.sh $(or $(TAM),4096) out/persistence.dat
+
+documentos:
+	tools/docs-pdf.sh
 
 limpiar:
 	rm -rf out
