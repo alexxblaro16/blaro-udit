@@ -1,0 +1,90 @@
+Startup finished in 47.771s (kernel) + 2min 40.722s (userspace) = 3min 28.494s 
+graphical.target reached after 1min 33.669s in userspace.
+1min 7.565s ldconfig.service
+1min 6.928s casper-md5check.service
+    20.342s dev-sr0.device
+    18.551s console-setup.service
+     9.500s NetworkManager.service
+     7.325s keyboard-setup.service
+     7.220s dev-loop0.device
+     4.879s plymouth-start.service
+     3.467s systemd-tmpfiles-setup.service
+     3.168s systemd-binfmt.service
+     2.904s udisks2.service
+     2.451s systemd-journal-catalog-update.service
+     1.888s dev-hugepages.mount
+     1.851s sys-kernel-tracing.mount
+     1.831s dev-mqueue.mount
+     1.830s user@104.service
+     1.822s sys-kernel-debug.mount
+     1.790s finalrd.service
+     1.679s systemd-journald.service
+     1.558s systemd-sysctl.service
+     1.438s polkit.service
+     1.399s systemd-udev-trigger.service
+     1.364s kmod-static-nodes.service
+     1.301s systemd-tmpfiles-setup-dev-early.service
+     1.267s plymouth-read-write.service
+     1.162s modprobe@configfs.service
+     1.146s systemd-modules-load.service
+     1.131s e2scrub_reap.service
+     1.121s dbus.service
+     1.112s systemd-logind.service
+The time when unit became active or started is printed after the "@" character.
+The time the unit took to start is printed after the "+" character.
+
+graphical.target @1min 33.669s
+└─multi-user.target @1min 33.669s
+  └─getty.target @1min 33.668s
+    └─getty@tty1.service @1min 33.641s
+      └─system-getty.slice @1min 33.483s
+        └─setvtrgb.service @1min 33.180s +244ms
+          └─plymouth-quit-wait.service @1min 32.319s +795ms
+            └─systemd-user-sessions.service @1min 31.872s +323ms
+              └─network.target @1min 31.692s
+                └─NetworkManager.service @1min 22.186s +9.500s
+                  └─dbus.service @1min 20.740s +1.121s
+                    └─basic.target @1min 20.726s
+                      └─sockets.target @1min 20.725s
+                        └─uuidd.socket @1min 20.724s
+                          └─sysinit.target @1min 20.683s
+                            └─systemd-update-done.service @1min 20.491s +191ms
+                              └─ldconfig.service @12.863s +1min 7.565s
+                                └─local-fs.target @11.890s
+                                  └─run-user-104.mount @1min 55.591s
+                                    └─local-fs-pre.target @11.525s
+               total       usado       libre  compartido   búf/caché  disponible
+Mem:            3892         474         783          28        2874        3418
+Inter:             0           0           0
+==FALLOS==
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+==OSREL==
+PRETTY_NAME="Blaro-UDIT 0.1.0"
+NAME="Blaro-UDIT"
+VERSION_ID="0.1.0"
+VERSION="0.1.0 (arranque)"
+VERSION_CODENAME=noble
+ID=blaro-udit
+ID_LIKE="ubuntu debian"
+HOME_URL="https://github.com/alexxblaro16/blaro-udit"
+SUPPORT_URL="https://github.com/alexxblaro16/blaro-udit/issues"
+BUG_REPORT_URL="https://github.com/alexxblaro16/blaro-udit/issues"
+UBUNTU_CODENAME=noble
+LOGO=blaro-udit
+==LSB==
+No LSB modules are available.
+Distributor ID:	Blaro-UDIT
+Description:	Blaro-UDIT 0.1.0
+Release:	0.1.0
+Codename:	noble
+==KERNEL==
+Linux blaro-udit 7.0.0-44-generic #44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+==ROS==
+jazzy
+==DISCO==
+S.ficheros     Tamaño Usados  Disp Uso% Montado en
+/cow             2,0G    20M  1,9G   1% /
+1,7G	/cdrom/casper/filesystem.squashfs
+==FIN==

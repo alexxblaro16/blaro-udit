@@ -19,8 +19,19 @@ fi
 
 RAM=$(free -m | awk '/^Mem:/{print $3}')
 DISCO=$(df -BM --output=used / | tail -1 | tr -dc 0-9)
-ARRANQUE=$(systemd-analyze 2>/dev/null | grep -oP '= \K[0-9.]+(?=s)' | head -1)
-[ -z "$ARRANQUE" ] && ARRANQUE=$(systemd-analyze 2>/dev/null | grep -oP '= \K.*' | head -1)
+# Total de "Startup finished in ... = 3min 28.494s" pasado a segundos
+# (systemd usa "min" y "s", y "ms" si es muy corto)
+ARRANQUE=$(systemd-analyze 2>/dev/null | head -1 | sed -n 's/.*= //p' | awk '{
+  t = 0
+  for (i = 1; i <= NF; i++) {
+    v = $i
+    if (v ~ /min$/) { sub(/min$/, "", v); t += v * 60 }
+    else if (v ~ /ms$/) { sub(/ms$/, "", v); t += v / 1000 }
+    else if (v ~ /s$/) { sub(/s$/, "", v); t += v }
+  }
+  printf "%.1f", t
+}')
+[ -z "$ARRANQUE" ] && ARRANQUE="NA"
 NUCLEO=$(uname -r)
 PAQUETES=$(dpkg-query -f '.\n' -W 2>/dev/null | wc -l)
 OBJETIVO=$(systemctl get-default 2>/dev/null)
