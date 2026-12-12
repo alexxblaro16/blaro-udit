@@ -4,7 +4,7 @@
 #   2. Arduinos conectados por USB y respuesta por puerto serie (opcional: --serie)
 #   3. Audio: micrófono y altavoz visibles; síntesis de voz
 #   4. IA local: llama.cpp y, si está instalada, la voz neuronal
-# Uso: blaro-robot-check [--serie] [--rapido]
+# Uso: blaro-robot-check [--serie]
 set -uo pipefail
 
 OK=0; FALLO=0
@@ -12,9 +12,9 @@ bien() { printf '  \033[32m[ok]\033[0m %s\n' "$*"; OK=$((OK+1)); }
 mal()  { printf '  \033[31m[fallo]\033[0m %s\n' "$*"; FALLO=$((FALLO+1)); }
 info() { printf '  \033[36m[i]\033[0m %s\n' "$*"; }
 
-SERIE=0; RAPIDO=0
+SERIE=0
 for a in "$@"; do
-  case "$a" in --serie) SERIE=1;; --rapido) RAPIDO=1;; esac
+  case "$a" in --serie) SERIE=1;; esac
 done
 
 echo "== ROS 2"
