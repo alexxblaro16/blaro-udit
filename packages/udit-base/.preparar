@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Copia las pruebas del repositorio al paquete (las usa blaro-pruebas)
+set -euo pipefail
+mkdir -p "$1/usr/share/blaro-udit/pruebas"
+install -m755 "$RAIZ"/tests/metricas.sh "$RAIZ"/tests/sin-ubuntu.sh "$RAIZ"/tests/herramientas.sh "$1/usr/share/blaro-udit/pruebas/"

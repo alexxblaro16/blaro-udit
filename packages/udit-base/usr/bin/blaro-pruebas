@@ -1,0 +1,26 @@
+#!/bin/bash
+# blaro-pruebas: ejecuta todas las comprobaciones de Blaro-UDIT en este equipo.
+#   blaro-pruebas            muestra el resultado en pantalla
+#   blaro-pruebas serie      además lo copia al puerto serie /dev/ttyS0 (pruebas en máquina virtual)
+#   blaro-pruebas metricas   solo las métricas (RAM, disco, arranque)
+P=/usr/share/blaro-udit/pruebas
+salida() {
+  echo "===== BLARO-PRUEBAS $(date -Is) ====="
+  cat /etc/os-release | grep PRETTY_NAME
+  echo "----- systemd-analyze"; systemd-analyze 2>&1; systemd-analyze blame 2>&1 | head -25
+  echo "----- systemd-analyze critical-chain"; systemd-analyze critical-chain 2>&1 | head -30
+  echo "----- servicios con fallos"; systemctl --failed --no-legend 2>&1
+  if [ "${1:-}" != metricas ]; then
+    echo "----- sin-ubuntu"; bash $P/sin-ubuntu.sh 2>&1
+    echo "----- herramientas"; bash $P/herramientas.sh 2>&1
+    command -v blaro-robot-check >/dev/null && { echo "----- blaro-robot-check"; blaro-robot-check 2>&1; }
+  fi
+  echo "----- metricas"; ESPERA=0 bash $P/metricas.sh "$(hostname)" /tmp/metricas.csv 2>&1
+  echo "----- memoria"; free -m; echo "----- disco"; df -h / 2>&1
+  echo "===== FIN BLARO-PRUEBAS ====="
+}
+case "${1:-}" in
+  serie) salida | sed 's/\x1b\[[0-9;]*m//g' | sudo tee /dev/ttyS0 ;;
+  metricas) salida metricas ;;
+  *) salida ;;
+esac

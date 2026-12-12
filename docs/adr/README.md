@@ -11,3 +11,4 @@ Cada decisión importante se escribe aquí con su contexto, las alternativas y s
 | [0005](0005-repositorio-apt.md) | Repositorio APT con reprepro en GitHub Pages | Aceptada |
 | [0006](0006-ia-local.md) | IA local: llama.cpp, Vosk/Whisper, Piper, Chroma/FAISS | Aceptada |
 | [0007](0007-identidad-y-marca.md) | Identidad propia y retirada de la marca Ubuntu | Aceptada |
+| [0008](0008-instalador.md) | Instalador gráfico Calamares | Aceptada |
