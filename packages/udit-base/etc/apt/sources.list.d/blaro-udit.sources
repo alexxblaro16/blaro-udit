@@ -1,0 +1,6 @@
+# Repositorio de Blaro-UDIT: perfiles y actualizaciones de la distribución
+Types: deb
+URIs: https://alexxblaro16.github.io/blaro-udit/apt
+Suites: noble
+Components: main
+Signed-By: /usr/share/keyrings/blaro-udit.gpg

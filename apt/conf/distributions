@@ -1,0 +1,9 @@
+Origin: Blaro-UDIT
+Label: Blaro-UDIT
+Suite: noble
+Codename: noble
+Version: 24.04
+Architectures: amd64 arm64
+Components: main
+Description: Repositorio de Blaro-UDIT (UDIT · ROBITA-LAB): perfiles y herramientas
+SignWith: @CLAVE@

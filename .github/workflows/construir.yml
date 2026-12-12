@@ -1,0 +1,89 @@
+# Integración continua de Blaro-UDIT
+#  - En cada cambio y pull request: pruebas estáticas y construcción de los paquetes.
+#  - En main: además, publica el repositorio APT en GitHub Pages.
+#  - En cada etiqueta vX.Y.Z (o a mano): construye las ISO y las publica en Releases.
+name: Construir
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      iso:
+        description: "¿Construir también las ISO?"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  paquetes:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Herramientas
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y dpkg-dev reprepro librsvg2-bin imagemagick fonts-dejavu-core grub-common shellcheck
+      - name: Pruebas estáticas
+        run: tests/estaticas.sh
+      - name: Paquetes .deb
+        run: packages/build.sh out/debs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paquetes
+          path: out/debs/*.deb
+      - name: Repositorio APT firmado
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
+        env:
+          APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
+          GNUPGHOME: /tmp/gnupg
+        run: |
+          # Se parte del repositorio ya publicado para conservar las versiones anteriores
+          git fetch origin gh-pages --depth 1 && git worktree add /tmp/pages origin/gh-pages || mkdir -p /tmp/pages
+          apt/publicar.sh out/debs /tmp/pages-nuevo/apt
+          [ -d /tmp/pages/apt/db ] && cp -rn /tmp/pages/apt/pool/. /tmp/pages-nuevo/apt/pool/ || true
+          cp README.md /tmp/pages-nuevo/README.md
+      - name: Publicar en GitHub Pages
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: /tmp/pages-nuevo
+          keep_files: true
+
+  iso:
+    if: startsWith(github.ref, 'refs/tags/') || inputs.iso
+    needs: paquetes
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        variante: [aula, robot]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Liberar espacio en el disco del ejecutor
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL && df -h /
+      - name: Herramientas
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin grub-common \
+            mtools dosfstools dpkg-dev librsvg2-bin imagemagick fonts-dejavu-core
+      - name: ISO ${{ matrix.variante }}
+        run: sudo VARIANT=${{ matrix.variante }} WORK_DIR=/mnt/blaro OUT_DIR=$PWD/out build/build-iso.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iso-${{ matrix.variante }}
+          path: out/*.sha256
+      - name: Publicar en Releases
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            out/*.iso
+            out/*.sha256
+            out/*.manifest
