@@ -1,0 +1,171 @@
+#!/bin/bash
+# blaro-instalar-texto · Instala Blaro-UDIT en un disco desde la sesión en vivo, sin escritorio.
+#
+# Es el instalador de la variante robot (que no lleva Calamares) y el que usan las
+# pruebas automáticas. Hace lo mismo que Calamares en modo "borrar el disco":
+# particiona, copia el sistema del USB, crea el usuario y deja el arranque listo.
+#
+# Uso (como root, desde la sesión en vivo):
+#   blaro-instalar-texto --disco /dev/sda --usuario alumno --equipo robot-01 [--clave X]
+#                        [--modo robot|aula] [--swap 2G] [--si]
+#   --si   no pide confirmación (para pruebas automáticas). ¡BORRA EL DISCO!
+set -euo pipefail
+
+SQUASH=/cdrom/casper/filesystem.squashfs
+DESTINO=/target
+DISCO="" USUARIO="" EQUIPO="" CLAVE="" MODO="" SWAP="2G" SI=0
+
+uso() { sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
+dice() { printf '\n\033[1;33m>> %s\033[0m\n' "$*"; }
+falla() { printf '\033[1;31mError: %s\033[0m\n' "$*" >&2; exit 1; }
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --disco) DISCO="$2"; shift 2 ;;
+    --usuario) USUARIO="$2"; shift 2 ;;
+    --equipo) EQUIPO="$2"; shift 2 ;;
+    --clave) CLAVE="$2"; shift 2 ;;
+    --modo) MODO="$2"; shift 2 ;;
+    --swap) SWAP="$2"; shift 2 ;;
+    --si) SI=1; shift ;;
+    -h|--help) uso 0 ;;
+    *) echo "Opción desconocida: $1"; uso 1 ;;
+  esac
+done
+
+# ---------------------------------------------------------------- comprobaciones
+[ "$(id -u)" -eq 0 ] || falla "hay que ejecutarlo como root (sudo $0 ...)"
+[ -f "$SQUASH" ] || falla "no encuentro $SQUASH: arranca desde el USB o la ISO de Blaro-UDIT"
+[ -n "$DISCO" ] && [ -b "$DISCO" ] || falla "indica un disco válido con --disco (discos: $(lsblk -dno NAME,SIZE,MODEL | tr '\n' ';'))"
+[[ "$USUARIO" =~ ^[a-z_][a-z0-9_-]{0,31}$ ]] || falla "nombre de usuario no válido (minúsculas, números, - y _)"
+[[ "$EQUIPO" =~ ^[a-zA-Z0-9][a-zA-Z0-9-]{0,62}$ ]] || falla "nombre de equipo no válido (letras, números y -)"
+# El disco no puede ser el propio USB del que se ha arrancado
+ORIGEN=$(findmnt -no SOURCE /cdrom 2>/dev/null | sed 's/[0-9]*$//; s/p$//' || true)
+[ -n "$ORIGEN" ] && [ "$(readlink -f "$ORIGEN")" = "$(readlink -f "$DISCO")" ] && falla "$DISCO es el USB desde el que has arrancado"
+if [ -z "$MODO" ]; then
+  [ "$(systemctl get-default 2>/dev/null)" = multi-user.target ] && MODO=robot || MODO=aula
+fi
+[ "$MODO" = robot ] || [ "$MODO" = aula ] || falla "--modo debe ser robot o aula"
+if [ -z "$CLAVE" ]; then
+  read -r -s -p "Contraseña para $USUARIO: " CLAVE; echo
+  read -r -s -p "Repítela: " CLAVE2; echo
+  [ "$CLAVE" = "$CLAVE2" ] || falla "las contraseñas no coinciden"
+fi
+[ -n "$CLAVE" ] || falla "la contraseña no puede estar vacía"
+
+if [ -d /sys/firmware/efi ]; then FIRMWARE=uefi; else FIRMWARE=bios; fi
+
+echo "Se va a instalar Blaro-UDIT en $DISCO ($(lsblk -dno SIZE,MODEL "$DISCO" | xargs))"
+echo "  usuario: $USUARIO · equipo: $EQUIPO · modo: $MODO · arranque: $FIRMWARE · swap: $SWAP"
+echo "  TODO LO QUE HAY EN $DISCO SE BORRARÁ."
+if [ "$SI" -ne 1 ]; then
+  read -r -p "Escribe BORRAR para seguir: " r
+  [ "$r" = BORRAR ] || falla "cancelado"
+fi
+
+INICIO=$(date +%s)
+limpiar() {
+  for m in run sys/firmware/efi/efivars sys proc dev/pts dev boot/efi; do
+    mountpoint -q "$DESTINO/$m" && umount -l "$DESTINO/$m" || true
+  done
+  mountpoint -q "$DESTINO" && umount -l "$DESTINO" || true
+}
+trap limpiar EXIT
+
+# ---------------------------------------------------------------- particiones
+dice "1/6 Particiones ($FIRMWARE, GPT)"
+limpiar
+swapoff -a 2>/dev/null || true
+wipefs -a -q "$DISCO"
+if [ "$FIRMWARE" = uefi ]; then
+  # Partición EFI de 512 MB + sistema
+  printf 'label: gpt\n,512M,U\n,,L\n' | sfdisk -q "$DISCO"
+else
+  # Partición de arranque de BIOS (1 MB, para GRUB en GPT) + sistema
+  printf 'label: gpt\n,1M,21686148-6449-6E6F-744E-656564454649\n,,L\n' | sfdisk -q "$DISCO"
+fi
+partprobe "$DISCO" 2>/dev/null || true
+udevadm settle
+case "$DISCO" in *[0-9]) P="${DISCO}p" ;; *) P="$DISCO" ;; esac
+RAIZ_PART="${P}2"
+
+mkfs.ext4 -q -F -L blaro-udit "$RAIZ_PART"
+mkdir -p "$DESTINO"
+mount "$RAIZ_PART" "$DESTINO"
+if [ "$FIRMWARE" = uefi ]; then
+  mkfs.vfat -F 32 -n EFI "${P}1" >/dev/null
+fi
+
+# ---------------------------------------------------------------- sistema
+dice "2/6 Copiando el sistema ($(du -h "$SQUASH" | cut -f1) comprimido)"
+unsquashfs -f -q -n -d "$DESTINO" "$SQUASH" >/dev/null
+if [ "$FIRMWARE" = uefi ]; then
+  mkdir -p "$DESTINO/boot/efi"
+  mount "${P}1" "$DESTINO/boot/efi"
+fi
+
+dice "3/6 fstab, swap y nombre del equipo"
+UUID_RAIZ=$(blkid -s UUID -o value "$RAIZ_PART")
+{
+  echo "# /etc/fstab de Blaro-UDIT (creado por blaro-instalar-texto)"
+  echo "UUID=$UUID_RAIZ  /  ext4  errors=remount-ro  0  1"
+  if [ "$FIRMWARE" = uefi ]; then echo "UUID=$(blkid -s UUID -o value "${P}1")  /boot/efi  vfat  umask=0077  0  1"; fi
+  if [ "$SWAP" != 0 ]; then echo "/swapfile  none  swap  sw  0  0"; fi
+} > "$DESTINO/etc/fstab"
+if [ "$SWAP" != 0 ]; then
+  fallocate -l "$SWAP" "$DESTINO/swapfile"
+  chmod 600 "$DESTINO/swapfile"
+  mkswap -q "$DESTINO/swapfile"
+fi
+echo "$EQUIPO" > "$DESTINO/etc/hostname"
+printf '127.0.0.1\tlocalhost\n127.0.1.1\t%s\n::1\tlocalhost ip6-localhost ip6-loopback\n' "$EQUIPO" > "$DESTINO/etc/hosts"
+
+for m in dev dev/pts proc sys run; do mount --bind "/$m" "$DESTINO/$m"; done
+[ -d /sys/firmware/efi/efivars ] && mount --bind /sys/firmware/efi/efivars "$DESTINO/sys/firmware/efi/efivars" || true
+enchroot() { chroot "$DESTINO" /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin LANG=es_ES.UTF-8 DEBIAN_FRONTEND=noninteractive "$@"; }
+
+# ---------------------------------------------------------------- usuario
+dice "4/6 Usuario $USUARIO"
+GRUPOS=sudo
+for g in adm dialout audio video plugdev netdev lpadmin wireshark render input; do
+  enchroot getent group "$g" >/dev/null && GRUPOS="$GRUPOS,$g"
+done
+enchroot useradd -m -s /bin/bash -G "$GRUPOS" "$USUARIO"
+printf '%s:%s\n' "$USUARIO" "$CLAVE" | enchroot chpasswd
+enchroot passwd -l root >/dev/null
+# Nuevo identificador de máquina (cada robot el suyo)
+rm -f "$DESTINO/etc/machine-id" "$DESTINO/var/lib/dbus/machine-id"
+enchroot systemd-machine-id-setup >/dev/null
+
+# ---------------------------------------------------------------- limpiar lo de la sesión en vivo
+dice "5/6 Quitando lo que solo sirve en vivo"
+enchroot apt-get purge -y -q casper calamares udit-instalador >/dev/null 2>&1 || true
+rm -f "$DESTINO/etc/casper.conf"
+if [ "$MODO" = robot ]; then
+  enchroot systemctl set-default multi-user.target >/dev/null
+else
+  enchroot systemctl set-default graphical.target >/dev/null
+fi
+enchroot systemctl enable ssh >/dev/null 2>&1 || true
+
+# ---------------------------------------------------------------- arranque
+dice "6/6 Initramfs y GRUB"
+enchroot update-initramfs -c -k all >/dev/null 2>&1 || enchroot update-initramfs -u -k all >/dev/null
+if [ "$FIRMWARE" = uefi ]; then
+  # Con Secure Boot, el GRUB firmado busca su configuración en EFI/ubuntu (ver ADR-0008).
+  # Además se copia a la ruta de respaldo EFI/BOOT/BOOTX64.EFI por si el firmware
+  # olvida la entrada (pasa en algunos mini PC y en VirtualBox).
+  enchroot grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=ubuntu \
+    --uefi-secure-boot --recheck >/dev/null
+  enchroot grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=ubuntu \
+    --uefi-secure-boot --removable --no-nvram >/dev/null
+else
+  enchroot grub-install --target=i386-pc --recheck "$DISCO" >/dev/null
+fi
+enchroot update-grub >/dev/null 2>&1
+grep -q "menuentry" "$DESTINO/boot/grub/grub.cfg" || falla "update-grub no ha generado entradas"
+sync
+
+FIN=$(date +%s)
+dice "Instalado en $(( (FIN-INICIO)/60 )) min $(( (FIN-INICIO)%60 )) s. Saca el USB y reinicia."
+echo "Entra con el usuario $USUARIO. Para comprobarlo todo: blaro-pruebas"

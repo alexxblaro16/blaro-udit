@@ -3,7 +3,7 @@
 # Las ejecuta la integración continua en cada cambio.
 set -uo pipefail
 RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
-cd "$RAIZ"
+cd "$RAIZ" || exit 1
 F=0
 ok()  { printf '  [ok] %s\n' "$*"; }
 mal() { printf '  [FALLO] %s\n' "$*"; F=$((F+1)); }

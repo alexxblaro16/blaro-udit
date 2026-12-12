@@ -6,6 +6,7 @@ RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 . "$RAIZ/config/build.conf"
 
 CHROOT="$WORK_DIR/chroot"
+# shellcheck disable=SC2034  # la usan build-iso.sh y los ganchos
 IMAGEN="$WORK_DIR/imagen"
 
 paso() { printf '\n\033[1;33m==> %s\033[0m  (%s)\n' "$*" "$(date +%H:%M:%S)"; }

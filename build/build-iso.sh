@@ -94,7 +94,7 @@ touch "$IMAGEN/.disk/base_installable"
 # --------------------------------------------------------------------------
 fi
 paso "5/6 Menú de arranque (GRUB) con el tema de UDIT y ROBITA-LAB"
-rm -rf "$IMAGEN/boot" "$IMAGEN/EFI"; mkdir -p "$IMAGEN/boot/grub" "$IMAGEN/EFI/boot"
+rm -rf "${IMAGEN:?}/boot" "${IMAGEN:?}/EFI"; mkdir -p "$IMAGEN/boot/grub" "$IMAGEN/EFI/boot"
 TEMA_ORIGEN="$CHROOT/usr/share/grub/themes/blaro-udit"
 mkdir -p "$IMAGEN/boot/grub/themes" "$IMAGEN/boot/grub/fonts"
 cp -r "$TEMA_ORIGEN" "$IMAGEN/boot/grub/themes/blaro-udit"
