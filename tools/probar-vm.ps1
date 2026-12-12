@@ -46,13 +46,16 @@ if ((VB list vms) -match [regex]::Escape("`"$Nombre`"")) {
 VB createvm --name $Nombre --ostype Ubuntu_64 --register | Out-Null
 VB modifyvm $Nombre --memory $MemoriaMB --cpus $Cpus --firmware $Firmware `
   --graphicscontroller vmsvga --vram 64 --audio-driver none --nic1 nat `
-  --boot1 dvd --boot2 disk --boot3 none --rtc-use-utc on --mouse usbtablet | Out-Null
+  --boot1 dvd --boot2 disk --boot3 none --rtc-use-utc on --mouse usbtablet `
+  --paravirtprovider kvm | Out-Null
+# Con Hyper-V activo (WSL2, Docker), VirtualBox va en modo NEM y la VM se congelaba con
+# mucho trabajo de disco (dpkg, unsquashfs): reloj paravirtualizado KVM y caché del anfitrión
 if ($Serie) {
   if (-not [IO.Path]::IsPathRooted($Serie)) { $Serie = Join-Path (Get-Location).Path $Serie }
   if (Test-Path $Serie) { Remove-Item $Serie }
   VB modifyvm $Nombre --uart1 0x3F8 4 --uartmode1 file $Serie | Out-Null
 }
-VB storagectl $Nombre --name SATA --add sata --controller IntelAhci --portcount 2 | Out-Null
+VB storagectl $Nombre --name SATA --add sata --controller IntelAhci --portcount 2 --hostiocache on | Out-Null
 VB storageattach $Nombre --storagectl SATA --port 0 --device 0 --type dvddrive --medium $Iso | Out-Null
 if ($Disco -gt 0) {
   $vdi = Join-Path ([Environment]::GetFolderPath("UserProfile")) "VirtualBox VMs\$Nombre\$Nombre.vdi"

@@ -38,3 +38,25 @@ Lo que más pesa en el arranque: `console-setup` 11,9 s, `NetworkManager` 10,0 s
 5. **Script de prueba**: una variable pisaba el nombre de la VM; tecleaba antes de que acabara el arranque; en el sistema instalado (teclado español) los símbolos salían cambiados.
 
 Los arreglos 2 a 4 entran en la siguiente ISO; queda repetir la prueba con ella.
+
+## Segunda ISO (17:34): initramfs con zstd y `MODULES=dep`
+
+Prueba automática completa, sin tocar nada a mano (`serie-instalada-efi-aula-zstd.txt`):
+
+| | Antes (gzip) | Con zstd y `MODULES=dep` |
+|---|---|---|
+| Núcleo + initramfs | 19,6 s | **15,7 s** |
+| Espacio de usuario (primer arranque) | 30,1 s | 35,1 s |
+| Total primer arranque | 49,7 s | 50,8 s |
+| RAM en reposo | 522 MB | 508 MB |
+| Disco | 7,0 GB | 6,95 GB |
+| Herramientas | 19 de 20 (fallo de la prueba de XFCE) | **20 de 20** |
+| `blaro-robot-check` | 10 bien | 10 bien |
+
+El núcleo arranca 4 s antes. El espacio de usuario varía de una medida a otra en la VM (console-setup 13,9 s, NetworkManager 13,0 s, el disco aparece a los 9,8 s): hay que medir el segundo arranque y en el mini PC para sacar conclusiones.
+
+Queda un logo de Ubuntu: `/usr/share/plymouth/ubuntu-logo.png` (de Plymouth). Añadido al borrado y a `blaro-sin-logos-ubuntu`.
+
+### La VM se congelaba (no era la distro)
+
+Tres intentos se congelaron en el paso 5 (dpkg leyendo su base de datos) con memoria de sobra. VirtualBox va en modo NEM sobre Hyper-V (lo tienen activo WSL2 y Docker): `HM: Attempting fall back to NEM: VT-x is not available` en `VBox.log`, y avisos `soft lockup` en la VM. Con la caché de disco del anfitrión (`--hostiocache on`) y el reloj paravirtualizado KVM (`--paravirtprovider kvm`) en `tools/probar-vm.ps1`, la prueba completa pasó a la primera.

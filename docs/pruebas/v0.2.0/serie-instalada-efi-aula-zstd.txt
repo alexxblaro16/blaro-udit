@@ -1,0 +1,133 @@
+===== BLARO-PRUEBAS 2026-12-12T18:49:22+01:00 =====
+PRETTY_NAME="Blaro-UDIT 0.1.0"
+----- systemd-analyze
+Startup finished in 15.679s (kernel) + 35.123s (userspace) = 50.802s 
+graphical.target reached after 34.692s in userspace.
+13.871s console-setup.service
+12.982s NetworkManager.service
+ 9.790s dev-sda2.device
+ 7.111s keyboard-setup.service
+ 6.639s udisks2.service
+ 4.019s grub-common.service
+ 2.678s e2scrub_reap.service
+ 2.498s systemd-logind.service
+ 2.386s wpa_supplicant.service
+ 1.796s systemd-sysctl.service
+ 1.713s systemd-udev-trigger.service
+ 1.695s alsa-restore.service
+ 1.647s user@104.service
+ 1.599s polkit.service
+ 1.585s dev-hugepages.mount
+ 1.572s systemd-binfmt.service
+ 1.550s dev-mqueue.mount
+ 1.540s sys-kernel-debug.mount
+ 1.511s sys-kernel-tracing.mount
+ 1.436s systemd-journald.service
+ 1.432s grub-initrd-fallback.service
+ 1.395s dbus.service
+ 1.357s sys-fs-fuse-connections.mount
+ 1.333s systemd-journal-flush.service
+ 1.284s systemd-fsck@dev-disk-by\x2duuid-6E9C\x2d46E3.service
+----- systemd-analyze critical-chain
+The time when unit became active or started is printed after the "@" character.
+The time the unit took to start is printed after the "+" character.
+graphical.target @34.692s
+└─multi-user.target @34.692s
+  └─getty.target @34.692s
+    └─getty@tty1.service @34.686s
+      └─system-getty.slice @34.643s
+        └─setvtrgb.service @34.452s +180ms
+          └─plymouth-quit-wait.service @33.614s +777ms
+            └─systemd-user-sessions.service @33.280s +210ms
+              └─network.target @33.189s
+                └─NetworkManager.service @20.196s +12.982s
+                  └─dbus.service @18.589s +1.395s
+                    └─basic.target @18.542s
+                      └─sockets.target @18.534s
+                        └─uuidd.socket @18.531s
+                          └─sysinit.target @16.846s
+                            └─systemd-binfmt.service @15.241s +1.572s
+                              └─proc-sys-fs-binfmt_misc.mount @15.902s +848ms
+                                └─systemd-journald.socket @3.245s
+                                  └─-.mount @3.129s
+                                    └─-.slice @3.129s
+----- servicios con fallos
+----- sin-ubuntu
+  [ok] os-release no dice Ubuntu en NAME/PRETTY_NAME
+  [ok] lsb_release no dice Ubuntu
+  [ok] /etc/issue no dice Ubuntu
+  [ok] el tema de Plymouth no es de Ubuntu
+  [FALLO] no hay logos de Ubuntu instalados
+  [ok] el menú de GRUB no dice Ubuntu
+  [ok] la bienvenida (motd) no dice Ubuntu
+  [ok] el aviso legal de la consola no dice Ubuntu
+  [ok] no hay snapd
+1 fallos.
+----- herramientas
+  [ok] redes            Wireshark
+  [ok] redes            nmap
+  [ok] redes            tcpdump
+  [ok] redes            iperf3
+  [ok] redes            mtr
+  [ok] redes            traceroute
+  [ok] redes            dig
+  [ok] redes            nslookup
+  [ok] robot            ROS 2
+  [ok] robot            colcon
+  [ok] robot            rosdep
+  [ok] robot            arduino-cli
+  [ok] robot            pyserial
+  [ok] robot            OpenCV
+  [ok] robot            espeak-ng
+  [ok] robot            llama.cpp
+  [ok] robot            git
+  [ok] aula             Firefox
+  [ok] aula             VSCodium
+  [ok] aula             XFCE
+20 de 20 herramientas responden.
+----- blaro-robot-check
+== ROS 2
+  [ok] ROS 2 jazzy instalado (ros2 responde)
+  [ok] talker (C++) y listener (Python) se comunican: 3 mensajes recibidos
+  [ok] colcon disponible
+  [ok] rosdep disponible
+  [ok] rclpy se importa en Python
+== Arduino
+  [ok] arduino-cli 1.6.0
+  [ok] pyserial se importa
+  [i] no hay ningún Arduino conectado (enchúfalo y repite; con --serie se le envía PING)
+== Audio
+  [i] ningún micrófono detectado
+  [i] ningún altavoz detectado
+  [ok] síntesis de voz (espeak-ng) en español
+== IA local
+  [ok] llama.cpp: version: 1
+  [ok] OpenCV 4.6.0
+  [i] voz neuronal y RAG sin instalar: «blaro-ia instalar»
+Resultado: 10 bien, 0 fallos
+----- metricas
+Sistema: Blaro-UDIT 0.1.0 · etiqueta: robot-prueba
+RAM en reposo:         508 MB
+Disco usado (/):       6951 MB
+Arranque:              50,0 s
+Núcleo:               7.0.0-44-generic
+Paquetes:              1369
+Arranque por defecto:  graphical.target
+ROS 2:                 jazzy 
+    13.871s console-setup.service
+    12.982s NetworkManager.service
+     9.790s dev-sda2.device
+     7.111s keyboard-setup.service
+     6.639s udisks2.service
+     4.019s grub-common.service
+     2.678s e2scrub_reap.service
+     2.498s systemd-logind.service
+Guardado en /tmp/metricas.csv
+----- memoria
+               total       usado       libre  compartido   búf/caché  disponible
+Mem:            3892         508        2284           8        1318        3384
+Inter:          2047           0        2047
+----- disco
+S.ficheros     Tamaño Usados  Disp Uso% Montado en
+/dev/sda2         39G   6,8G   30G  19% /
+===== FIN BLARO-PRUEBAS =====

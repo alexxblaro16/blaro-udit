@@ -1,4 +1,5 @@
 # Blaro-UDIT no lleva la marca de Ubuntu: dpkg no instala sus logos
-# (los traen base-files y el tema de iconos Papirus; también al actualizarlos)
+# (los traen base-files, Plymouth y el tema de iconos Papirus; también al actualizarlos)
 path-exclude=/usr/share/pixmaps/ubuntu-logo*
 path-exclude=/usr/share/icons/*/*/apps/ubuntu-logo*
+path-exclude=/usr/share/plymouth/ubuntu-logo*

@@ -116,7 +116,7 @@ rm -f /var/lib/dbus/machine-id
 find /var/log -type f -exec truncate -s 0 {} +
 # Logos de Ubuntu que ya estaban antes de udit-branding (base-files, Papirus);
 # a partir de aquí no se reinstalan por /etc/dpkg/dpkg.cfg.d/blaro-sin-logos-ubuntu
-rm -f /usr/share/pixmaps/ubuntu-logo* /usr/share/icons/*/*/apps/ubuntu-logo*
+rm -f /usr/share/pixmaps/ubuntu-logo* /usr/share/icons/*/*/apps/ubuntu-logo* /usr/share/plymouth/ubuntu-logo*
 
 # Arranque más rápido: caché de bibliotecas al día y marcas de "actualizado".
 # Sin esto, systemd ve /usr más nuevo que /etc/.updated y ejecuta ldconfig
