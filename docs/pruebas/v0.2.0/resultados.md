@@ -60,3 +60,23 @@ Queda un logo de Ubuntu: `/usr/share/plymouth/ubuntu-logo.png` (de Plymouth). A�
 ### La VM se congelaba (no era la distro)
 
 Tres intentos se congelaron en el paso 5 (dpkg leyendo su base de datos) con memoria de sobra. VirtualBox va en modo NEM sobre Hyper-V (lo tienen activo WSL2 y Docker): `HM: Attempting fall back to NEM: VT-x is not available` en `VBox.log`, y avisos `soft lockup` en la VM. Con la caché de disco del anfitrión (`--hostiocache on`) y el reloj paravirtualizado KVM (`--paravirtprovider kvm`) en `tools/probar-vm.ps1`, la prueba completa pasó a la primera.
+
+## Variante robot (ISO de las 20:16, UEFI, `--modo robot`)
+
+Prueba automática completa con `tools/probar-instalacion.ps1 -Modo robot`, en la misma VM (4 GB, hostiocache + KVM).
+
+| | Resultado | Objetivo |
+|---|---|---|
+| ISO | 1,4 GB (aula: 1,8 GB) | — |
+| Sesión en vivo hasta el inicio de sesión | ~61 s | — |
+| Instalación | ~3 min | — |
+| Arranque (`systemd-analyze`, primer arranque) | 7,5 s núcleo + 8,3 s espacio de usuario = **15,8 s** | < 30 s ✔ |
+| RAM en reposo | **438 MB** | < 400 MB ✘ |
+| Disco usado | **5,2 GB** | < 6 GB ✔ |
+| Herramientas | 9 de 9 | — |
+| `blaro-robot-check` | 12 bien, 0 fallos | — |
+| Sin marca de Ubuntu | sin fallos | — |
+
+Fallo encontrado: `casper-md5check.service` fallaba en el sistema instalado porque casper seguía instalado. La variante robot no lleva Calamares ni `udit-instalador`, y sin las listas de apt un nombre de paquete desconocido hace fallar el `apt-get purge` entero. Arreglado: el instalador solo quita los paquetes que están instalados (pendiente de probar en una ISO nueva).
+
+Salida completa: `serie-instalada-efi-robot.txt`.

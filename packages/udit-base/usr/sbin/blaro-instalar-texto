@@ -152,7 +152,10 @@ enchroot systemd-machine-id-setup >/dev/null
 
 # ---------------------------------------------------------------- limpiar lo de la sesión en vivo
 dice "5/6 Quitando lo que solo sirve en vivo"
-largo 600 apt-get purge -y -q casper calamares udit-instalador || echo "  Aviso: no se han podido quitar los paquetes del modo en vivo (mira $REGISTRO)"
+# Solo los que estén instalados: la variante robot no lleva Calamares, y sin las listas de apt
+# un nombre desconocido hace fallar el purge entero (casper se quedaba instalado)
+VIVO=$(chroot "$DESTINO" dpkg-query -W -f='${db:Status-Abbrev} ${Package}\n' casper calamares udit-instalador 2>/dev/null | awk '$1 ~ /^ii/ {print $2}')
+[ -z "$VIVO" ] || largo 600 apt-get purge -y -q $VIVO || echo "  Aviso: no se han podido quitar los paquetes del modo en vivo (mira $REGISTRO)"
 rm -f "$DESTINO/etc/casper.conf"
 if [ "$MODO" = robot ]; then
   enchroot systemctl set-default multi-user.target >/dev/null

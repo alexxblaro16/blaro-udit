@@ -49,6 +49,24 @@ function EsperaPantalla([int]$max, [string]$prefijo) {
   }
   throw "No ha llegado a la pantalla de inicio de sesión en $max s"
 }
+# Sin escritorio (modo robot) no hay pantalla "llena": se espera a que la consola deje de
+# cambiar (tres capturas seguidas casi del mismo tamaño; el cursor que parpadea cambia unos
+# pocos bytes, Plymouth y los mensajes de arranque cambian mucho más)
+function EsperaConsola([int]$max, [string]$prefijo) {
+  $ini = Get-Date; $previos = @()
+  while (((Get-Date) - $ini).TotalSeconds -lt $max) {
+    Start-Sleep 10
+    $t = [int]((Get-Date) - $ini).TotalSeconds
+    $f = Captura ("{0}-{1:D3}s.png" -f $prefijo, $t)
+    $previos = @($previos + (Get-Item $f).Length | Select-Object -Last 3)
+    $m = $previos | Measure-Object -Minimum -Maximum
+    if ($t -gt 40 -and $previos.Count -eq 3 -and ($m.Maximum - $m.Minimum) -lt 200) { return $t - 20 }
+  }
+  throw "La consola no se ha quedado quieta en $max s"
+}
+function EsperaInicio([int]$max, [string]$prefijo) {
+  if ($Modo -eq "aula") { EsperaPantalla $max $prefijo } else { EsperaConsola $max $prefijo }
+}
 # Espera a que aparezca un texto en el puerto serie
 function EsperaSerie([string]$texto, [int]$max) {
   $ini = Get-Date
@@ -75,7 +93,7 @@ function EntraEnConsola([string]$u, [string]$clave) {
 Paso "1/4 Arrancando la ISO con un disco vacío de 40 GB ($Firmware)"
 & (Join-Path $aqui "probar-vm.ps1") -Iso $Iso -Firmware $Firmware -Nombre $Nombre -Disco 40 `
   -Segundos 20 -Intervalo 10 -NoApagar -Serie $serie -Capturas $dir
-$t = EsperaPantalla 900 "1-vivo"
+$t = EsperaInicio 900 "1-vivo"
 Paso "   Inicio de sesión en vivo a los ~$t s"
 
 # ---------------------------------------------------------------- 2. instalación
@@ -97,8 +115,7 @@ VB storageattach $Nombre --storagectl SATA --port 0 --device 0 --type dvddrive -
 VB startvm $Nombre --type headless | Out-Null
 $ini = Get-Date
 foreach ($s in 5, 10, 15, 20, 30) { Start-Sleep 5; Captura ("3-disco-{0:D3}s.png" -f [int]((Get-Date) - $ini).TotalSeconds) | Out-Null }
-if ($Modo -eq "aula") { $t = EsperaPantalla 600 "3-disco"; Paso "   Inicio de sesión a los ~$t s" }
-else { Start-Sleep 90; Captura "3-disco-consola.png" | Out-Null }
+$t = EsperaInicio 600 "3-disco"; Paso "   Inicio de sesión a los ~$t s"
 
 # ---------------------------------------------------------------- 4. pruebas dentro del sistema instalado
 Paso "4/4 blaro-pruebas en el sistema instalado"
