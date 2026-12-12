@@ -72,6 +72,10 @@ log "Paquetes de Blaro-UDIT: $(grep -v '^#' /tmp/blaro/paquetes.list | tr '\n' '
 # Primero la base: trae los repositorios de ROS 2, VSCodium, Firefox y Metasploit
 apt_inst udit-branding udit-base
 rm -f /etc/apt/sources.list.d/metasploit.sources.disabled
+# Durante la construcción, los paquetes udit-* salen del repositorio local
+# (/tmp/blaro/debs). El repositorio publicado en GitHub Pages se aparta hasta
+# el final: si todavía no está publicado, o va por detrás, rompería apt-get update.
+mv /etc/apt/sources.list.d/blaro-udit.sources /tmp/blaro-udit.sources.apartado
 apt-get update
 # shellcheck disable=SC2046
 apt_inst $(grep -v '^#' /tmp/blaro/paquetes.list | grep -v '^$')
@@ -104,8 +108,15 @@ update-initramfs -c -k all
 
 log "Limpieza"
 rm -f /etc/apt/sources.list.d/blaro-local.list /usr/sbin/policy-rc.d
+mv /tmp/blaro-udit.sources.apartado /etc/apt/sources.list.d/blaro-udit.sources
 apt-get clean
 rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* /root/.cache
 truncate -s 0 /etc/machine-id
 rm -f /var/lib/dbus/machine-id
 find /var/log -type f -exec truncate -s 0 {} +
+
+# Arranque más rápido: caché de bibliotecas al día y marcas de "actualizado".
+# Sin esto, systemd ve /usr más nuevo que /etc/.updated y ejecuta ldconfig
+# en cada arranque en vivo (1 min 7 s medido en la primera prueba).
+ldconfig
+touch /etc/.updated /var/.updated
