@@ -46,9 +46,7 @@ done
 
 # Piezas del menú de GRUB: barra de la opción elegida y caja de la terminal
 # (estilo "pixmap" de 9 piezas; basta con el centro y los bordes laterales)
-convert -size 8x8 xc:'#f5b301' "$OUT/sel_c.png"
-convert -size 8x8 xc:'#f5b301' "$OUT/sel_w.png"
-convert -size 8x8 xc:'#f5b301' "$OUT/sel_e.png"
+for pieza in c n s e w ne nw se sw; do convert -size 8x8 xc:'#f5b301' "$OUT/sel_$pieza.png"; done
 convert -size 8x8 xc:'#0b111bdd' "$OUT/terminal_c.png"
 
 # Fuentes de GRUB (formato pf2)

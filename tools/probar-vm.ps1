@@ -32,7 +32,8 @@ if (-not $Nombre) { $Nombre = "Blaro-UDIT-prueba-$Firmware" }
 if (-not $Capturas) { $Capturas = Join-Path (Split-Path $Iso) "capturas-$Nombre" }
 New-Item -ItemType Directory -Force $Capturas | Out-Null
 
-function VB { & $vbox @args 2>&1 | Out-String }
+# PowerShell 5 convierte cualquier línea de stderr de un programa en error: aquí se ignora
+function VB { $ErrorActionPreference = "Continue"; (& $vbox @args 2>&1 | ForEach-Object { "$_" }) -join "`n" }
 
 # Si ya existe, se apaga y se borra (con su disco)
 if ((VB list vms) -match [regex]::Escape("`"$Nombre`"")) {

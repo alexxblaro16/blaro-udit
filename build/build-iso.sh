@@ -22,6 +22,9 @@ mkdir -p "$WORK_DIR" "$OUT_DIR"
 trap desmontar_chroot EXIT
 
 # --------------------------------------------------------------------------
+# DESDE=N reanuda la construcción en el paso N (4: squashfs; 5: GRUB e ISO) reutilizando lo ya hecho
+DESDE="${DESDE:-1}"
+if [ "$DESDE" -le 3 ]; then
 paso "1/6 Paquetes propios ($DISTRO_VERSION)"
 rm -rf "$WORK_DIR/debs"
 OUT_DIR="$WORK_DIR" "$RAIZ/packages/build.sh" "$WORK_DIR/debs"
@@ -67,6 +70,8 @@ ln -sf ../run/systemd/resolve/stub-resolv.conf "$CHROOT/etc/resolv.conf"
 desmontar_chroot
 
 # --------------------------------------------------------------------------
+fi
+if [ "$DESDE" -le 4 ]; then
 paso "4/6 Sistema de archivos comprimido (squashfs)"
 rm -rf "$IMAGEN"
 mkdir -p "$IMAGEN"/{casper,boot/grub,.disk,EFI/boot}
@@ -87,7 +92,9 @@ echo "$DISTRO_URL" > "$IMAGEN/.disk/release_notes_url"
 touch "$IMAGEN/.disk/base_installable"
 
 # --------------------------------------------------------------------------
+fi
 paso "5/6 Menú de arranque (GRUB) con el tema de UDIT y ROBITA-LAB"
+rm -rf "$IMAGEN/boot" "$IMAGEN/EFI"; mkdir -p "$IMAGEN/boot/grub" "$IMAGEN/EFI/boot"
 TEMA_ORIGEN="$CHROOT/usr/share/grub/themes/blaro-udit"
 mkdir -p "$IMAGEN/boot/grub/themes" "$IMAGEN/boot/grub/fonts"
 cp -r "$TEMA_ORIGEN" "$IMAGEN/boot/grub/themes/blaro-udit"
@@ -104,7 +111,12 @@ mkdir -p "$IMAGEN/EFI/ubuntu"
 printf 'search --set=root --file /.disk/info\nset prefix=($root)/boot/grub\nconfigfile $prefix/grub.cfg\n' > "$IMAGEN/EFI/ubuntu/grub.cfg"
 
 # UEFI con Secure Boot: shim firmado por Microsoft + GRUB firmado por Canonical
-SHIM="$(ls "$CHROOT"/usr/lib/shim/shimx64.efi.signed.latest "$CHROOT"/usr/lib/shim/shimx64.efi.signed 2>/dev/null | head -1)"
+# (shimx64.efi.signed es un enlace con ruta absoluta: fuera del chroot apunta al anfitrión)
+SHIM=""
+for s in shimx64.efi.signed.latest shimx64.efi.signed.previous shimx64.efi; do
+  [ -f "$CHROOT/usr/lib/shim/$s" ] && [ ! -L "$CHROOT/usr/lib/shim/$s" ] && { SHIM="$CHROOT/usr/lib/shim/$s"; break; }
+done
+[ -n "$SHIM" ] || error "no se encuentra el shim firmado en el chroot"
 GRUBEFI="$CHROOT/usr/lib/grub/x86_64-efi-signed/gcdx64.efi.signed"
 [ -f "$GRUBEFI" ] || GRUBEFI="$CHROOT/usr/lib/grub/x86_64-efi-signed/grubx64.efi.signed"
 cp "$SHIM" "$IMAGEN/EFI/boot/bootx64.efi"

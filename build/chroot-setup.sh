@@ -77,7 +77,7 @@ apt-get update
 apt_inst $(grep -v '^#' /tmp/blaro/paquetes.list | grep -v '^$')
 
 # Paquetes que no deben estar (marca y peso)
-apt-get purge -y --auto-remove snapd ubuntu-pro-client ubuntu-advantage-tools \
+apt-get purge -y --auto-remove snapd ubuntu-pro-client ubuntu-advantage-tools landscape-common motd-news-config \
   plymouth-theme-spinner plymouth-theme-ubuntu-text 2>/dev/null || true
 
 log "Usuario en vivo y nombre del equipo"
