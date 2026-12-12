@@ -13,7 +13,7 @@ Comprobar que Blaro-UDIT cumple los requisitos medibles del enunciado (RNF-01 a 
 | Imagen | ISO propia, instalada con `blaro-instalar-texto` | Máquina oficial para VirtualBox (ya instalada) |
 | Escritorio | XFCE (perfil Aula) o ninguno (perfil Robot) | Xfce |
 | Herramientas | Perfiles Robot + Redes + Aula (Seguridad desde APT) | Metapaquete `kali-linux-default` |
-| Estado medido | Instalado en disco, primer arranque tras instalar | Instalado en disco, primer arranque |
+| Estado medido | Instalado en disco, **segundo** arranque | Instalada, **segundo** arranque |
 
 Las dos se miden **instaladas** (no en vivo desde el USB), con el anfitrión sin otras cargas pesadas y en el mismo punto: la pantalla de inicio de sesión gráfica, con una sesión abierta en la consola tty2 desde la que se lanza la medida.
 
@@ -42,8 +42,35 @@ Diferencias que no se pueden igualar y que se tienen en cuenta al leer los resul
 
 ## 5. Resultados
 
-*(Se completan en la versión 0.2.0.)*
+Medidas del 12/12/2026 (versión 0.2.0 en preparación). Datos completos en `docs/pruebas/v0.2.0/`.
+
+### 5.1 Por qué el segundo arranque
+
+El primer arranque de las dos hace trabajo que no se repite: Kali, recién importada, ejecutó `ldconfig` durante 40 s (76,3 s en total); Blaro-UDIT acababa de instalarse. Por eso se comparan los segundos arranques; los primeros quedan en los ficheros de serie.
+
+### 5.2 Blaro-UDIT (perfil Aula) frente a Kali
+
+| Métrica | Blaro-UDIT | Kali 2026.3 | Objetivo del enunciado (Aula) |
+|---|---|---|---|
+| Arranque (`systemd-analyze`) | 51,0 s | 28,1 s | < 45 s: **no cumple** |
+| RAM en reposo | 502 MB | 476 MB | < 900 MB: cumple |
+| Disco usado | 7,0 GB | 16,4 GB | < 12 GB: cumple |
+| Tamaño de la ISO | 1,8 GB | (sin ISO propia) | < 4 GB: cumple |
+| Paquetes | 1.368 | 2.915 | |
+| ROS 2 talker/listener | funciona (6 mensajes) | no incluido | < 5 min: cumple |
+| Instalación | 7 min 25 s (`blaro-instalar-texto`) | (máquina ya instalada) | |
+
+### 5.3 Dónde se va el tiempo de arranque de Blaro-UDIT
+
+- **Núcleo e initramfs: 20,2 s.** El initramfs llevaba todos los módulos y gzip (faltaba `zstd`).
+- **El disco aparece a los 12 s** (`dev-sda2.device` 8,9 s).
+- **NetworkManager: 11,1 s**, en la cadena crítica hasta `network.target`.
+
+Cambios ya hechos para la siguiente medida: initramfs con zstd y, en el equipo instalado, solo los módulos de su hardware (`MODULES=dep`).
 
 ## 6. Conclusiones
 
-*(Pendiente.)*
+- Blaro-UDIT cumple los objetivos de RAM, disco, tamaño de ISO y ROS 2 del perfil Aula, con **menos de la mitad de disco que Kali** y la mitad de paquetes.
+- En RAM está a la par de Kali (+26 MB), aunque Blaro-UDIT lleva ROS 2 y su escritorio cargado.
+- El **arranque es el punto débil**: 51 s frente a 28 s de Kali y por encima de los 45 s pedidos. Está identificado (initramfs, aparición del disco, NetworkManager) y se vuelve a medir con los cambios del apartado 5.3.
+- Falta medir el perfil Robot (sin escritorio; objetivo < 30 s y < 400 MB) y el arranque en el mini PC real, donde el disco es NVMe y no virtual.
