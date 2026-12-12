@@ -1,0 +1,5 @@
+# Variante «robot» de la ISO: sin escritorio, solo el núcleo del robot.
+# Arranca en modo texto, con SSH, y se maneja en remoto desde otro equipo.
+udit-branding
+udit-base
+udit-robot

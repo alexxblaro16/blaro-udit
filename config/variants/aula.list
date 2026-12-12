@@ -1,0 +1,10 @@
+# Variante «aula» de la ISO: escritorio + robot + redes. Es la ISO de clase y la
+# que se instala en el mini PC del laboratorio. El perfil de seguridad no va
+# dentro para no pasar de 4 GB (OpenVAS y Metasploit pesan mucho): se instala
+# después con «blaro-perfil instalar seguridad» desde el repositorio APT.
+udit-branding
+udit-base
+udit-robot
+udit-redes
+udit-aula
+# udit-instalador   (instalador gráfico; se añade en la v0.5)
