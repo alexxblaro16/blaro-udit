@@ -80,3 +80,18 @@ Prueba automática completa con `tools/probar-instalacion.ps1 -Modo robot`, en l
 Fallo encontrado: `casper-md5check.service` fallaba en el sistema instalado porque casper seguía instalado. La variante robot no lleva Calamares ni `udit-instalador`, y sin las listas de apt un nombre de paquete desconocido hace fallar el `apt-get purge` entero. Arreglado: el instalador solo quita los paquetes que están instalados (pendiente de probar en una ISO nueva).
 
 Salida completa: `serie-instalada-efi-robot.txt`.
+
+### RAM del perfil robot: de dónde salía y cómo se bajó
+
+Medido en la VM robot instalada (4 GB), en reposo tras entrar por consola:
+
+- `free -m` daba **392-393 MB usados**, pero los procesos solo sumaban unos 200 MB (lo que más gasta: NetworkManager 19 MB, wireplumber 17 MB, journald 16 MB, systemd 13 MB, pipewire 12 MB, lttng-sessiond 11 MB).
+- El resto era **reserva del núcleo**: con las páginas grandes transparentes (THP) activas, el núcleo sube él solo `vm.min_free_kbytes` a 67.584 kB (66 MB), y con sus márgenes («watermarks») aparta unos 110 MB. Las versiones nuevas de `free` calculan «usado» como total menos disponible, así que esa reserva cuenta como ocupada aunque nadie la use.
+- Dos servicios sobraban en reposo: `lttng-sessiond` (lo arrastra `ros-jazzy-tracetools`; el comando `lttng` lo arranca solo cuando hace falta trazar) y `filter-chain` de PipeWire (dispositivos de audio virtuales).
+
+Cambios en `udit-robot` (commit `5e2b7e9`):
+
+- `/usr/lib/sysctl.d/60-blaro-robot.conf`: `vm.min_free_kbytes = 16384` (16 MB; sin THP el núcleo pondría unos 8 MB para 4 GB).
+- `postinst`: desactiva `lttng-sessiond.service` y, para todos los usuarios, `filter-chain.service`.
+
+Probado en caliente en la misma VM: **393 MB → 224 MB** usados (`free -m`), objetivo < 400 MB. Falta comprobarlo con una instalación nueva desde la ISO.
