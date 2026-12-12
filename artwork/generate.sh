@@ -41,8 +41,10 @@ done
 
 # Piezas del menú de GRUB: barra de la opción elegida y caja de la terminal
 # (estilo "pixmap" de 9 piezas; basta con el centro y los bordes laterales)
-for pieza in c n s e w ne nw se sw; do convert -size 8x8 xc:'#eee865' "$OUT/sel_$pieza.png"; done
-convert -size 8x8 xc:'#121212dd' "$OUT/terminal_c.png"
+# GRUB no lee los PNG de paleta (lo que ImageMagick genera para un color liso): se fuerza
+# color real (PNG24) o color real con transparencia (PNG32), si no la barra no se dibuja
+for pieza in c n s e w ne nw se sw; do convert -size 8x8 xc:'#eee865' "PNG24:$OUT/sel_$pieza.png"; done
+convert -size 8x8 xc:'#121212dd' "PNG32:$OUT/terminal_c.png"
 
 # Fuentes de GRUB (formato pf2)
 FUENTE="$(fc-match -f '%{file}' 'DejaVu Sans' 2>/dev/null || true)"
