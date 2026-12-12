@@ -95,3 +95,9 @@ Cambios en `udit-robot` (commit `5e2b7e9`):
 - `postinst`: desactiva `lttng-sessiond.service` y, para todos los usuarios, `filter-chain.service`.
 
 Probado en caliente en la misma VM: **393 MB → 224 MB** usados (`free -m`), objetivo < 400 MB. Falta comprobarlo con una instalación nueva desde la ISO.
+
+### Arranque con el logo nuevo (ISO de aula de las 21:4x)
+
+- `03-grub-logo-nuevo.png`: menú de GRUB en negro y amarillo. Se arregló un fallo que venía de antes: la barra de la opción elegida no se dibujaba porque ImageMagick guardaba sus piezas como PNG de paleta y GRUB solo lee PNG de color real (ahora `PNG24:`/`PNG32:` en `artwork/generate.sh`).
+- `04-plymouth-logo-nuevo.png`: pantalla de carga con los puntos en amarillo y el engranaje abajo.
+- `05-escritorio-logo-nuevo.png`: escritorio de la sesión en vivo.
