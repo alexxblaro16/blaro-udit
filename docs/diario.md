@@ -21,3 +21,13 @@ Registro cronológico de lo que se ha hecho, lo que ha fallado y por qué se ha 
 - Paquetes: `udit-branding` (GRUB, Plymouth, LightDM, os-release con `dpkg-divert`), `udit-base`, los cuatro metapaquetes, `udit-arduino-cli` y `udit-llama-cpp` (binarios oficiales con SHA256).
 - `blaro-robot-check` (prueba del perfil Robot), `blaro-ia` (voz e IA local), `blaro-perfil`, `blaro-ayuda`, aviso de «solo laboratorio».
 - Receta de la ISO (`build/build-iso.sh`) y documento de requisitos y diseño con 7 ADR.
+
+### Primera ISO (12/12, mediodía)
+
+- **Primera construcción completa:** ~25 min (debootstrap, perfiles robot + redes + aula, squashfs xz). ISO aula de **1,8 GB** (meta: < 4 GB).
+- **Fallo 1:** en el paso de GRUB, `cp` no encontraba `shimx64.efi.signed`. Es un enlace de `update-alternatives` con **ruta absoluta**: dentro del chroot apunta a `/usr/lib/shim/…`, pero visto desde fuera apunta al sistema anfitrión. Solución: copiar el fichero real (`shimx64.efi.signed.latest`). Para no repetir 25 minutos, se añadió `DESDE=N` para reanudar la construcción en un paso.
+- **Prueba en VirtualBox (UEFI):** se ven el **menú de GRUB con los logos** y la **animación de Plymouth** con UDIT y ROBITA-LAB, y se llega al **inicio de sesión con el fondo propio**. Las tres pantallas del requisito de identidad funcionan a la primera.
+- **Fallo 2:** la barra de la opción elegida en GRUB no salía (el estilo *pixmap* necesita las 9 piezas, no solo 3) → el texto elegido quedaba oscuro sobre fondo oscuro.
+- **Fallo 3:** la sesión en vivo no entraba sola. casper configura el inicio automático en LightDM, pero sin `user-session` LightDM no sabe qué escritorio abrir (en Ubuntu lo pone el paquete de cada sabor). Solución: `50-blaro-udit.conf` en `udit-aula` con `user-session=xfce`.
+- **Fallo 4:** el indicador de idioma del inicio de sesión mostraba «[language_code]»: quitado.
+- **Pendiente:** el arranque en vivo tardó unos 5 minutos en la VM. Para investigarlo se añade un puerto serie a la VM (`--uart1 … file`) y se vuelca la salida de `systemd-analyze` a `/dev/ttyS0`, que acaba en un fichero de Windows.
