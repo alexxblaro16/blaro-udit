@@ -2,7 +2,7 @@
 # y el menú en el centro. Lo usan el sistema instalado y la ISO (USB).
 title-text: ""
 desktop-image: "fondo.png"
-desktop-color: "#0b111b"
+desktop-color: "#121212"
 terminal-font: "DejaVu Sans Regular 16"
 terminal-box: "terminal_*.png"
 
@@ -12,9 +12,9 @@ terminal-box: "terminal_*.png"
   width = 44%
   height = 46%
   item_font = "DejaVu Sans Regular 22"
-  item_color = "#c9d4e2"
+  item_color = "#d9d9d9"
   selected_item_font = "DejaVu Sans Bold 28"
-  selected_item_color = "#0b111b"
+  selected_item_color = "#121212"
   selected_item_pixmap_style = "sel_*.png"
   item_height = 46
   item_padding = 14
@@ -31,7 +31,7 @@ terminal-box: "terminal_*.png"
   align = "center"
   id = "__timeout__"
   text = "Arranca en %d s  ·  flechas para elegir, Intro para arrancar"
-  color = "#8aa0b8"
+  color = "#a9a9a9"
   font = "DejaVu Sans Regular 16"
 }
 
@@ -41,6 +41,6 @@ terminal-box: "terminal_*.png"
   width = 100%
   align = "center"
   text = "Blaro-UDIT  ·  UDIT · ROBITA-LAB"
-  color = "#5d728a"
+  color = "#6e6e6e"
   font = "DejaVu Sans Regular 16"
 }

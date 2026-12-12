@@ -33,7 +33,7 @@ rsvg-convert -w 256 "$OUT/icono.svg" -o "$OUT/icono.png"
 rsvg-convert -w 64 "$OUT/icono.svg" -o "$OUT/icono-64.png"
 
 # Puntos de la animación de carga de Plymouth (giran alrededor de los logos)
-for c in amarillo:f5b301 cian:22d3ee; do
+for c in amarillo:eee865 tostado:7d7a2c; do
   nombre="${c%%:*}"; color="${c##*:}"
   echo "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><circle cx='12' cy='12' r='10' fill='#$color'/></svg>" \
     | rsvg-convert -w 24 -o "$OUT/punto-$nombre.png"
@@ -41,8 +41,8 @@ done
 
 # Piezas del menú de GRUB: barra de la opción elegida y caja de la terminal
 # (estilo "pixmap" de 9 piezas; basta con el centro y los bordes laterales)
-for pieza in c n s e w ne nw se sw; do convert -size 8x8 xc:'#f5b301' "$OUT/sel_$pieza.png"; done
-convert -size 8x8 xc:'#0b111bdd' "$OUT/terminal_c.png"
+for pieza in c n s e w ne nw se sw; do convert -size 8x8 xc:'#eee865' "$OUT/sel_$pieza.png"; done
+convert -size 8x8 xc:'#121212dd' "$OUT/terminal_c.png"
 
 # Fuentes de GRUB (formato pf2)
 FUENTE="$(fc-match -f '%{file}' 'DejaVu Sans' 2>/dev/null || true)"

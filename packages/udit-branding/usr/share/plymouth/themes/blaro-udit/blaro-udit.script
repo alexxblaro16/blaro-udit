@@ -2,8 +2,8 @@
 # Arriba, los logos de UDIT y ROBITA-LAB; debajo, una corona de puntos que gira
 # y, al pie, el logo de la distribución.
 
-Window.SetBackgroundTopColor(0.07, 0.11, 0.17);
-Window.SetBackgroundBottomColor(0.04, 0.07, 0.11);
+Window.SetBackgroundTopColor(0.11, 0.11, 0.11);
+Window.SetBackgroundBottomColor(0.07, 0.07, 0.07);
 
 ancho = Window.GetWidth();
 alto = Window.GetHeight();
@@ -40,9 +40,9 @@ radio = 46 * escala;
 cx = ancho / 2;
 cy = y0 + udit.GetHeight() + 150 * escala;
 amarillo = Image("punto-amarillo.png");
-cian = Image("punto-cian.png");
+tostado = Image("punto-tostado.png");
 for (i = 0; i < n; i++) {
-  if (i % 2 == 0) punto[i] = Sprite(amarillo); else punto[i] = Sprite(cian);
+  if (i % 2 == 0) punto[i] = Sprite(amarillo); else punto[i] = Sprite(tostado);
 }
 
 paso = 0;
