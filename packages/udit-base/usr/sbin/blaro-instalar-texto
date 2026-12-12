@@ -156,7 +156,16 @@ dice "5/6 Quitando lo que solo sirve en vivo"
 # un nombre desconocido hace fallar el purge entero (casper se quedaba instalado)
 # (dpkg-query acaba con error si alguno no existe: con «set -e» y «pipefail» pararía el instalador)
 VIVO=$( { chroot "$DESTINO" dpkg-query -W -f='${db:Status-Abbrev} ${Package}\n' casper calamares udit-instalador 2>/dev/null || true; } | awk '$1 ~ /^ii/ {print $2}')
-[ -z "$VIVO" ] || largo 600 apt-get purge -y -q $VIVO || echo "  Aviso: no se han podido quitar los paquetes del modo en vivo (mira $REGISTRO)"
+if [ -n "$VIVO" ]; then
+  # Quitar casper dispara la regeneración del initramfs y, dentro de la purga, se queda colgada
+  # (probado: 10 min sin acabar). Como el paso 6 lo regenera igualmente, aquí se desactiva
+  # ese disparador y se vuelve a dejar como estaba justo después.
+  CONF_INITRD="$DESTINO/etc/initramfs-tools/update-initramfs.conf"
+  [ -f "$CONF_INITRD" ] && cp -a "$CONF_INITRD" "$CONF_INITRD.blaro" && \
+    sed -i 's/^update_initramfs=.*/update_initramfs=no/' "$CONF_INITRD"
+  largo 300 apt-get purge -y -q $VIVO || echo "  Aviso: no se han podido quitar los paquetes del modo en vivo (mira $REGISTRO)"
+  if [ -f "$CONF_INITRD.blaro" ]; then mv -f "$CONF_INITRD.blaro" "$CONF_INITRD"; fi
+fi
 rm -f "$DESTINO/etc/casper.conf"
 if [ "$MODO" = robot ]; then
   enchroot systemctl set-default multi-user.target >/dev/null
