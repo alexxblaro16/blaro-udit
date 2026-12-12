@@ -1,0 +1,13 @@
+Package: udit-instalador
+Version: @VERSION@
+Section: admin
+Priority: optional
+Architecture: all
+Maintainer: Alejandro Blanco Rodríguez <blaro-udit@robita-lab.invalid>
+Depends: calamares, rsync, cryptsetup, squashfs-tools, udit-branding (= @VERSION@)
+Homepage: https://github.com/alexxblaro16/blaro-udit
+Description: Instalador gráfico de Blaro-UDIT (solo en la sesión en vivo)
+ Configuración de Calamares para instalar Blaro-UDIT en el disco del mini PC:
+ idioma, teclado, particiones (borrar el disco, junto a otro sistema o a mano,
+ con cifrado opcional), usuario y arranque UEFI con Secure Boot o BIOS.
+ El propio instalador se quita del sistema instalado.

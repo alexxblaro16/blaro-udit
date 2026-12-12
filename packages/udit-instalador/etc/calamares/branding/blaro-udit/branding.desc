@@ -1,0 +1,36 @@
+---
+componentName: blaro-udit
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 1000px,640px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+
+strings:
+    productName:         "Blaro-UDIT"
+    shortProductName:    "Blaro-UDIT"
+    version:             "@VERSION@"
+    shortVersion:        "@VERSION@"
+    versionedName:       "Blaro-UDIT @VERSION@"
+    shortVersionedName:  "Blaro-UDIT @VERSION@"
+    bootloaderEntryName: "Blaro-UDIT"
+    productUrl:          "https://github.com/alexxblaro16/blaro-udit"
+    supportUrl:          "https://github.com/alexxblaro16/blaro-udit/issues"
+    knownIssuesUrl:      "https://github.com/alexxblaro16/blaro-udit/issues"
+    releaseNotesUrl:     "https://github.com/alexxblaro16/blaro-udit/blob/main/CHANGELOG.md"
+
+images:
+    productLogo:         "logo.png"
+    productIcon:         "icono.png"
+    productWelcome:      "bienvenida.png"
+
+slideshow:               "show.qml"
+slideshowAPI:            2
+
+style:
+   SidebarBackground:        "#0f1724"
+   SidebarText:              "#e6edf5"
+   SidebarTextCurrent:       "#0f1724"
+   SidebarBackgroundCurrent: "#f5b301"

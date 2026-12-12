@@ -1,0 +1,3 @@
+#!/bin/bash
+# Abre el instalador de Blaro-UDIT con permisos de administrador.
+exec pkexec /usr/bin/calamares -d "$@" 2>/tmp/calamares.log || exec sudo -E calamares "$@"

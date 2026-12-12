@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Instalar Blaro-UDIT
+Comment=Instala Blaro-UDIT en el disco de este equipo
+Exec=blaro-instalar
+Icon=/usr/share/blaro-udit/icono.png
+Terminal=false
+Categories=System;

@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+# El lanzador del escritorio tiene que ser ejecutable y "de confianza" para XFCE
+chmod +x /etc/skel/Escritorio/blaro-instalar.desktop 2>/dev/null || true
+exit 0

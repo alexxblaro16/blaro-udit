@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Imágenes del instalador a partir de las de la identidad visual
+set -euo pipefail
+P="$1"; B="$P/etc/calamares/branding/blaro-udit"
+install -m644 "$ARTE/icono.png" "$B/logo.png"
+install -m644 "$ARTE/icono.png" "$B/icono.png"
+install -m644 "$ARTE/escritorio-1024.png" "$B/bienvenida.png"

@@ -77,7 +77,7 @@ cp "$INITRD" "$IMAGEN/casper/initrd"
 cp "$WORK_DIR/filesystem.manifest" "$IMAGEN/casper/filesystem.manifest"
 mksquashfs "$CHROOT" "$IMAGEN/casper/filesystem.squashfs" \
   -comp "${COMPRESION:-xz}" -b 1M -noappend -wildcards \
-  -e 'boot/vmlinuz*' -e 'boot/initrd*' -e 'proc/*' -e 'sys/*' -e 'dev/*' -e 'run/*' -e 'tmp/*'
+  -e 'boot/initrd*' -e 'proc/*' -e 'sys/*' -e 'dev/*' -e 'run/*' -e 'tmp/*'
 printf '%s' "$(du -sx --block-size=1 "$CHROOT" | cut -f1)" > "$IMAGEN/casper/filesystem.size"
 
 # Datos del medio (casper y el GRUB firmado buscan /.disk/info)
