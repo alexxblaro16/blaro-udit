@@ -163,6 +163,10 @@ enchroot systemctl enable ssh >/dev/null 2>&1 || true
 
 # ---------------------------------------------------------------- arranque
 dice "6/6 Initramfs y GRUB"
+# En el equipo instalado el initramfs solo lleva los módulos de su hardware (arranca antes).
+# La ISO no puede hacerlo: se construye en otra máquina.
+printf '%s\n' '# Creado por blaro-instalar-texto: solo los módulos de este equipo' 'MODULES=dep' \
+  > "$DESTINO/etc/initramfs-tools/conf.d/blaro-instalado.conf"
 largo 900 update-initramfs -c -k all || largo 900 update-initramfs -u -k all || falla "update-initramfs ha fallado (mira $REGISTRO)"
 if [ "$FIRMWARE" = uefi ]; then
   # Con Secure Boot, el GRUB firmado busca su configuración en EFI/ubuntu (ver ADR-0008).
