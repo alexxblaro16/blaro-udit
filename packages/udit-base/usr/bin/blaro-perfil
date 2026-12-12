@@ -19,10 +19,13 @@ Uso: blaro-perfil [orden]
   lista               perfiles disponibles y cuáles están instalados (por defecto)
   instalar PERFIL     instala un perfil (robot, redes, seguridad o aula)
   quitar PERFIL       desinstala un perfil
-  modo robot          arranca sin escritorio (menos memoria; ideal en el robot)
-  modo aula           arranca con escritorio gráfico
+  modo robot          arranca sin escritorio y para los servicios de escritorio (ideal en el robot)
+  modo aula           arranca con escritorio gráfico y vuelve a activar esos servicios
 AYUDA
 }
+
+# Servicios de escritorio que el modo robot desactiva (si están instalados)
+SERVICIOS_ESCRITORIO=(ModemManager cups cups-browsed bluetooth udisks2 upower)
 
 nombre() { case "$1" in udit-*) echo "$1";; *) echo "udit-$1";; esac; }
 
@@ -39,8 +42,21 @@ case "${1:-lista}" in
   quitar)   sudo apt-get remove -y "$(nombre "${2:?Falta el perfil}")" ;;
   modo)
     case "${2:-}" in
-      robot) sudo systemctl set-default multi-user.target && echo "Al reiniciar arrancará sin escritorio." ;;
-      aula)  sudo systemctl set-default graphical.target && echo "Al reiniciar arrancará con escritorio." ;;
+      robot)
+        sudo systemctl set-default multi-user.target
+        # Servicios que el robot no necesita: se paran para ahorrar memoria y arranque
+        for s in "${SERVICIOS_ESCRITORIO[@]}"; do
+          systemctl list-unit-files "$s.service" >/dev/null 2>&1 && sudo systemctl disable --now "$s" 2>/dev/null || true
+        done
+        echo "Al reiniciar arrancará sin escritorio (modo robot). Conéctate por SSH: ssh $USER@$(hostname -I 2>/dev/null | cut -d" " -f1)"
+        ;;
+      aula)
+        sudo systemctl set-default graphical.target
+        for s in "${SERVICIOS_ESCRITORIO[@]}"; do
+          systemctl list-unit-files "$s.service" >/dev/null 2>&1 && sudo systemctl enable "$s" 2>/dev/null || true
+        done
+        echo "Al reiniciar arrancará con escritorio (modo aula)."
+        ;;
       *) uso; exit 1 ;;
     esac ;;
   -h|--help|ayuda) uso ;;
