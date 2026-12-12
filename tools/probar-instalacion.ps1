@@ -1,0 +1,104 @@
+<#
+  probar-instalacion.ps1 · Prueba completa de una ISO de Blaro-UDIT en VirtualBox, sin tocar nada.
+
+  1. Arranca la ISO en una máquina virtual con un disco vacío.
+  2. Cuando llega al inicio de sesión, entra en una consola (tty2) y ejecuta
+     blaro-instalar-texto sobre el disco; la salida va al puerto serie.
+  3. Apaga, quita la ISO y arranca desde el disco (capturas de GRUB, Plymouth y LightDM).
+  4. Entra con el usuario creado y ejecuta blaro-pruebas (métricas, sin marca de Ubuntu,
+     herramientas y robot); el resultado queda en el fichero del puerto serie.
+
+  Uso:
+    tools\probar-instalacion.ps1 -Iso out\blaro-udit-0.2.0-aula-amd64.iso
+    tools\probar-instalacion.ps1 -Iso ... -Firmware bios -Modo robot
+  Resultado: out\instalacion-<nombre>\ (capturas y serie.txt)
+#>
+param(
+  [Parameter(Mandatory = $true)][string]$Iso,
+  [ValidateSet("efi", "bios")][string]$Firmware = "efi",
+  [ValidateSet("aula", "robot")][string]$Modo = "aula",
+  [string]$Nombre = "",
+  [string]$Usuario = "alumno",
+  [string]$Clave = "udit2026"
+)
+$ErrorActionPreference = "Stop"
+$vbox = "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe"
+$aqui = Split-Path $MyInvocation.MyCommand.Path
+if (-not $Nombre) { $Nombre = "Blaro-UDIT-instalada-$Firmware-$Modo" }
+$Iso = (Resolve-Path $Iso).Path
+$dir = Join-Path (Split-Path $Iso) "instalacion-$Nombre"
+New-Item -ItemType Directory -Force $dir | Out-Null
+$serie = Join-Path $dir "serie.txt"
+function VB { $ErrorActionPreference = "Continue"; (& $vbox @args 2>&1 | ForEach-Object { "$_" }) -join "`n" }
+function Teclado { param([string]$Texto = "", [switch]$Intro, [int]$Tty = 0, [int]$Espera = 2)
+  $a = @{ Vm = $Nombre; Espera = $Espera }
+  if ($Texto) { $a.Texto = $Texto }; if ($Intro) { $a.Intro = $true }; if ($Tty) { $a.Tty = $Tty }
+  & (Join-Path $aqui "vm-teclado.ps1") @a }
+function Captura([string]$nombre) { $f = Join-Path $dir $nombre; VB controlvm $Nombre screenshotpng $f | Out-Null; $f }
+function Paso([string]$t) { Write-Host ("[{0:HH:mm:ss}] {1}" -f (Get-Date), $t) -ForegroundColor Yellow }
+
+# Espera a una pantalla gráfica "llena" (el inicio de sesión pesa más de 150 KB en PNG)
+function EsperaPantalla([int]$max, [string]$prefijo) {
+  $ini = Get-Date
+  while (((Get-Date) - $ini).TotalSeconds -lt $max) {
+    Start-Sleep 10
+    $t = [int]((Get-Date) - $ini).TotalSeconds
+    $f = Captura ("{0}-{1:D3}s.png" -f $prefijo, $t)
+    if ((Get-Item $f).Length -gt 150000 -and $t -gt 40) { return $t }
+  }
+  throw "No ha llegado a la pantalla de inicio de sesión en $max s"
+}
+# Espera a que aparezca un texto en el puerto serie
+function EsperaSerie([string]$texto, [int]$max) {
+  $ini = Get-Date
+  while (((Get-Date) - $ini).TotalSeconds -lt $max) {
+    Start-Sleep 10
+    if ((Test-Path $serie) -and (Select-String -Path $serie -SimpleMatch $texto -Quiet)) { return }
+  }
+  throw "No ha aparecido «$texto» en el puerto serie en $max s"
+}
+function EntraEnConsola([string]$u, [string]$clave) {
+  Teclado -Tty 2 -Espera 3
+  Teclado -Texto $u -Intro -Espera 3
+  if ($clave) { Teclado -Texto $clave -Intro -Espera 5 }
+  # VirtualBox teclea con la distribución de EE. UU.; la consola usa la española
+  if ($clave) { Teclado -Texto "echo $clave | sudo -S loadkeys us" -Intro -Espera 4 }
+  else { Teclado -Texto "sudo loadkeys us" -Intro -Espera 4 }
+  Teclado -Texto "export SYSTEMD_PAGER=cat" -Intro
+}
+
+# ---------------------------------------------------------------- 1. sesión en vivo
+Paso "1/4 Arrancando la ISO con un disco vacío de 40 GB ($Firmware)"
+& (Join-Path $aqui "probar-vm.ps1") -Iso $Iso -Firmware $Firmware -Nombre $Nombre -Disco 40 `
+  -Segundos 20 -Intervalo 10 -NoApagar -Serie $serie -Capturas $dir
+$t = EsperaPantalla 900 "1-vivo"
+Paso "   Inicio de sesión en vivo a los ~$t s"
+
+# ---------------------------------------------------------------- 2. instalación
+Paso "2/4 Instalando con blaro-instalar-texto (modo $Modo)"
+EntraEnConsola "blaro" ""
+Teclado -Texto "sudo blaro-instalar-texto --disco /dev/sda --usuario $Usuario --equipo robot-prueba --clave $Clave --modo $Modo --si 2>&1 | sudo tee /dev/ttyS0; echo FIN-INSTALACION `${PIPESTATUS[0]} | sudo tee /dev/ttyS0" -Intro
+EsperaSerie "FIN-INSTALACION" 1500
+Captura "2-instalado.png" | Out-Null
+$fin = Select-String -Path $serie -Pattern "FIN-INSTALACION (\d+)" | Select-Object -Last 1
+if (-not $fin -or $fin.Matches[0].Groups[1].Value -ne "0") { throw "La instalación ha fallado: mira $serie" }
+Paso "   Instalación correcta"
+
+# ---------------------------------------------------------------- 3. primer arranque desde el disco
+Paso "3/4 Arrancando desde el disco (sin la ISO)"
+VB controlvm $Nombre poweroff | Out-Null; Start-Sleep 4
+VB storageattach $Nombre --storagectl SATA --port 0 --device 0 --type dvddrive --medium emptydrive | Out-Null
+VB startvm $Nombre --type headless | Out-Null
+$ini = Get-Date
+foreach ($s in 5, 10, 15, 20, 30) { Start-Sleep 5; Captura ("3-disco-{0:D3}s.png" -f [int]((Get-Date) - $ini).TotalSeconds) | Out-Null }
+if ($Modo -eq "aula") { $t = EsperaPantalla 600 "3-disco"; Paso "   Inicio de sesión a los ~$t s" }
+else { Start-Sleep 90; Captura "3-disco-consola.png" | Out-Null }
+
+# ---------------------------------------------------------------- 4. pruebas dentro del sistema instalado
+Paso "4/4 blaro-pruebas en el sistema instalado"
+EntraEnConsola $Usuario $Clave
+Teclado -Texto "blaro-pruebas serie > /dev/null 2>&1" -Intro
+EsperaSerie "FIN BLARO-PRUEBAS" 900
+Captura "4-pruebas.png" | Out-Null
+VB controlvm $Nombre poweroff | Out-Null
+Paso "Hecho. Resultados en $dir"

@@ -22,7 +22,8 @@ param(
   [int]$Intervalo = 4,
   [string]$Capturas = "",
   [switch]$Ventana,
-  [switch]$NoApagar
+  [switch]$NoApagar,
+  [string]$Serie = ""    # fichero donde volcar el puerto serie COM1 (/dev/ttyS0)
 )
 $ErrorActionPreference = "Stop"
 $vbox = "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe"
@@ -46,6 +47,11 @@ VB createvm --name $Nombre --ostype Ubuntu_64 --register | Out-Null
 VB modifyvm $Nombre --memory $MemoriaMB --cpus $Cpus --firmware $Firmware `
   --graphicscontroller vmsvga --vram 64 --audio-driver none --nic1 nat `
   --boot1 dvd --boot2 disk --boot3 none --rtc-use-utc on --mouse usbtablet | Out-Null
+if ($Serie) {
+  if (-not [IO.Path]::IsPathRooted($Serie)) { $Serie = Join-Path (Get-Location).Path $Serie }
+  if (Test-Path $Serie) { Remove-Item $Serie }
+  VB modifyvm $Nombre --uart1 0x3F8 4 --uartmode1 file $Serie | Out-Null
+}
 VB storagectl $Nombre --name SATA --add sata --controller IntelAhci --portcount 2 | Out-Null
 VB storageattach $Nombre --storagectl SATA --port 0 --device 0 --type dvddrive --medium $Iso | Out-Null
 if ($Disco -gt 0) {
