@@ -34,7 +34,8 @@ function Teclado { param([string]$Texto = "", [switch]$Intro, [int]$Tty = 0, [in
   $a = @{ Vm = $Nombre; Espera = $Espera }
   if ($Texto) { $a.Texto = $Texto }; if ($Intro) { $a.Intro = $true }; if ($Tty) { $a.Tty = $Tty }
   & (Join-Path $aqui "vm-teclado.ps1") @a }
-function Captura([string]$nombre) { $f = Join-Path $dir $nombre; VB controlvm $Nombre screenshotpng $f | Out-Null; $f }
+# Ojo: PowerShell no distingue mayúsculas, así que el parámetro no puede llamarse $nombre (pisaría $Nombre, la VM)
+function Captura([string]$fichero) { $f = Join-Path $dir $fichero; VB controlvm $Nombre screenshotpng $f | Out-Null; $f }
 function Paso([string]$t) { Write-Host ("[{0:HH:mm:ss}] {1}" -f (Get-Date), $t) -ForegroundColor Yellow }
 
 # Espera a una pantalla gráfica "llena" (el inicio de sesión pesa más de 150 KB en PNG)
