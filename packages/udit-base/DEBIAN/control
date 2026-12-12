@@ -4,7 +4,7 @@ Section: misc
 Priority: optional
 Architecture: all
 Maintainer: Alejandro Blanco Rodríguez <blaro-udit@robita-lab.invalid>
-Depends: ca-certificates, curl, gnupg, sudo, bash-completion, nano, less, squashfs-tools, fdisk, dosfstools, e2fsprogs, udit-branding (= @VERSION@)
+Depends: ca-certificates, curl, gnupg, sudo, bash-completion, nano, less, squashfs-tools, zstd, fdisk, dosfstools, e2fsprogs, udit-branding (= @VERSION@)
 Homepage: https://github.com/alexxblaro16/blaro-udit
 Description: Base común de Blaro-UDIT: repositorios, entorno y herramientas
  Repositorios de ROS 2, VSCodium, Firefox (.deb de Mozilla), Metasploit y el

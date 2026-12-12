@@ -65,8 +65,9 @@ function EntraEnConsola([string]$u, [string]$clave) {
   Teclado -Texto $u -Intro -Espera 3
   if ($clave) { Teclado -Texto $clave -Intro -Espera 5 }
   # VirtualBox teclea con la distribución de EE. UU.; la consola usa la española
-  if ($clave) { Teclado -Texto "echo $clave | sudo -S loadkeys us" -Intro -Espera 4 }
-  else { Teclado -Texto "sudo loadkeys us" -Intro -Espera 4 }
+  # Hasta cambiar la distribución solo se teclean letras, números y espacios (iguales en las dos)
+  Teclado -Texto "sudo loadkeys us" -Intro -Espera 4
+  if ($clave) { Teclado -Texto $clave -Intro -Espera 4 }
   Teclado -Texto "export SYSTEMD_PAGER=cat" -Intro
 }
 
@@ -80,6 +81,8 @@ Paso "   Inicio de sesión en vivo a los ~$t s"
 # ---------------------------------------------------------------- 2. instalación
 Paso "2/4 Instalando con blaro-instalar-texto (modo $Modo)"
 EntraEnConsola "blaro" ""
+# Vigilante: cada 5 s, memoria y procesos que más gastan, al puerto serie (por si se cuelga)
+Teclado -Texto "(while sleep 5; do { date +%T; free -m | sed -n 2,3p; ps -eo pid,pcpu,rss,args --sort=-pcpu | head -6 | cut -c1-150; } | sudo tee -a /dev/ttyS0 >/dev/null; done) &" -Intro
 Teclado -Texto "sudo blaro-instalar-texto --disco /dev/sda --usuario $Usuario --equipo robot-prueba --clave $Clave --modo $Modo --si 2>&1 | sudo tee /dev/ttyS0; echo FIN-INSTALACION `${PIPESTATUS[0]} | sudo tee /dev/ttyS0" -Intro
 EsperaSerie "FIN-INSTALACION" 1500
 Captura "2-instalado.png" | Out-Null

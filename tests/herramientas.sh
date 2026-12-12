@@ -51,7 +51,7 @@ fi
 if tiene udit-aula; then
   prueba aula Firefox "firefox --version"
   prueba aula VSCodium "codium --version --no-sandbox --user-data-dir /tmp/codium-prueba"
-  prueba aula XFCE "xfce4-session --version"
+  prueba aula XFCE "test -x /usr/bin/xfce4-session"  # --version necesita pantalla gráfica
 fi
 echo; echo "$((T-F)) de $T herramientas responden."
 exit $F
