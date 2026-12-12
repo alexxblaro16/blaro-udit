@@ -8,5 +8,11 @@ if [ "$1" = configure ]; then
   fi
   # SSH activo: el robot se maneja en remoto
   systemctl enable ssh.service >/dev/null 2>&1 || true
+  # Servicios que el robot no necesita en reposo (unos 20 MB):
+  #  - lttng-sessiond lo trae ros-jazzy-tracetools; «lttng» lo arranca solo cuando se traza
+  #  - filter-chain de PipeWire crea dispositivos de audio virtuales que el robot no usa
+  systemctl disable lttng-sessiond.service >/dev/null 2>&1 || true
+  systemctl --global disable filter-chain.service >/dev/null 2>&1 || true
+  sysctl -q -p /usr/lib/sysctl.d/60-blaro-robot.conf >/dev/null 2>&1 || true
 fi
 exit 0
