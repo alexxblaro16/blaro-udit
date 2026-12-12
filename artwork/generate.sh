@@ -27,13 +27,8 @@ svg fondo-arranque.svg grub-fondo.png 1920 1080
 svg fondo-escritorio.svg escritorio.png 1920 1080
 svg fondo-escritorio.svg escritorio-1024.png 1024 576
 
-# Icono cuadrado (símbolo de la B) para el menú, el instalador y el gestor de sesión
-cat > "$OUT/icono.svg" <<'EOF'
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 180 180">
-  <polygon points="90,0 168,45 168,135 90,180 12,135 12,45" fill="#f5b301"/>
-  <text x="90" y="128" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="110" fill="#0f1724">B</text>
-</svg>
-EOF
+# Icono cuadrado (engranaje con la U, ver artwork/logo) para el menú, el instalador y el gestor de sesión
+cp "$SRC/blaro-udit-simbolo.svg" "$OUT/icono.svg"
 rsvg-convert -w 256 "$OUT/icono.svg" -o "$OUT/icono.png"
 rsvg-convert -w 64 "$OUT/icono.svg" -o "$OUT/icono-64.png"
 

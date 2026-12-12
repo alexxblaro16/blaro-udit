@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Blaro-UDIT"><title>Blaro-UDIT</title><!-- Logo de Blaro-UDIT. Diseño de Blaro Studio. --><g>
+    <clipPath id="tuercas"><rect x="0" y="44" width="200" height="112"/></clipPath>
+    <polygon points="100,6 181.4,53 181.4,147 100,194 18.6,147 18.6,53" fill="#eee865"/>
+    <g clip-path="url(#tuercas)">
+      <rect x="60" y="30" width="62" height="140" fill="#181818"/>
+      <circle cx="118" cy="68" r="36" fill="#181818"/>
+      <circle cx="122" cy="130" r="38" fill="#181818"/>
+    </g>
+    <rect x="82" y="63" width="42" height="9" rx="4.5" fill="#eee865"/>
+    <rect x="82" y="126" width="46" height="9" rx="4.5" fill="#eee865"/>
+    <polygon points="166,86 146,99 166,112" fill="#eee865"/>
+    <path d="M60 99 H48" stroke="#181818" stroke-width="14"/>
+    <circle cx="42" cy="99" r="11" fill="#ffffff" stroke="#181818" stroke-width="5"/>
+    
+  </g></svg>
