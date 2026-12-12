@@ -120,9 +120,22 @@ fi
 echo "$EQUIPO" > "$DESTINO/etc/hostname"
 printf '127.0.0.1\tlocalhost\n127.0.1.1\t%s\n::1\tlocalhost ip6-localhost ip6-loopback\n' "$EQUIPO" > "$DESTINO/etc/hosts"
 
-for m in dev dev/pts proc sys run; do mount --bind "/$m" "$DESTINO/$m"; done
+for m in dev dev/pts proc sys; do mount --bind "/$m" "$DESTINO/$m"; done
+# /run propio y vacío: con el /run de la sesión en vivo, los scripts de los paquetes
+# (systemctl daemon-reload al quitar casper) actuaban sobre el systemd de la sesión en vivo
+# y la dejaban colgada
+mount -t tmpfs -o mode=0755 tmpfs "$DESTINO/run"
 [ -d /sys/firmware/efi/efivars ] && mount --bind /sys/firmware/efi/efivars "$DESTINO/sys/firmware/efi/efivars" || true
 enchroot() { chroot "$DESTINO" /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin LANG=es_ES.UTF-8 DEBIAN_FRONTEND=noninteractive "$@"; }
+# Órdenes largas (apt, initramfs): su salida va al registro y se enseña sangrada,
+# nunca leen del teclado y tienen un tiempo máximo, para que un fallo no deje la instalación colgada
+REGISTRO=/var/log/blaro-instalar-texto.log
+: > "$REGISTRO"
+largo() { local max=$1; shift
+  echo "+ $*" >> "$REGISTRO"
+  timeout --kill-after=30 "$max" chroot "$DESTINO" /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin \
+    LANG=es_ES.UTF-8 DEBIAN_FRONTEND=noninteractive "$@" < /dev/null 2>&1 | tee -a "$REGISTRO" | sed 's/^/     /'
+  return "${PIPESTATUS[0]}"; }
 
 # ---------------------------------------------------------------- usuario
 dice "4/6 Usuario $USUARIO"
@@ -139,7 +152,7 @@ enchroot systemd-machine-id-setup >/dev/null
 
 # ---------------------------------------------------------------- limpiar lo de la sesión en vivo
 dice "5/6 Quitando lo que solo sirve en vivo"
-enchroot apt-get purge -y -q casper calamares udit-instalador >/dev/null 2>&1 || true
+largo 600 apt-get purge -y -q casper calamares udit-instalador || echo "  Aviso: no se han podido quitar los paquetes del modo en vivo (mira $REGISTRO)"
 rm -f "$DESTINO/etc/casper.conf"
 if [ "$MODO" = robot ]; then
   enchroot systemctl set-default multi-user.target >/dev/null
@@ -150,7 +163,7 @@ enchroot systemctl enable ssh >/dev/null 2>&1 || true
 
 # ---------------------------------------------------------------- arranque
 dice "6/6 Initramfs y GRUB"
-enchroot update-initramfs -c -k all >/dev/null 2>&1 || enchroot update-initramfs -u -k all >/dev/null
+largo 900 update-initramfs -c -k all || largo 900 update-initramfs -u -k all || falla "update-initramfs ha fallado (mira $REGISTRO)"
 if [ "$FIRMWARE" = uefi ]; then
   # Con Secure Boot, el GRUB firmado busca su configuración en EFI/ubuntu (ver ADR-0008).
   # Además se copia a la ruta de respaldo EFI/BOOT/BOOTX64.EFI por si el firmware

@@ -59,7 +59,9 @@ function EsperaSerie([string]$texto, [int]$max) {
   throw "No ha aparecido «$texto» en el puerto serie en $max s"
 }
 function EntraEnConsola([string]$u, [string]$clave) {
-  Teclado -Tty 2 -Espera 3
+  # Al aparecer LightDM el sistema sigue arrancando (autologin, X): si se teclea ya, se pierde
+  Start-Sleep 30
+  Teclado -Tty 2 -Espera 5
   Teclado -Texto $u -Intro -Espera 3
   if ($clave) { Teclado -Texto $clave -Intro -Espera 5 }
   # VirtualBox teclea con la distribución de EE. UU.; la consola usa la española
