@@ -16,6 +16,28 @@ Plan de versiones hasta la 1.0 (una por fase del proyecto):
 ## [Sin publicar]
 
 ### Añadido
+- `blaro-instalar-texto`: instalador sin escritorio para la variante robot (particiones GPT para UEFI o BIOS, copia del sistema, usuario, `fstab`, swap y GRUB) y para las pruebas automáticas.
+- `blaro-pruebas`: ejecuta todas las comprobaciones en el equipo (`systemd-analyze`, sin marca de Ubuntu, herramientas, robot y métricas) y puede volcarlas al puerto serie.
+- `tools/probar-instalacion.ps1`: prueba completa en VirtualBox (arranca la ISO, instala, arranca desde el disco y ejecuta `blaro-pruebas`). `tools/vm-teclado.ps1` escribe en la VM; `probar-vm.ps1 -Serie` guarda el puerto serie.
+- Opciones avanzadas en el menú de la ISO: diagnóstico (mensajes en pantalla y por el puerto serie) y arranque copiando el sistema a la RAM.
+- Entregables en PDF desde la documentación (`make documentos`): requisitos y diseño, y manual.
+- ADR-0008: instalador gráfico Calamares.
+- Modo robot de `blaro-perfil`: además de arrancar sin escritorio, desactiva los servicios de escritorio.
+
+### Corregido
+- Se veía la barra de la opción elegida en GRUB (faltaban piezas del estilo *pixmap*).
+- La sesión en vivo no entraba sola en el escritorio (faltaba `user-session=xfce` en LightDM).
+- El indicador de idioma de LightDM mostraba `[language_code]`.
+- La consola imprimía el aviso legal de Ubuntu (`/etc/legal`): ahora es el propio.
+- `ldconfig` se ejecutaba en cada arranque en vivo (1 min 7 s): ahora se deja hecho al construir.
+- La construcción fallaba si el repositorio APT publicado todavía no existía.
+- `metricas.sh` dejaba el arranque en formato «3min 28s»: ahora lo da en segundos.
+
+## [0.1.0] - 2026-12-12
+
+Primera ISO que arranca: logos en GRUB, Plymouth y LightDM. Resultados en `docs/pruebas/v0.1.0/`.
+
+### Añadido
 - Estructura del repositorio, licencia GPL-3.0 y configuración de la construcción (`config/build.conf`).
 - Identidad visual provisional en SVG (UDIT, ROBITA-LAB y Blaro-UDIT) y generador de imágenes (`artwork/generate.sh`): fondos de GRUB y escritorio, logos de Plymouth y fuentes de GRUB.
 - Paquete `udit-branding`: tema de GRUB, animación de Plymouth con los dos logos, fondo de LightDM, `/etc/os-release`, `/etc/lsb-release`, `/etc/issue` y mensaje de bienvenida, apartando los de Ubuntu con `dpkg-divert`.
