@@ -68,7 +68,7 @@ XKBOPTIONS=""
 BACKSPACE="guess"
 EOF
 
-log "Paquetes de Blaro-UDIT: $(tr '\n' ' ' < /tmp/blaro/paquetes.list)"
+log "Paquetes de Blaro-UDIT: $(grep -v '^#' /tmp/blaro/paquetes.list | tr '\n' ' ')"
 # Primero la base: trae los repositorios de ROS 2, VSCodium, Firefox y Metasploit
 apt_inst udit-branding udit-base
 rm -f /etc/apt/sources.list.d/metasploit.sources.disabled
