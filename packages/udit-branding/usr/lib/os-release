@@ -1,0 +1,12 @@
+PRETTY_NAME="Blaro-UDIT @VERSION@"
+NAME="Blaro-UDIT"
+VERSION_ID="@VERSION@"
+VERSION="@VERSION@ (@CODENAME@)"
+VERSION_CODENAME=noble
+ID=blaro-udit
+ID_LIKE="ubuntu debian"
+HOME_URL="https://github.com/alexxblaro16/blaro-udit"
+SUPPORT_URL="https://github.com/alexxblaro16/blaro-udit/issues"
+BUG_REPORT_URL="https://github.com/alexxblaro16/blaro-udit/issues"
+UBUNTU_CODENAME=noble
+LOGO=blaro-udit

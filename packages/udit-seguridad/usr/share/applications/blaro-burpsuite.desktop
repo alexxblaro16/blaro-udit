@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Burp Suite Community
+Comment=Análisis de seguridad de aplicaciones web (solo laboratorio)
+Exec=/usr/lib/blaro-udit/aviso/bin/burpsuite
+Terminal=true
+Icon=security-high
+Categories=Network;Security;

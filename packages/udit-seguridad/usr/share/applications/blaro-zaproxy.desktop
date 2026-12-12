@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=OWASP ZAP
+Comment=Escáner de seguridad web (solo laboratorio)
+Exec=/usr/lib/blaro-udit/aviso/bin/zaproxy
+Terminal=true
+Icon=security-high
+Categories=Network;Security;

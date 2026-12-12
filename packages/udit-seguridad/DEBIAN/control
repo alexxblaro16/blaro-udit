@@ -1,0 +1,25 @@
+Package: udit-seguridad
+Version: @VERSION@
+Section: metapackages
+Priority: optional
+Architecture: all
+Maintainer: Alejandro Blanco Rodríguez <blaro-udit@robita-lab.invalid>
+Depends: udit-base (= @VERSION@),
+ ufw, nftables, suricata, lynis, fail2ban, gvm, openssh-server,
+ metasploit-framework, john, hydra, aircrack-ng,
+ sleuthkit, autopsy, python3-pandas, default-jre
+Recommends: zenity
+Homepage: https://github.com/alexxblaro16/blaro-udit
+Description: Perfil Seguridad de Blaro-UDIT (defensa y hacking ético de laboratorio)
+ Defensa: cortafuegos (ufw, nftables), detección de intrusiones (Suricata),
+ auditoría (Lynis), bloqueo de ataques de fuerza bruta (fail2ban), escaneo
+ de vulnerabilidades (OpenVAS / Greenbone) y SSH.
+ .
+ Hacking ético, solo en el laboratorio y en redes autorizadas: Metasploit,
+ Burp Suite Community y OWASP ZAP (se descargan de sus webs oficiales la
+ primera vez, porque sus licencias o su tamaño no permiten meterlos aquí),
+ John the Ripper, Hydra y aircrack-ng. Forense: Autopsy y The Sleuth Kit,
+ y análisis de registros con pandas.
+ .
+ Al abrir por primera vez una herramienta de ataque se muestra el aviso de
+ uso exclusivo en el laboratorio.

@@ -1,0 +1,18 @@
+#!/bin/bash
+# blaro-ayuda: chuleta de Blaro-UDIT en la terminal.
+. /usr/lib/os-release
+cat <<AYUDA
+
+  $PRETTY_NAME  ·  UDIT · ROBITA-LAB
+
+  Perfiles          blaro-perfil            (lista, instalar, modo robot|aula)
+  Comprobar robot   blaro-robot-check       (ROS 2, Arduino, audio, IA)
+  ROS 2             ros2 run demo_nodes_cpp talker   /   ros2 run demo_nodes_py listener
+  Arduino           arduino-cli board list
+  IA local          blaro-ia                (voz y modelo de lenguaje locales)
+  Actualizar        sudo apt update && sudo apt upgrade
+  Documentación     /usr/share/doc/blaro-udit   ·   $HOME_URL
+
+  Las herramientas de hacking ético son solo para el laboratorio y redes autorizadas.
+
+AYUDA

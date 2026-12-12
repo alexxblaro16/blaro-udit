@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Logo PROVISIONAL de ROBITA-LAB, dibujado para Blaro-UDIT (no es el oficial). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="200" viewBox="0 0 640 200">
+  <g transform="translate(20,20)">
+    <!-- antena -->
+    <line x1="80" y1="8" x2="80" y2="34" stroke="#22d3ee" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="80" cy="8" r="9" fill="#f5b301"/>
+    <!-- cabeza -->
+    <rect x="18" y="34" width="124" height="104" rx="30" fill="none" stroke="#22d3ee" stroke-width="10"/>
+    <!-- ojos -->
+    <circle cx="57" cy="80" r="13" fill="#22d3ee"/>
+    <circle cx="103" cy="80" r="13" fill="#22d3ee"/>
+    <!-- sonrisa -->
+    <path d="M55 110 Q80 128 105 110" fill="none" stroke="#f5b301" stroke-width="8" stroke-linecap="round"/>
+    <!-- orejas -->
+    <rect x="2" y="70" width="14" height="32" rx="6" fill="#22d3ee"/>
+    <rect x="144" y="70" width="14" height="32" rx="6" fill="#22d3ee"/>
+  </g>
+  <text x="200" y="112" font-family="DejaVu Sans" font-weight="bold" font-size="58" fill="#e6edf5">ROBITA<tspan fill="#22d3ee">-LAB</tspan></text>
+  <text x="202" y="150" font-family="DejaVu Sans" font-size="22" fill="#8aa0b8">laboratorio de robótica · UDIT</text>
+</svg>

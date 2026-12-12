@@ -1,0 +1,48 @@
+#!/bin/bash
+# blaro-perfil: ver e instalar los perfiles de Blaro-UDIT y cambiar el modo de arranque.
+set -euo pipefail
+
+PERFILES=(udit-robot udit-redes udit-seguridad udit-aula)
+declare -A DESC=(
+  [udit-robot]="Robot: ROS 2 Jazzy, Arduino, voz e IA local (núcleo, sin escritorio)"
+  [udit-redes]="Redes: Wireshark, nmap, tcpdump, iperf3, mtr, dig..."
+  [udit-seguridad]="Seguridad: cortafuegos, IDS, auditoría y hacking ético de laboratorio"
+  [udit-aula]="Aula: escritorio XFCE, navegador, VSCodium y guías"
+)
+
+instalado() { dpkg-query -W -f='${Status}' "$1" 2>/dev/null | grep -q "install ok installed"; }
+
+uso() {
+  cat <<AYUDA
+Uso: blaro-perfil [orden]
+
+  lista               perfiles disponibles y cuáles están instalados (por defecto)
+  instalar PERFIL     instala un perfil (robot, redes, seguridad o aula)
+  quitar PERFIL       desinstala un perfil
+  modo robot          arranca sin escritorio (menos memoria; ideal en el robot)
+  modo aula           arranca con escritorio gráfico
+AYUDA
+}
+
+nombre() { case "$1" in udit-*) echo "$1";; *) echo "udit-$1";; esac; }
+
+case "${1:-lista}" in
+  lista)
+    for p in "${PERFILES[@]}"; do
+      if instalado "$p"; then m="[x]"; else m="[ ]"; fi
+      printf '  %s %-15s %s\n' "$m" "$p" "${DESC[$p]}"
+    done
+    echo
+    echo "  Modo de arranque: $(systemctl get-default 2>/dev/null | sed 's/graphical.target/aula (escritorio)/; s/multi-user.target/robot (sin escritorio)/')"
+    ;;
+  instalar) sudo apt-get update && sudo apt-get install -y "$(nombre "${2:?Falta el perfil}")" ;;
+  quitar)   sudo apt-get remove -y "$(nombre "${2:?Falta el perfil}")" ;;
+  modo)
+    case "${2:-}" in
+      robot) sudo systemctl set-default multi-user.target && echo "Al reiniciar arrancará sin escritorio." ;;
+      aula)  sudo systemctl set-default graphical.target && echo "Al reiniciar arrancará con escritorio." ;;
+      *) uso; exit 1 ;;
+    esac ;;
+  -h|--help|ayuda) uso ;;
+  *) uso; exit 1 ;;
+esac

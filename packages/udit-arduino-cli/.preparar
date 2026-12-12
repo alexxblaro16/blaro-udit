@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Descarga el binario oficial de arduino-cli y comprueba su SHA256 publicado.
+set -euo pipefail
+P="$1"; V=1.6.0
+URL="https://github.com/arduino/arduino-cli/releases/download/v$V"
+F="arduino-cli_${V}_Linux_64bit.tar.gz"
+CACHE="${CACHE_DESCARGAS:-/var/tmp/blaro-descargas}"; mkdir -p "$CACHE"
+[ -f "$CACHE/$F" ] || curl -fsSL "$URL/$F" -o "$CACHE/$F"
+curl -fsSL "$URL/${V}-checksums.txt" | grep " $F\$" | sed "s#$F#$CACHE/$F#" | sha256sum -c --quiet
+mkdir -p "$P/usr/bin" "$P/usr/share/doc/udit-arduino-cli"
+tar -xzf "$CACHE/$F" -C "$P/usr/bin" arduino-cli
+tar -xzf "$CACHE/$F" -C "$P/usr/share/doc/udit-arduino-cli" LICENSE.txt

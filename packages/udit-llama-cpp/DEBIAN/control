@@ -1,0 +1,13 @@
+Package: udit-llama-cpp
+Version: 0.0.13171+blaro@VERSION@
+Section: science
+Priority: optional
+Architecture: amd64
+Maintainer: Alejandro Blanco Rodríguez <blaro-udit@robita-lab.invalid>
+Depends: libgomp1, libcurl4t64 | libcurl4
+Homepage: https://github.com/ggml-org/llama.cpp
+Description: llama.cpp (MIT) para el modelo de lenguaje local del robot
+ Binarios oficiales de llama.cpp (compilación b13171 para CPU x86_64):
+ llama-cli, llama-server y el resto de herramientas. Se elige frente a Ollama
+ porque pesa decenas de MB en lugar de más de un GB (no lleva librerías de
+ CUDA) y en el mini PC el modelo funciona en CPU.

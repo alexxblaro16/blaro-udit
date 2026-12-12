@@ -1,0 +1,12 @@
+out/
+*.iso
+*.deb
+!/packages/**/*.deb.keep
+__pycache__/
+*.pyc
+/apt/public/
+/apt/db/
+/apt/dists/
+/apt/pool/
+/artwork/build/
+.secrets/

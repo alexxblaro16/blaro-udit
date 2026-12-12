@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Mete en el paquete las imágenes generadas por artwork/generate.sh ($ARTE).
+set -euo pipefail
+P="$1"
+
+# Logos y fondos de uso general
+install -m644 "$ARTE"/logo-*.png "$ARTE"/escritorio*.png "$ARTE"/icono*.png "$ARTE"/icono.svg \
+  "$P/usr/share/blaro-udit/"
+install -m644 "$ARTE/icono.png" "$P/usr/share/pixmaps/blaro-udit.png"
+
+# Plymouth
+install -m644 "$ARTE"/logo-udit.png "$ARTE"/logo-robita.png "$ARTE"/logo-blaro-peq.png \
+  "$ARTE"/punto-*.png "$P/usr/share/plymouth/themes/blaro-udit/"
+
+# GRUB
+G="$P/usr/share/grub/themes/blaro-udit"
+install -m644 "$ARTE/grub-fondo.png" "$G/fondo.png"
+install -m644 "$ARTE"/sel_*.png "$ARTE"/terminal_c.png "$ARTE"/*.pf2 "$G/"
+
+# Fondo de escritorio de XFCE: se sustituye la imagen por defecto (ver postinst del
+# paquete udit-aula); aquí solo se deja el SVG con la imagen incrustada.
+mkdir -p "$P/usr/share/backgrounds/blaro-udit"
+install -m644 "$ARTE/escritorio.png" "$P/usr/share/backgrounds/blaro-udit/blaro-udit.png"

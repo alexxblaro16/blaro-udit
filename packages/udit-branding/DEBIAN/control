@@ -1,0 +1,15 @@
+Package: udit-branding
+Version: @VERSION@
+Section: misc
+Priority: optional
+Architecture: all
+Maintainer: Alejandro Blanco Rodríguez <blaro-udit@robita-lab.invalid>
+Depends: plymouth, plymouth-label, grub-common, base-files
+Recommends: lightdm-gtk-greeter
+Homepage: https://github.com/alexxblaro16/blaro-udit
+Description: Identidad visual de Blaro-UDIT (UDIT · ROBITA-LAB)
+ Logos de UDIT y ROBITA-LAB desde el primer segundo del arranque:
+ tema de GRUB, animación de Plymouth, fondo del inicio de sesión (LightDM)
+ y del escritorio, nombre del sistema en /etc/os-release, /etc/issue y el
+ mensaje de bienvenida de la terminal. Sustituye la marca de Ubuntu, que una
+ distribución derivada no puede usar.

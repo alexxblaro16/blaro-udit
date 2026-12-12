@@ -1,0 +1,6 @@
+# Metasploit Framework (Rapid7); no está en los repositorios de Ubuntu (perfil udit-seguridad)
+Types: deb
+URIs: https://apt.metasploit.com
+Suites: lucid
+Components: main
+Signed-By: /usr/share/keyrings/metasploit-framework.gpg

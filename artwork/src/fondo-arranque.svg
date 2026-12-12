@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fondo del menú de arranque (GRUB): los dos logos arriba y el menú debajo. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="35%" r="80%">
+      <stop offset="0" stop-color="#1b2a40"/>
+      <stop offset="1" stop-color="#0b111b"/>
+    </radialGradient>
+    <pattern id="rejilla" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#g)"/>
+  <rect width="1920" height="1080" fill="url(#rejilla)"/>
+  <image xlink:href="udit-provisional.svg" x="500" y="90" width="336" height="160"/>
+  <image xlink:href="robita-lab.svg" x="900" y="90" width="512" height="160"/>
+  <rect x="460" y="290" width="1000" height="3" fill="#f5b301"/>
+  <image xlink:href="blaro-udit.svg" x="1440" y="960" width="432" height="120"/>
+</svg>

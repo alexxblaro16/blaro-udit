@@ -1,0 +1,23 @@
+#!/bin/bash
+# Descarga a /opt las herramientas web de pentesting que no se pueden redistribuir
+# dentro de la ISO (Burp Suite Community, por licencia) o que pesan demasiado
+# (OWASP ZAP). Se bajan siempre de la web oficial del fabricante.
+# Uso: sudo udit-descargar-web burp|zap
+set -euo pipefail
+[ "$(id -u)" -eq 0 ] || exec sudo "$0" "$@"
+case "${1:-}" in
+  burp)
+    D=/opt/burpsuite; mkdir -p "$D"
+    echo ">> Descargando Burp Suite Community de portswigger.net (licencia de PortSwigger)"
+    curl -fL# "https://portswigger.net/burp/releases/download?product=community&type=Jar" -o "$D/burpsuite_community.jar"
+    ;;
+  zap)
+    D=/opt/zaproxy; mkdir -p "$D"
+    V="$(curl -fsSL https://api.github.com/repos/zaproxy/zaproxy/releases/latest | python3 -c 'import json,sys; print(json.load(sys.stdin)["tag_name"].lstrip("v"))')"
+    echo ">> Descargando OWASP ZAP $V (Apache-2.0) de GitHub"
+    curl -fL# "https://github.com/zaproxy/zaproxy/releases/download/v$V/ZAP_${V}_Linux.tar.gz" -o /tmp/zap.tgz
+    tar -xzf /tmp/zap.tgz -C "$D" --strip-components=1 && rm /tmp/zap.tgz
+    ;;
+  *) echo "Uso: sudo udit-descargar-web burp|zap"; exit 1 ;;
+esac
+echo ">> Hecho."

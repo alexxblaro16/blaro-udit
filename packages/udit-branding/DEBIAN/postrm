@@ -1,0 +1,22 @@
+#!/bin/sh
+# Al quitar el paquete se devuelve todo a como lo dejó Ubuntu.
+set -e
+
+devolver() {
+  dpkg-divert --package udit-branding --remove --rename \
+    --divert "$1.ubuntu" "$1" >/dev/null
+}
+
+case "$1" in
+  remove|purge|abort-install)
+    update-alternatives --remove default.plymouth \
+      /usr/share/plymouth/themes/blaro-udit/blaro-udit.plymouth 2>/dev/null || true
+    devolver /usr/lib/os-release
+    devolver /etc/issue
+    devolver /etc/issue.net
+    devolver /etc/lsb-release
+    devolver /etc/update-motd.d/10-help-text
+    devolver /etc/update-motd.d/91-contract-ua-esm-status
+    ;;
+esac
+exit 0

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Guías de las asignaturas
+Comment=Guías de Blaro-UDIT para Sistemas Operativos, Redes, Seguridad y Robótica
+Exec=xdg-open /usr/share/doc/blaro-udit/guias/index.html
+Icon=/usr/share/blaro-udit/icono.png
+Categories=Education;Documentation;

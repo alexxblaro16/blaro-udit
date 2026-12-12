@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/lib/blaro-udit/aviso-laboratorio john "$@"

@@ -1,0 +1,22 @@
+Package: udit-robot
+Version: @VERSION@
+Section: metapackages
+Priority: optional
+Architecture: all
+Maintainer: Alejandro Blanco Rodríguez <blaro-udit@robita-lab.invalid>
+Depends: udit-base (= @VERSION@),
+ ros-jazzy-ros-base, ros-jazzy-demo-nodes-cpp, ros-jazzy-demo-nodes-py,
+ python3-colcon-common-extensions, python3-rosdep, python3-pip, python3-venv,
+ python3-serial, python3-numpy, python3-opencv,
+ udit-arduino-cli, udit-llama-cpp,
+ pipewire, wireplumber, pipewire-alsa, alsa-utils, espeak-ng,
+ openssh-server, git, build-essential, cmake
+Homepage: https://github.com/alexxblaro16/blaro-udit
+Description: Perfil Robot de Blaro-UDIT (núcleo del robot de ROBITA-LAB)
+ ROS 2 Jazzy (ros-base y nodos de demostración), colcon y rosdep, Python 3
+ con rclpy, comunicación con los Arduinos (arduino-cli, pyserial y reglas
+ udev), audio para voz (PipeWire/ALSA, espeak-ng), visión (OpenCV), modelo
+ de lenguaje local (llama.cpp), SSH y Git. No necesita escritorio.
+ .
+ La voz neuronal (Vosk, Whisper, Piper) y la memoria del RAG (Chroma, FAISS)
+ se instalan con «blaro-ia instalar».

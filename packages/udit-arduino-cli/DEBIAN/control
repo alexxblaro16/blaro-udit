@@ -1,0 +1,12 @@
+Package: udit-arduino-cli
+Version: 1.6.0+blaro@VERSION@
+Section: devel
+Priority: optional
+Architecture: amd64
+Maintainer: Alejandro Blanco Rodríguez <blaro-udit@robita-lab.invalid>
+Provides: arduino-cli
+Homepage: https://arduino.github.io/arduino-cli/
+Description: arduino-cli oficial (Arduino SA, GPL-3.0) empaquetado para Blaro-UDIT
+ Compila y sube programas a los Arduinos del robot desde la terminal.
+ Ubuntu 24.04 no lo trae en sus repositorios; este paquete lleva el binario
+ oficial de la versión 1.6.0, comprobado con su suma SHA256.

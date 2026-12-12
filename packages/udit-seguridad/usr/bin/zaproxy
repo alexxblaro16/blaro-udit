@@ -1,0 +1,7 @@
+#!/bin/bash
+# Lanzador de OWASP ZAP: lo descarga de GitHub la primera vez.
+if [ ! -x /opt/zaproxy/zap.sh ]; then
+  echo "OWASP ZAP no está descargado. Se baja de GitHub (requiere internet, unos 250 MB)."
+  udit-descargar-web zap || exit 1
+fi
+exec /opt/zaproxy/zap.sh "$@"

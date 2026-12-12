@@ -1,0 +1,18 @@
+# Blaro-UDIT: Arduinos y adaptadores USB-serie del robot.
+# - Acceso para el grupo dialout y para el usuario con sesión abierta (uaccess)
+# - Enlace estable /dev/arduino/<número de serie> además de /dev/ttyACM* o /dev/ttyUSB*
+# - ModemManager no los toca (si no, «secuestra» el puerto unos segundos al enchufar)
+SUBSYSTEM!="tty", GOTO="blaro_arduino_fin"
+# Arduino y Genuino oficiales
+ATTRS{idVendor}=="2341", GOTO="blaro_arduino"
+ATTRS{idVendor}=="2a03", GOTO="blaro_arduino"
+# Clones con CH340/CH341, FTDI y CP210x
+ATTRS{idVendor}=="1a86", GOTO="blaro_arduino"
+ATTRS{idVendor}=="0403", GOTO="blaro_arduino"
+ATTRS{idVendor}=="10c4", GOTO="blaro_arduino"
+GOTO="blaro_arduino_fin"
+LABEL="blaro_arduino"
+MODE="0660", GROUP="dialout", TAG+="uaccess", ENV{ID_MM_DEVICE_IGNORE}="1"
+ENV{ID_SERIAL_SHORT}=="?*", SYMLINK+="arduino/$env{ID_SERIAL_SHORT}"
+ENV{ID_SERIAL_SHORT}!="?*", SYMLINK+="arduino/%k"
+LABEL="blaro_arduino_fin"

@@ -1,0 +1,34 @@
+#!/bin/bash
+# Aviso de uso exclusivo en el laboratorio. Lo llaman los envoltorios de las
+# herramientas de ataque antes de ejecutar la herramienta real.
+# Uso: aviso-laboratorio <herramienta> [argumentos...]
+set -euo pipefail
+HERRAMIENTA="$1"; shift
+MARCA="${XDG_CONFIG_HOME:-$HOME/.config}/blaro-udit/aviso-laboratorio-aceptado"
+TEXTO="AVISO · Herramienta de hacking ético: $HERRAMIENTA
+
+Solo se puede usar en el laboratorio de UDIT · ROBITA-LAB y en redes y equipos
+para los que tengas autorización expresa. Atacar sistemas ajenos sin permiso es
+delito (artículos 197 bis y 264 del Código Penal).
+
+Este aviso solo se muestra la primera vez."
+
+if [ ! -f "$MARCA" ]; then
+  if [ -t 0 ]; then
+    printf '\n\033[1;33m%s\033[0m\n\n' "$TEXTO"
+    read -r -p "Escribe ACEPTO para continuar: " r
+    [ "$r" = ACEPTO ] || { echo "Cancelado."; exit 1; }
+  elif [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] && command -v zenity >/dev/null; then
+    zenity --question --title="Blaro-UDIT · solo laboratorio" --width=480 \
+      --ok-label="Acepto" --cancel-label="Cancelar" --text="$TEXTO" || exit 1
+  else
+    echo "$TEXTO" >&2
+  fi
+  mkdir -p "$(dirname "$MARCA")"; date -Is > "$MARCA"
+fi
+
+# Ejecutar la herramienta real: la primera del PATH que no sea un envoltorio
+PATH_REAL="$(echo "$PATH" | tr ':' '\n' | grep -vx '/usr/lib/blaro-udit/aviso/bin' | paste -sd:)"
+REAL="$(PATH="$PATH_REAL" command -v "$HERRAMIENTA" || true)"
+[ -n "$REAL" ] || { echo "No se encuentra $HERRAMIENTA" >&2; exit 127; }
+exec "$REAL" "$@"

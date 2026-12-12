@@ -1,0 +1,6 @@
+#!/bin/sh
+# Mensaje de bienvenida de Blaro-UDIT (terminal y SSH)
+. /usr/lib/os-release
+printf '\n  \033[1;33m⬢ %s\033[0m  ·  UDIT · ROBITA-LAB\n' "$PRETTY_NAME"
+printf '  El sistema del robot: ROS 2 Jazzy, redes, seguridad y aula.\n'
+printf '  Ayuda: blaro-ayuda   ·   Perfiles: blaro-perfil   ·   %s\n\n' "$HOME_URL"

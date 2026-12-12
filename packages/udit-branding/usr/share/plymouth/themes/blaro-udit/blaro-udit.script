@@ -1,0 +1,81 @@
+# Animación de carga de Blaro-UDIT (lenguaje de scripts de Plymouth).
+# Arriba, los logos de UDIT y ROBITA-LAB; debajo, una corona de puntos que gira
+# y, al pie, el logo de la distribución.
+
+Window.SetBackgroundTopColor(0.07, 0.11, 0.17);
+Window.SetBackgroundBottomColor(0.04, 0.07, 0.11);
+
+ancho = Window.GetWidth();
+alto = Window.GetHeight();
+
+# Escala para pantallas pequeñas (máquinas virtuales a 1024x768)
+escala = 1;
+if (ancho < 1500) escala = ancho / 1500;
+
+fun cargar(nombre) {
+  img = Image(nombre);
+  return img.Scale(img.GetWidth() * escala, img.GetHeight() * escala);
+}
+
+udit = cargar("logo-udit.png");
+robita = cargar("logo-robita.png");
+blaro = cargar("logo-blaro-peq.png");
+
+hueco = 60 * escala;
+total = udit.GetWidth() + hueco + robita.GetWidth();
+x0 = (ancho - total) / 2;
+y0 = alto * 0.30;
+
+s_udit = Sprite(udit);
+s_udit.SetPosition(x0, y0, 1);
+s_robita = Sprite(robita);
+s_robita.SetPosition(x0 + udit.GetWidth() + hueco, y0, 1);
+
+s_blaro = Sprite(blaro);
+s_blaro.SetPosition((ancho - blaro.GetWidth()) / 2, alto - blaro.GetHeight() - 40 * escala, 1);
+
+# Corona de puntos
+n = 10;
+radio = 46 * escala;
+cx = ancho / 2;
+cy = y0 + udit.GetHeight() + 150 * escala;
+amarillo = Image("punto-amarillo.png");
+cian = Image("punto-cian.png");
+for (i = 0; i < n; i++) {
+  if (i % 2 == 0) punto[i] = Sprite(amarillo); else punto[i] = Sprite(cian);
+}
+
+paso = 0;
+fun refrescar() {
+  paso++;
+  for (i = 0; i < n; i++) {
+    angulo = (i / n) * 2 * Math.Pi + paso * 0.06;
+    punto[i].SetPosition(cx + radio * Math.Cos(angulo) - 12, cy + radio * Math.Sin(angulo) - 12, 2);
+    # Efecto de estela: los puntos se encienden uno tras otro
+    fase = Math.Int((paso / 4) % n);
+    d = (i - fase + n) % n;
+    punto[i].SetOpacity(1 - d / n * 0.85);
+  }
+}
+Plymouth.SetRefreshFunction(refrescar);
+
+# Mensajes (por ejemplo, la contraseña de un disco cifrado)
+mensaje = Sprite();
+mensaje.SetPosition(ancho / 2, cy + 110 * escala, 3);
+fun mostrar_mensaje(texto) {
+  img = Image.Text(texto, 0.9, 0.93, 0.96);
+  mensaje.SetImage(img);
+  mensaje.SetX((ancho - img.GetWidth()) / 2);
+}
+Plymouth.SetMessageFunction(mostrar_mensaje);
+
+fun pedir_clave(pregunta, puntos) {
+  texto = pregunta + "  ";
+  for (i = 0; i < puntos; i++) texto = texto + "*";
+  mostrar_mensaje(texto);
+}
+Plymouth.SetDisplayPasswordFunction(pedir_clave);
+fun pedir_texto(pregunta, entrada) { mostrar_mensaje(pregunta + "  " + entrada); }
+Plymouth.SetDisplayQuestionFunction(pedir_texto);
+fun normal() { mensaje.SetImage(Image.Text("", 1, 1, 1)); }
+Plymouth.SetDisplayNormalFunction(normal);

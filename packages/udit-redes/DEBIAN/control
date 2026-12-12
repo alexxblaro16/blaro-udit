@@ -1,0 +1,15 @@
+Package: udit-redes
+Version: @VERSION@
+Section: metapackages
+Priority: optional
+Architecture: all
+Maintainer: Alejandro Blanco Rodríguez <blaro-udit@robita-lab.invalid>
+Depends: udit-base (= @VERSION@),
+ wireshark, tshark, nmap, tcpdump, iperf3, mtr-tiny, traceroute, bind9-dnsutils,
+ netcat-openbsd, arp-scan, ethtool, whois, iputils-ping, iproute2, curl
+Recommends: net-tools, nload, iftop
+Homepage: https://github.com/alexxblaro16/blaro-udit
+Description: Perfil Redes de Blaro-UDIT (análisis de redes para clase)
+ Captura y análisis de tráfico (Wireshark, tshark, tcpdump), descubrimiento
+ de equipos y puertos (nmap, arp-scan), diagnóstico de conectividad y de la
+ ruta (mtr, traceroute, ping), DNS (dig, nslookup) y rendimiento (iperf3).

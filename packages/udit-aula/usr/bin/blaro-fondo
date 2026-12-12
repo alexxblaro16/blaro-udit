@@ -1,0 +1,19 @@
+#!/bin/bash
+# Pone el fondo de Blaro-UDIT en todos los monitores de XFCE la primera vez que
+# un usuario inicia sesión (xfdesktop guarda el fondo por monitor y su nombre
+# cambia de un equipo a otro, por eso no basta con un fichero de configuración).
+MARCA="${XDG_CONFIG_HOME:-$HOME/.config}/blaro-udit/fondo-puesto"
+[ -f "$MARCA" ] && [ "${1:-}" != --forzar ] && exit 0
+FONDO=/usr/share/backgrounds/blaro-udit/blaro-udit.png
+sleep 3   # esperar a que xfdesktop cree sus propiedades
+for p in $(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep -E 'last-image$'); do
+  xfconf-query -c xfce4-desktop -p "$p" -s "$FONDO"
+done
+# Monitores que aún no tienen propiedad: se crean para el monitor y espacio actuales
+for m in $(xrandr --listmonitors 2>/dev/null | awk 'NR>1{print $NF}'); do
+  for w in 0 1 2 3; do
+    xfconf-query -c xfce4-desktop -p "/backdrop/screen0/monitor$m/workspace$w/last-image" -n -t string -s "$FONDO" 2>/dev/null || true
+    xfconf-query -c xfce4-desktop -p "/backdrop/screen0/monitor$m/workspace$w/image-style" -n -t int -s 5 2>/dev/null || true
+  done
+done
+mkdir -p "$(dirname "$MARCA")"; date -Is > "$MARCA"

@@ -1,0 +1,113 @@
+#!/bin/bash
+# blaro-ia: el "cerebro" local del robot (voz y modelo de lenguaje sin internet).
+#
+#   blaro-ia instalar            crea /opt/blaro-ia con Vosk, faster-whisper, Piper,
+#                                Chroma y FAISS, y descarga modelos pequeños en español
+#   blaro-ia decir "texto"       el robot habla (Piper; si no está, espeak-ng)
+#   blaro-ia escuchar [segundos] graba del micrófono y lo pasa a texto (Vosk)
+#   blaro-ia preguntar "texto"   responde con el modelo de lenguaje local (llama.cpp)
+#   blaro-ia estado              qué hay instalado
+#
+# Todo funciona en CPU (mini PC). En la Jetson Orin se usaría CUDA.
+set -euo pipefail
+
+BASE=/opt/blaro-ia
+MODELOS=$BASE/modelos
+PY=$BASE/bin/python
+
+# Modelos por defecto (pequeños, para CPU). Se pueden cambiar con variables de entorno.
+VOSK_URL="${VOSK_URL:-https://alphacephei.com/vosk/models/vosk-model-small-es-0.42.zip}"
+PIPER_VOZ="${PIPER_VOZ:-es_ES-davefx-medium}"
+PIPER_URL="${PIPER_URL:-https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/davefx/medium}"
+LLM_URL="${LLM_URL:-https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf}"
+LLM_FICHERO="$MODELOS/llm.gguf"
+
+instalar() {
+  [ "$(id -u)" -eq 0 ] || { echo "Hay que ejecutarlo con sudo: sudo blaro-ia instalar"; exit 1; }
+  mkdir -p "$MODELOS"
+  if [ ! -x "$PY" ]; then
+    echo ">> Entorno de Python en $BASE"
+    python3 -m venv "$BASE"
+  fi
+  "$PY" -m pip install --quiet --upgrade pip
+  echo ">> Voz (Vosk, faster-whisper, Piper) y memoria del RAG (Chroma, FAISS)"
+  "$PY" -m pip install --quiet --no-cache-dir \
+    vosk faster-whisper piper-tts chromadb faiss-cpu sounddevice numpy
+  if [ "${BLARO_SIN_MODELOS:-0}" != 1 ]; then
+    descargar_modelos
+  fi
+  chmod -R a+rX "$BASE"
+  echo ">> Listo. Prueba: blaro-ia decir \"Hola, soy el robot de UDIT\""
+}
+
+descargar_modelos() {
+  echo ">> Modelos (pequeños, en español)"
+  if [ ! -d "$MODELOS/vosk" ]; then
+    curl -fL# "$VOSK_URL" -o /tmp/vosk.zip
+    rm -rf /tmp/vosk-mod && mkdir -p /tmp/vosk-mod && python3 -c "import zipfile,sys; zipfile.ZipFile('/tmp/vosk.zip').extractall('/tmp/vosk-mod')"
+    mv /tmp/vosk-mod/* "$MODELOS/vosk" && rm -rf /tmp/vosk.zip /tmp/vosk-mod
+  fi
+  if [ ! -f "$MODELOS/$PIPER_VOZ.onnx" ]; then
+    curl -fL# "$PIPER_URL/$PIPER_VOZ.onnx" -o "$MODELOS/$PIPER_VOZ.onnx"
+    curl -fL# "$PIPER_URL/$PIPER_VOZ.onnx.json" -o "$MODELOS/$PIPER_VOZ.onnx.json"
+  fi
+  if [ ! -f "$LLM_FICHERO" ]; then
+    curl -fL# "$LLM_URL" -o "$LLM_FICHERO"
+  fi
+}
+
+decir() {
+  local texto="$*"
+  if [ -x "$BASE/bin/piper" ] && [ -f "$MODELOS/$PIPER_VOZ.onnx" ]; then
+    echo "$texto" | "$BASE/bin/piper" --model "$MODELOS/$PIPER_VOZ.onnx" --output_file /tmp/blaro-voz.wav >/dev/null 2>&1
+    aplay -q /tmp/blaro-voz.wav
+  else
+    espeak-ng -v es "$texto"
+  fi
+}
+
+escuchar() {
+  local seg="${1:-5}"
+  [ -d "$MODELOS/vosk" ] || { echo "Falta el modelo de Vosk: sudo blaro-ia instalar"; exit 1; }
+  echo "Escuchando $seg s..." >&2
+  arecord -q -f S16_LE -r 16000 -c 1 -d "$seg" /tmp/blaro-oido.wav
+  "$PY" - "$MODELOS/vosk" /tmp/blaro-oido.wav <<'PY'
+import json, sys, wave
+from vosk import Model, KaldiRecognizer, SetLogLevel
+SetLogLevel(-1)
+modelo, wav = sys.argv[1], sys.argv[2]
+w = wave.open(wav, "rb")
+rec = KaldiRecognizer(Model(modelo), w.getframerate())
+while True:
+    datos = w.readframes(4000)
+    if not datos:
+        break
+    rec.AcceptWaveform(datos)
+print(json.loads(rec.FinalResult()).get("text", ""))
+PY
+}
+
+preguntar() {
+  [ -f "$LLM_FICHERO" ] || { echo "Falta el modelo de lenguaje: sudo blaro-ia instalar"; exit 1; }
+  llama-cli -m "$LLM_FICHERO" -no-cnv --simple-io -n 200 -t "$(nproc)" \
+    -p "Eres el robot social de UDIT. Responde en español, breve y amable. Pregunta: $*  Respuesta:" 2>/dev/null
+}
+
+estado() {
+  [ -x "$PY" ] && echo "Entorno: $BASE" || echo "Entorno: sin instalar (sudo blaro-ia instalar)"
+  for m in vosk faster_whisper piper chromadb faiss; do
+    if [ -x "$PY" ] && "$PY" -c "import $m" 2>/dev/null; then echo "  [x] $m"; else echo "  [ ] $m"; fi
+  done
+  ls -1 "$MODELOS" 2>/dev/null | sed 's/^/  modelo: /'
+  command -v llama-cli >/dev/null && echo "  [x] llama.cpp ($(command -v llama-cli))"
+}
+
+case "${1:-estado}" in
+  instalar) instalar ;;
+  modelos) descargar_modelos ;;
+  decir) shift; decir "$@" ;;
+  escuchar) shift; escuchar "$@" ;;
+  preguntar) shift; preguntar "$@" ;;
+  estado) estado ;;
+  *) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+esac

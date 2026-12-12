@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guías de Blaro-UDIT</title>
+<style>
+  :root { --fondo:#0f1724; --tarjeta:#16233a; --texto:#e6edf5; --suave:#8aa0b8; --amarillo:#f5b301; --cian:#22d3ee; }
+  body { margin:0; font-family:"DejaVu Sans",sans-serif; background:var(--fondo); color:var(--texto); line-height:1.55; }
+  header { padding:28px 40px; border-bottom:3px solid var(--amarillo); display:flex; gap:20px; align-items:center; }
+  header img { height:64px; }
+  h1 { margin:0; font-size:28px; }
+  main { max-width:980px; margin:0 auto; padding:24px 40px 60px; }
+  section { background:var(--tarjeta); border-radius:12px; padding:18px 24px; margin:18px 0; }
+  h2 { color:var(--amarillo); margin-top:0; }
+  code, pre { font-family:"DejaVu Sans Mono",monospace; background:#0b111b; border-radius:6px; }
+  code { padding:1px 5px; } pre { padding:12px 14px; overflow:auto; }
+  .aviso { border-left:4px solid #ef4444; padding-left:14px; color:#fecaca; }
+  a { color:var(--cian); }
+</style>
+</head>
+<body>
+<header>
+  <img src="/usr/share/blaro-udit/icono.png" alt="">
+  <div><h1>Guías de Blaro-UDIT</h1><div style="color:var(--suave)">UDIT · ROBITA-LAB · ROS 2 Jazzy sobre Ubuntu 24.04</div></div>
+</header>
+<main>
+
+<section>
+<h2>Primeros pasos</h2>
+<p>Abre una terminal y escribe <code>blaro-ayuda</code> para ver la chuleta. Con <code>blaro-perfil</code> ves qué perfiles hay instalados y añades los que falten:</p>
+<pre>blaro-perfil                      # lista de perfiles
+blaro-perfil instalar seguridad   # añade el perfil de seguridad
+sudo apt update && sudo apt upgrade   # actualiza el sistema y los perfiles</pre>
+</section>
+
+<section>
+<h2>Robótica: ROS 2 Jazzy</h2>
+<p>ROS 2 ya viene cargado en cada terminal. Prueba de comunicación entre dos nodos, en dos terminales:</p>
+<pre>ros2 run demo_nodes_cpp talker
+ros2 run demo_nodes_py listener</pre>
+<p>Crear y compilar un paquete propio:</p>
+<pre>mkdir -p ~/ros2_ws/src && cd ~/ros2_ws/src
+ros2 pkg create --build-type ament_python mi_nodo
+cd ~/ros2_ws && colcon build && source install/setup.bash</pre>
+<p>Comprobación completa del robot (ROS 2, Arduino, audio e IA): <code>blaro-robot-check</code>.</p>
+</section>
+
+<section>
+<h2>Arduino</h2>
+<pre>arduino-cli board list                        # qué placas hay conectadas
+arduino-cli core install arduino:avr          # soporte para Arduino Uno, Nano, Mega
+arduino-cli compile --fqbn arduino:avr:uno MiSketch
+arduino-cli upload -p /dev/ttyACM0 --fqbn arduino:avr:uno MiSketch</pre>
+<p>Cada Arduino aparece también como <code>/dev/arduino/&lt;número de serie&gt;</code>, un nombre que no cambia al enchufarlo en otro puerto.</p>
+</section>
+
+<section>
+<h2>Voz e IA local</h2>
+<pre>sudo blaro-ia instalar          # voz neuronal, memoria del RAG y modelos pequeños
+blaro-ia decir "Hola, soy el robot de UDIT"
+blaro-ia escuchar 5
+blaro-ia preguntar "¿Qué es ROS 2?"</pre>
+</section>
+
+<section>
+<h2>Redes</h2>
+<pre>ip a                        # interfaces y direcciones
+mtr 8.8.8.8                 # ruta y latencia
+dig udit.es                 # DNS
+nmap -sn 192.168.1.0/24     # equipos de la red del laboratorio
+iperf3 -s / iperf3 -c IP    # ancho de banda entre dos equipos
+sudo tcpdump -i any port 53 # captura en terminal</pre>
+<p>Wireshark captura sin ser administrador si tu usuario está en el grupo <code>wireshark</code>.</p>
+</section>
+
+<section>
+<h2>Seguridad y hacking ético</h2>
+<p class="aviso">Solo en el laboratorio y en redes y equipos autorizados. La primera vez que abras una herramienta de ataque aparecerá este aviso.</p>
+<pre>sudo ufw enable && sudo ufw status verbose   # cortafuegos
+sudo lynis audit system                      # auditoría del sistema
+sudo gvm-setup                               # primera vez de OpenVAS (descarga la base de vulnerabilidades)
+msfconsole                                   # Metasploit
+burpsuite  /  zaproxy                        # seguridad web (se descargan la primera vez)</pre>
+</section>
+
+<section>
+<h2>Sistemas Operativos</h2>
+<pre>systemd-analyze                 # tiempo de arranque
+systemctl list-units --failed   # servicios con fallos
+free -m / df -h / htop          # memoria y disco
+cat /etc/os-release             # qué sistema es</pre>
+<p>Cómo se construye esta distribución: <a href="https://github.com/alexxblaro16/blaro-udit">github.com/alexxblaro16/blaro-udit</a>.</p>
+</section>
+
+</main>
+</body>
+</html>

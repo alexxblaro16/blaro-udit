@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Descarga la compilación oficial de llama.cpp para Ubuntu x64 (CPU).
+set -euo pipefail
+P="$1"; B=b13171
+F="llama-$B-bin-ubuntu-x64.tar.gz"
+CACHE="${CACHE_DESCARGAS:-/var/tmp/blaro-descargas}"; mkdir -p "$CACHE"
+[ -f "$CACHE/$F" ] || curl -fsSL "https://github.com/ggml-org/llama.cpp/releases/download/$B/$F" -o "$CACHE/$F"
+# Suma fijada la primera vez que se descargó (ver docs/adr/0006-ia-local.md)
+ESPERADA="$(cat "$RAIZ/packages/udit-llama-cpp/SHA256SUM" 2>/dev/null || true)"
+if [ -n "$ESPERADA" ]; then echo "$ESPERADA  $CACHE/$F" | sha256sum -c --quiet; fi
+T="$(mktemp -d)"; tar -xzf "$CACHE/$F" -C "$T"
+D="$(find "$T" -name llama-cli -type f -printf '%h\n' | head -1)"
+mkdir -p "$P/usr/lib/llama.cpp" "$P/usr/bin"
+cp -a "$D"/. "$P/usr/lib/llama.cpp/"
+for b in "$P"/usr/lib/llama.cpp/llama-*; do
+  [ -f "$b" ] && ln -sf "/usr/lib/llama.cpp/$(basename "$b")" "$P/usr/bin/$(basename "$b")"
+done
+rm -rf "$T"
+mkdir -p "$P/etc/ld.so.conf.d"
+echo /usr/lib/llama.cpp > "$P/etc/ld.so.conf.d/llama-cpp.conf"

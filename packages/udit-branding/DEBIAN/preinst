@@ -1,0 +1,23 @@
+#!/bin/sh
+# Antes de desempaquetar: aparta (dpkg-divert) los ficheros de Ubuntu que este
+# paquete sustituye. Así, las actualizaciones de base-files no pisan la marca
+# propia ni preguntan por ficheros de configuración modificados.
+set -e
+
+apartar() {
+  dpkg-divert --package udit-branding --add --rename \
+    --divert "$1.ubuntu" "$1" >/dev/null
+}
+
+case "$1" in
+  install|upgrade)
+    apartar /usr/lib/os-release
+    apartar /etc/issue
+    apartar /etc/issue.net
+    apartar /etc/lsb-release
+    # Textos de ayuda de Ubuntu en el mensaje de bienvenida
+    apartar /etc/update-motd.d/10-help-text
+    apartar /etc/update-motd.d/91-contract-ua-esm-status
+    ;;
+esac
+exit 0

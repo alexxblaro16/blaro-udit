@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Fondo de Blaro-UDIT
+Exec=/usr/bin/blaro-fondo
+OnlyShowIn=XFCE;
+NoDisplay=true
+X-XFCE-Autostart-Override=true

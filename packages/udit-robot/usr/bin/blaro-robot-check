@@ -1,0 +1,98 @@
+#!/bin/bash
+# blaro-robot-check: comprueba que el perfil Robot funciona (criterios de aceptación).
+#   1. ROS 2 Jazzy: talker y listener se comunican
+#   2. Arduinos conectados por USB y respuesta por puerto serie (opcional: --serie)
+#   3. Audio: micrófono y altavoz visibles; síntesis de voz
+#   4. IA local: llama.cpp y, si está instalada, la voz neuronal
+# Uso: blaro-robot-check [--serie] [--rapido]
+set -uo pipefail
+
+OK=0; FALLO=0
+bien() { printf '  \033[32m[ok]\033[0m %s\n' "$*"; OK=$((OK+1)); }
+mal()  { printf '  \033[31m[fallo]\033[0m %s\n' "$*"; FALLO=$((FALLO+1)); }
+info() { printf '  \033[36m[i]\033[0m %s\n' "$*"; }
+
+SERIE=0; RAPIDO=0
+for a in "$@"; do
+  case "$a" in --serie) SERIE=1;; --rapido) RAPIDO=1;; esac
+done
+
+echo "== ROS 2"
+if [ -f /opt/ros/jazzy/setup.bash ]; then
+  # shellcheck disable=SC1091
+  set +u; . /opt/ros/jazzy/setup.bash; set -u
+  bien "ROS 2 $ROS_DISTRO instalado ($(ros2 --help >/dev/null 2>&1 && echo 'ros2 responde'))"
+  REG="$(mktemp)"
+  export ROS_DOMAIN_ID=$(( (RANDOM % 100) + 100 ))  # dominio propio para no mezclarse con otros robots
+  timeout 12 ros2 run demo_nodes_py listener >"$REG" 2>&1 &
+  L=$!
+  sleep 2
+  timeout 8 ros2 run demo_nodes_cpp talker >/dev/null 2>&1 &
+  T=$!
+  wait $T 2>/dev/null; wait $L 2>/dev/null
+  if grep -q "I heard" "$REG"; then
+    bien "talker (C++) y listener (Python) se comunican: $(grep -c 'I heard' "$REG") mensajes recibidos"
+  else
+    mal "el listener no recibió mensajes del talker"; sed 's/^/      /' "$REG" | tail -5
+  fi
+  rm -f "$REG"
+  command -v colcon >/dev/null && bien "colcon disponible" || mal "falta colcon"
+  command -v rosdep >/dev/null && bien "rosdep disponible" || mal "falta rosdep"
+  python3 -c "import rclpy" 2>/dev/null && bien "rclpy se importa en Python" || mal "rclpy no se importa"
+else
+  mal "ROS 2 Jazzy no está instalado (/opt/ros/jazzy)"
+fi
+
+echo "== Arduino"
+command -v arduino-cli >/dev/null && bien "arduino-cli $(arduino-cli version 2>/dev/null | awk '{print $3}')" || mal "falta arduino-cli"
+python3 -c "import serial" 2>/dev/null && bien "pyserial se importa" || mal "pyserial no se importa"
+PUERTOS=$(ls /dev/ttyACM* /dev/ttyUSB* 2>/dev/null || true)
+if [ -n "$PUERTOS" ]; then
+  bien "puertos serie: $(echo $PUERTOS)"
+  ls -l /dev/arduino/ 2>/dev/null | tail -n +2 | sed 's/^/      /'
+  arduino-cli board list 2>/dev/null | sed 's/^/      /'
+  if [ "$SERIE" = 1 ]; then
+    for p in $PUERTOS; do
+      R=$(python3 - "$p" <<'PY'
+import sys, time, serial
+p = sys.argv[1]
+try:
+    s = serial.Serial(p, 115200, timeout=2)
+    time.sleep(2)            # el Arduino se reinicia al abrir el puerto
+    s.reset_input_buffer()
+    s.write(b"PING\n")
+    print(s.readline().decode(errors="replace").strip() or "(sin respuesta)")
+except Exception as e:
+    print(f"error: {e}")
+PY
+)
+      info "$p responde a PING: $R"
+    done
+  fi
+else
+  info "no hay ningún Arduino conectado (enchúfalo y repite; con --serie se le envía PING)"
+fi
+
+echo "== Audio"
+if command -v arecord >/dev/null; then
+  N_MIC=$(arecord -l 2>/dev/null | grep -c '^card' || true)
+  N_ALT=$(aplay -l 2>/dev/null | grep -c '^card' || true)
+  [ "$N_MIC" -gt 0 ] && bien "$N_MIC dispositivo(s) de captura (micrófono)" || info "ningún micrófono detectado"
+  [ "$N_ALT" -gt 0 ] && bien "$N_ALT dispositivo(s) de reproducción (altavoz)" || info "ningún altavoz detectado"
+fi
+command -v espeak-ng >/dev/null && espeak-ng -v es -w /dev/null "hola" 2>/dev/null && bien "síntesis de voz (espeak-ng) en español" || mal "espeak-ng no sintetiza"
+
+echo "== IA local"
+command -v llama-cli >/dev/null && bien "llama.cpp: $(llama-cli --version 2>&1 | grep -m1 -o 'version: [0-9]*' || echo instalado)" || mal "falta llama.cpp (llama-cli)"
+python3 -c "import cv2; print(cv2.__version__)" >/dev/null 2>&1 && bien "OpenCV $(python3 -c 'import cv2; print(cv2.__version__)')" || mal "OpenCV no se importa"
+if [ -x /opt/blaro-ia/bin/python ]; then
+  for m in vosk piper faster_whisper chromadb faiss; do
+    /opt/blaro-ia/bin/python -c "import $m" 2>/dev/null && bien "módulo $m (voz y memoria del RAG)" || mal "módulo $m no se importa"
+  done
+else
+  info "voz neuronal y RAG sin instalar: «blaro-ia instalar»"
+fi
+
+echo
+echo "Resultado: $OK bien, $FALLO fallos"
+[ "$FALLO" -eq 0 ]

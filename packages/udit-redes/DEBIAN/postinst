@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+  # Capturar sin ser root: los usuarios del grupo wireshark pueden usar dumpcap
+  if getent group wireshark >/dev/null && [ -x /usr/bin/dumpcap ]; then
+    chgrp wireshark /usr/bin/dumpcap
+    chmod 750 /usr/bin/dumpcap
+    setcap cap_net_raw,cap_net_admin=eip /usr/bin/dumpcap 2>/dev/null || true
+  fi
+fi
+exit 0

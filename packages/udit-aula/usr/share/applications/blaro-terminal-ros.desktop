@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Terminal de ROS 2
+Comment=Terminal con ROS 2 Jazzy cargado y la chuleta de Blaro-UDIT
+Exec=xfce4-terminal --title "ROS 2 Jazzy" -x bash -lc "blaro-ayuda; exec bash -l"
+Icon=utilities-terminal
+Categories=Development;Robotics;

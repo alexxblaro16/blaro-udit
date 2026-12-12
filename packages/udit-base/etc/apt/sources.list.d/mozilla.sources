@@ -1,0 +1,6 @@
+# Firefox en .deb de Mozilla (en Ubuntu 24.04 Firefox solo viene como snap)
+Types: deb
+URIs: https://packages.mozilla.org/apt
+Suites: mozilla
+Components: main
+Signed-By: /usr/share/keyrings/packages.mozilla.org.gpg

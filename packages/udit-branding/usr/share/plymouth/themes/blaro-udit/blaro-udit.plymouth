@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Blaro-UDIT
+Description=Carga del sistema con los logos de UDIT y ROBITA-LAB
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/blaro-udit
+ScriptFile=/usr/share/plymouth/themes/blaro-udit/blaro-udit.script

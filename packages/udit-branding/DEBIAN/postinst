@@ -1,0 +1,28 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+  configure)
+    # Tema de Plymouth por defecto (animación de carga con los dos logos)
+    update-alternatives --install /usr/share/plymouth/themes/default.plymouth \
+      default.plymouth /usr/share/plymouth/themes/blaro-udit/blaro-udit.plymouth 300
+    update-alternatives --set default.plymouth \
+      /usr/share/plymouth/themes/blaro-udit/blaro-udit.plymouth
+
+    # Las imágenes de los ficheros apartados que ya no existen no deben quedar
+    # como ejecutables sueltos en update-motd.d
+    chmod -x /etc/update-motd.d/*.ubuntu 2>/dev/null || true
+
+    # Regenerar el initramfs (lleva Plymouth) y GRUB si el sistema ya está instalado.
+    # Durante la construcción de la ISO lo hace el propio script de construcción.
+    if [ -z "${BLARO_BUILD:-}" ]; then
+      if command -v update-initramfs >/dev/null && ls /boot/initrd.img-* >/dev/null 2>&1; then
+        update-initramfs -u || true
+      fi
+      if command -v update-grub >/dev/null && [ -e /boot/grub/grub.cfg ]; then
+        update-grub || true
+      fi
+    fi
+    ;;
+esac
+exit 0

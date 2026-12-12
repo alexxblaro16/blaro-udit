@@ -1,0 +1,13 @@
+# Firefox: el .deb de Mozilla manda sobre el paquete de transición a snap de Ubuntu
+Package: firefox*
+Pin: origin packages.mozilla.org
+Pin-Priority: 1000
+
+Package: firefox*
+Pin: release o=Ubuntu
+Pin-Priority: -1
+
+# Sin snaps: más ligero que Ubuntu de serie y que Kali en lo que importa
+Package: snapd
+Pin: release *
+Pin-Priority: -10

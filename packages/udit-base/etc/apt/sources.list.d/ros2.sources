@@ -1,0 +1,6 @@
+# ROS 2 (Open Robotics) para Ubuntu 24.04 noble: ROS 2 Jazzy
+Types: deb
+URIs: http://packages.ros.org/ros2/ubuntu
+Suites: noble
+Components: main
+Signed-By: /usr/share/keyrings/ros-archive-keyring.gpg

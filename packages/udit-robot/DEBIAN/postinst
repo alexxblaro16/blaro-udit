@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+  udevadm control --reload-rules 2>/dev/null || true
+  # rosdep: base de datos inicial (si hay red); cada usuario hace luego «rosdep update»
+  if [ ! -e /etc/ros/rosdep/sources.list.d/20-default.list ]; then
+    rosdep init >/dev/null 2>&1 || true
+  fi
+  # SSH activo: el robot se maneja en remoto
+  systemctl enable ssh.service >/dev/null 2>&1 || true
+fi
+exit 0

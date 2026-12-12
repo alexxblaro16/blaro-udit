@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Logo de la distribución Blaro-UDIT (provisional, diseño propio). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="200" viewBox="0 0 720 200">
+  <!-- símbolo: B dentro de un hexágono (tuerca de robot) -->
+  <g transform="translate(20,10)">
+    <polygon points="90,0 168,45 168,135 90,180 12,135 12,45" fill="#f5b301"/>
+    <text x="90" y="128" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="110" fill="#0f1724">B</text>
+  </g>
+  <text x="210" y="118" font-family="DejaVu Sans" font-weight="bold" font-size="76" fill="#e6edf5">blaro<tspan fill="#f5b301">-udit</tspan></text>
+  <text x="213" y="160" font-family="DejaVu Sans" font-size="24" fill="#8aa0b8">el sistema del robot · ROS 2 Jazzy</text>
+</svg>

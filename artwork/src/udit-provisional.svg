@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Marca PROVISIONAL de UDIT. El logo oficial necesita la autorización del área
+     de comunicación de la universidad; hasta entonces se usa este rótulo de texto. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" viewBox="0 0 420 200">
+  <rect x="10" y="30" width="400" height="140" rx="18" fill="none" stroke="#e6edf5" stroke-width="6"/>
+  <text x="210" y="125" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="84" fill="#e6edf5" letter-spacing="10">UDIT</text>
+  <text x="210" y="158" text-anchor="middle" font-family="DejaVu Sans" font-size="18" fill="#8aa0b8">logo provisional</text>
+</svg>

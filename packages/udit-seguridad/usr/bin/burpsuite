@@ -1,0 +1,8 @@
+#!/bin/bash
+# Lanzador de Burp Suite Community: lo descarga de PortSwigger la primera vez.
+J=/opt/burpsuite/burpsuite_community.jar
+if [ ! -f "$J" ]; then
+  echo "Burp Suite Community no está descargado. Se baja de portswigger.net (requiere internet)."
+  udit-descargar-web burp || exit 1
+fi
+exec java -jar "$J" "$@"

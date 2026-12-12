@@ -1,0 +1,13 @@
+Package: udit-base
+Version: @VERSION@
+Section: misc
+Priority: optional
+Architecture: all
+Maintainer: Alejandro Blanco Rodríguez <blaro-udit@robita-lab.invalid>
+Depends: ca-certificates, curl, gnupg, sudo, bash-completion, nano, less, udit-branding (= @VERSION@)
+Homepage: https://github.com/alexxblaro16/blaro-udit
+Description: Base común de Blaro-UDIT: repositorios, entorno y herramientas
+ Repositorios de ROS 2, VSCodium, Firefox (.deb de Mozilla), Metasploit y el
+ propio de Blaro-UDIT, con sus claves. Entorno común (ROS 2 en cada terminal,
+ rosdep tratando el sistema como Ubuntu 24.04) y los comandos blaro-perfil y
+ blaro-ayuda. Lo instalan todos los perfiles.
