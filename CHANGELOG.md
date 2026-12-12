@@ -23,6 +23,11 @@ Plan de versiones hasta la 1.0 (una por fase del proyecto):
 - Entregables en PDF desde la documentación (`make documentos`): requisitos y diseño, y manual.
 - ADR-0008: instalador gráfico Calamares.
 - Modo robot de `blaro-perfil`: además de arrancar sin escritorio, desactiva los servicios de escritorio.
+- Logo nuevo de Blaro-UDIT, diseño de Blaro Studio: engranaje con la U de UDIT y cara de robot (`artwork/logo/`, con su historia de diseño). La identidad de arranque (GRUB, Plymouth, fondos, Calamares y guías) pasa a negro y amarillo.
+- Variante robot de la ISO probada de punta a punta (instalación sin escritorio, 15,8 s de arranque y 5,2 GB de disco).
+- Perfil robot: reserva de memoria del núcleo ajustada (`vm.min_free_kbytes` = 16 MB) y sin `lttng-sessiond` ni `filter-chain` en reposo; RAM en reposo de 393 a 224 MB en la VM.
+- Initramfs con zstd y, en el equipo instalado, solo con los módulos de su hardware (`MODULES=dep`).
+- `probar-instalacion.ps1 -Modo robot`: espera a la consola sin escritorio.
 
 ### Corregido
 - Se veía la barra de la opción elegida en GRUB (faltaban piezas del estilo *pixmap*).
@@ -32,6 +37,11 @@ Plan de versiones hasta la 1.0 (una por fase del proyecto):
 - `ldconfig` se ejecutaba en cada arranque en vivo (1 min 7 s): ahora se deja hecho al construir.
 - La construcción fallaba si el repositorio APT publicado todavía no existía.
 - `metricas.sh` dejaba el arranque en formato «3min 28s»: ahora lo da en segundos.
+- El instalador se colgaba al quitar casper: su `postrm` recargaba el systemd de la sesión en vivo por el `/run` compartido (ahora el chroot tiene su propio `/run`).
+- El instalador dejaba casper instalado en la variante robot (`casper-md5check` fallaba en cada arranque): solo se quitan los paquetes en vivo que existen.
+- La barra de la opción elegida en GRUB no se dibujaba: sus piezas eran PNG de paleta, que GRUB no lee.
+- Quedaban logos de Ubuntu (base-files, Papirus y Plymouth).
+- La VM de pruebas se congelaba con mucho disco (VirtualBox sobre Hyper-V): caché de disco del anfitrión y reloj KVM.
 
 ## [0.1.0] - 2026-12-12
 
