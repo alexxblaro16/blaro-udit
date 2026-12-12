@@ -34,5 +34,24 @@ El usuario creado ya está en los grupos `dialout` (Arduinos), `audio`, `video` 
 El servidor SSH queda activo. Desde otro equipo de la misma red:
 
 ```bash
-ssh usuario@robot-XXXX.local     # o la IP que muestra «ip a» en el robot
+ssh usuario@IP-DEL-ROBOT          # la IP la muestra «hostname -I» en el robot
 ```
+
+## Instalar sin escritorio (variante robot)
+
+La ISO **robot** no lleva escritorio ni instalador gráfico. Se instala desde la consola con `blaro-instalar-texto`, que también funciona en la ISO aula:
+
+```bash
+lsblk                                   # mira cuál es el disco del mini PC (p. ej. /dev/nvme0n1)
+sudo blaro-instalar-texto --disco /dev/nvme0n1 --usuario udito --equipo robot-01 --modo robot
+```
+
+Pide la contraseña dos veces y que escribas `BORRAR` para confirmar. Después:
+
+1. Hace dos particiones GPT: la EFI (512 MB), o la de arranque de BIOS (1 MB) si el equipo arranca en modo antiguo, y el sistema en ext4.
+2. Copia el sistema del USB al disco (`unsquashfs`), crea el `fstab` y un fichero de intercambio de 2 GB (`--swap 0` para no crearlo).
+3. Crea el usuario en los grupos `sudo`, `dialout`, `audio`, `video` y `wireshark`, y bloquea la cuenta de `root`.
+4. Quita lo que solo sirve en vivo (casper y el instalador gráfico) y genera un identificador de máquina nuevo, para que cada robot tenga el suyo.
+5. Instala GRUB (UEFI con Secure Boot, más la copia de respaldo en `EFI/BOOT`, o BIOS).
+
+Tarda unos 3-5 minutos. Se niega a instalar sobre el propio USB desde el que has arrancado.
