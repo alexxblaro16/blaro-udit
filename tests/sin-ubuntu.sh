@@ -11,6 +11,7 @@ mira "el tema de Plymouth no es de Ubuntu" "plymouth-set-default-theme 2>/dev/nu
 mira "no hay logos de Ubuntu instalados" "find /usr/share/plymouth /usr/share/pixmaps /usr/share/backgrounds /usr/share/icons -iname '*ubuntu*logo*' | grep ."
 mira "el menú de GRUB no dice Ubuntu" "[ -f /boot/grub/grub.cfg ] && grep -i \"menuentry 'Ubuntu\" /boot/grub/grub.cfg"
 mira "la bienvenida (motd) no dice Ubuntu" "run-parts /etc/update-motd.d 2>/dev/null | grep -i ubuntu"
+mira "el aviso legal de la consola no dice Ubuntu" "grep -i ubuntu /etc/legal"
 mira "no hay snapd" "dpkg -s snapd"
 echo; [ $F -eq 0 ] && echo "Sin marca de Ubuntu." || echo "$F fallos."
 exit $F

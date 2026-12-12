@@ -15,6 +15,8 @@ case "$1" in
     apartar /etc/issue
     apartar /etc/issue.net
     apartar /etc/lsb-release
+    # Aviso legal que imprime el inicio de sesión en consola
+    apartar /etc/legal
     # Textos de ayuda de Ubuntu en el mensaje de bienvenida
     apartar /etc/update-motd.d/10-help-text
     apartar /etc/update-motd.d/91-contract-ua-esm-status
