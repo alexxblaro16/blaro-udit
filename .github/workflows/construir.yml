@@ -39,18 +39,26 @@ jobs:
           name: paquetes
           path: out/debs/*.deb
       - name: Repositorio APT firmado
+        id: apt
         if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
         env:
           APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
           GNUPGHOME: /tmp/gnupg
         run: |
+          # Sin el secreto con la clave de firma no se puede publicar: se avisa y no se rompe la CI
+          # (los paquetes ya se han construido y probado). Ver docs/manual/repositorio-apt.md.
+          if [ -z "$APT_GPG_PRIVATE_KEY" ]; then
+            echo "::warning::Falta el secreto APT_GPG_PRIVATE_KEY: el repositorio APT no se publica"
+            exit 0
+          fi
           # Se parte del repositorio ya publicado para conservar las versiones anteriores
           git fetch origin gh-pages --depth 1 && git worktree add /tmp/pages origin/gh-pages || mkdir -p /tmp/pages
           apt/publicar.sh out/debs /tmp/pages-nuevo/apt
           [ -d /tmp/pages/apt/db ] && cp -rn /tmp/pages/apt/pool/. /tmp/pages-nuevo/apt/pool/ || true
           cp README.md /tmp/pages-nuevo/README.md
+          echo "publicar=si" >> "$GITHUB_OUTPUT"
       - name: Publicar en GitHub Pages
-        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
+        if: (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')) && steps.apt.outputs.publicar == 'si'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
