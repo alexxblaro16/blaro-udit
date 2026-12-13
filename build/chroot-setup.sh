@@ -67,6 +67,10 @@ XKBVARIANT=""
 XKBOPTIONS=""
 BACKSPACE="guess"
 EOF
+# Teclado y letra de la consola ya compilados (/etc/console-setup/cached_*). Sin esta caché,
+# console-setup y keyboard-setup compilan el mapa de teclado con ckbcomp (perl) en cada arranque:
+# 13,9 s y 7,1 s en la VM del perfil aula (docs/pruebas/v0.2.0/resultados.md)
+setupcon --force --save-only
 
 log "Paquetes de Blaro-UDIT: $(grep -v '^#' /tmp/blaro/paquetes.list | tr '\n' ' ')"
 # Primero la base: trae los repositorios de ROS 2, VSCodium, Firefox y Metasploit

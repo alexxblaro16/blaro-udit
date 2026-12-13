@@ -52,7 +52,10 @@ else
 fi
 
 echo "== Marca de Ubuntu"
-if grep -rIl --exclude-dir=.git -E 'ubuntu-logo|ubuntu_logo|Ubuntu®' packages artwork build 2>/dev/null | grep -q .; then
+# Las líneas que BORRAN los logos (rm en la receta) o impiden que dpkg los instale
+# (path-exclude) son justo lo contrario de usarlos: no cuentan
+if grep -rIn --exclude-dir=.git -E 'ubuntu-logo|ubuntu_logo|Ubuntu®' packages artwork build 2>/dev/null \
+   | grep -v -E ':[0-9]+:(path-exclude=|rm -f )' | grep -q .; then
   mal "hay referencias a logos de Ubuntu en packages/, artwork/ o build/"
 else
   ok "sin logos de Ubuntu en los fuentes"
