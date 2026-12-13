@@ -161,3 +161,9 @@ Detector de escritorio de los scripts de prueba: con el fondo nuevo (logo amaril
 ### Robot 0.2.0 con la red arreglada (ISO de las 18:14)
 
 Instalación correcta; cable «connected» con IP; 12 de 12; RAM 215-218 MB; disco 5,1 GB; arranques 43,6 · 43,5 · 42,2 s (NetworkManager 9,6 s en la cadena crítica). Series de los tres arranques en `series/robot-0.2.0-red-arranque-*.txt` (la de la instalación se sobrescribió al relanzar la prueba; sus cifras se anotaron antes).
+
+### La VM se congela con el PC sin usar (13/12, 20:20)
+
+En la prueba definitiva del aula (ISO de las 19:58) el instalador iba por el paso 6 y la VM dejó de recibir CPU: `VBox.log` registra «Guest seems to be unresponsive. Last heartbeat received 524 seconds ago» y un retraso de reloj de 383 s. No hubo suspensión del PC (sin eventos de energía, enchufado). Coincide con lo de la madrugada: con el PC sin usar, Windows da muy poca CPU a los procesos de fondo sin ventana, y la VM sin ventana (`--type headless`) lo es. La prueba se cortó por tiempo (25 min) sin fallo del sistema.
+
+Cambio en las herramientas: `probar-instalacion.ps1` y `medir-arranque.ps1` aceptan `-Ventana` (VM en una ventana visible de VirtualBox), y la espera de la instalación sube a 40 min.

@@ -19,7 +19,8 @@ param(
   [string]$Clave = "udit2026",
   # Orden que se ejecuta en cada arranque (por defecto, las métricas); su salida va al puerto serie.
   # Sirve también para diagnósticos: -Orden "journalctl -b -u NetworkManager" -Veces 1
-  [string]$Orden = "blaro-pruebas metricas"
+  [string]$Orden = "blaro-pruebas metricas",
+  [switch]$Ventana   # VM en ventana visible (ver probar-instalacion.ps1)
 )
 $ErrorActionPreference = "Stop"
 $vbox = "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe"
@@ -56,7 +57,7 @@ for ($i = 1; $i -le $Veces; $i++) {
   if (Test-Path $serie) { Remove-Item $serie }
   VB modifyvm $Vm --uart1 0x3F8 4 --uartmode1 file $serie | Out-Null
   Write-Host ("[{0:HH:mm:ss}] Arranque {1} de {2}" -f (Get-Date), $i, $Veces) -ForegroundColor Yellow
-  VB startvm $Vm --type headless | Out-Null
+  VB startvm $Vm --type $(if ($Ventana) { "gui" } else { "headless" }) | Out-Null
   EsperaInicio 600 "$i-arranque" | Out-Null
   Start-Sleep 30
   Teclado -Tty 2 -Espera 5

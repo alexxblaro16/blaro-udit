@@ -19,7 +19,10 @@ param(
   [ValidateSet("aula", "robot")][string]$Modo = "aula",
   [string]$Nombre = "",
   [string]$Usuario = "alumno",
-  [string]$Clave = "udit2026"
+  [string]$Clave = "udit2026",
+  # VM en una ventana visible en vez de sin ventana: con el PC sin usar, Windows deja sin CPU a los
+  # procesos de fondo y la VM se congelaba minutos (13/12: «Guest seems to be unresponsive» 524 s)
+  [switch]$Ventana
 )
 $ErrorActionPreference = "Stop"
 $vbox = "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe"
@@ -104,7 +107,7 @@ function EntraEnConsola([string]$u, [string]$clave) {
 # ---------------------------------------------------------------- 1. sesión en vivo
 Paso "1/4 Arrancando la ISO con un disco vacío de 40 GB ($Firmware)"
 & (Join-Path $aqui "probar-vm.ps1") -Iso $Iso -Firmware $Firmware -Nombre $Nombre -Disco 40 `
-  -Segundos 20 -Intervalo 10 -NoApagar -Serie $serie -Capturas $dir
+  -Segundos 20 -Intervalo 10 -NoApagar -Serie $serie -Capturas $dir -Ventana:$Ventana
 $t = EsperaInicio 900 "1-vivo"
 Paso "   Inicio de sesión en vivo a los ~$t s"
 
@@ -114,7 +117,7 @@ EntraEnConsola "blaro" ""
 # Vigilante: cada 5 s, memoria y procesos que más gastan, al puerto serie (por si se cuelga)
 Teclado -Texto "(while sleep 5; do { date +%T; free -m | sed -n 2,3p; ps -eo pid,pcpu,rss,args --sort=-pcpu | head -6 | cut -c1-150; } | sudo tee -a /dev/ttyS0 >/dev/null; done) &" -Intro
 Teclado -Texto "sudo blaro-instalar-texto --disco /dev/sda --usuario $Usuario --equipo robot-prueba --clave $Clave --modo $Modo --si 2>&1 | sudo tee /dev/ttyS0; echo FIN-INSTALACION `${PIPESTATUS[0]} | sudo tee /dev/ttyS0" -Intro
-EsperaSerie "FIN-INSTALACION" 1500
+EsperaSerie "FIN-INSTALACION" 2400
 Captura "2-instalado.png" | Out-Null
 $fin = Select-String -Path $serie -Pattern "FIN-INSTALACION (\d+)" | Select-Object -Last 1
 if (-not $fin -or $fin.Matches[0].Groups[1].Value -ne "0") { throw "La instalación ha fallado: mira $serie" }
@@ -124,7 +127,7 @@ Paso "   Instalación correcta"
 Paso "3/4 Arrancando desde el disco (sin la ISO)"
 VB controlvm $Nombre poweroff | Out-Null; Start-Sleep 4
 VB storageattach $Nombre --storagectl SATA --port 0 --device 0 --type dvddrive --medium emptydrive | Out-Null
-VB startvm $Nombre --type headless | Out-Null
+VB startvm $Nombre --type $(if ($Ventana) { "gui" } else { "headless" }) | Out-Null
 $ini = Get-Date
 foreach ($s in 5, 10, 15, 20, 30) { Start-Sleep 5; Captura ("3-disco-{0:D3}s.png" -f [int]((Get-Date) - $ini).TotalSeconds) | Out-Null }
 $t = EsperaInicio 600 "3-disco"; Paso "   Inicio de sesión a los ~$t s"
