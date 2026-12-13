@@ -139,3 +139,25 @@ Después, `tools/medir-arranque.ps1 -Veces 3` (arranques 2.º a 4.º del sistema
 ### NetworkManager: diagnóstico y un fallo grave que no se veía
 
 Con `tools/medir-arranque.ps1 -Orden …` se sacó su registro: tras cargar los complementos de configuración se queda parado 6,6 s en el arranque (2,1-3,2 s reiniciándolo con el sistema en reposo). Quitar el complemento `ifupdown` no cambia nada (descartado). Pero el mismo registro mostró que **la tarjeta de cable estaba «unmanaged»**: NetworkManager no la gestionaba, el robot no tenía IP por Ethernet y no se habría podido entrar por SSH. Ubuntu solo deja el cable a NetworkManager si netplan se lo encarga, y Blaro-UDIT no traía ningún fichero de netplan. Arreglado en `udit-base` (`/etc/netplan/01-blaro-udit-network-manager.yaml`); probado en la VM: el cable pasa a «connected» con IP. `blaro-pruebas` lo comprueba desde ahora.
+
+## 13/12 · ISO aula 0.2.0 (18:51): instalación completa y tres arranques
+
+Con todos los arreglos del día (claves SSH propias, netplan, caché del teclado, ADR-0009 primera parte). Prueba automática completa y `medir-arranque.ps1 -Veces 3`. Series en `series/aula-0.2.0-*.txt`.
+
+| | Resultado | Objetivo (aula) |
+|---|---|---|
+| Instalación (`blaro-instalar-texto --modo aula`) | correcta, 13 min 54 s (el 12/12: 7 min 25 s; la VM va más lenta hoy) | — |
+| `blaro-robot-check` | 10 bien, 0 fallos | — |
+| Herramientas del aula | Firefox, VSCodium, XFCE, y las de redes y robot: bien | — |
+| Red por cable | gestionada por NetworkManager, con IP | — |
+| RAM en reposo (tres arranques) | **311-323 MB** | < 900 MB ✔ |
+| Disco | **6,95 GB** | < 12 GB ✔ |
+| Arranque (tres arranques) | 46,3 · 45,6 · 45,9 s | < 45 s ✘ (por menos de 1 s) |
+
+Cadena crítica del tercer arranque: `graphical.target → multi-user.target → ssh.service → network.target → NetworkManager (+13,6 s)`. El inicio de sesión ya no esperaba a la red (ADR-0009), pero **el servidor SSH sí**. Arreglo: SSH activado por socket (segunda parte del ADR-0009), que entra en la siguiente ISO.
+
+Detector de escritorio de los scripts de prueba: con el fondo nuevo (logo amarillo sobre negro) la captura pesaba 144 KB y el umbral antiguo era 150 KB; ahora se reconoce cuando la pantalla deja de cambiar.
+
+### Robot 0.2.0 con la red arreglada (ISO de las 18:14)
+
+Instalación correcta; cable «connected» con IP; 12 de 12; RAM 215-218 MB; disco 5,1 GB; arranques 43,6 · 43,5 · 42,2 s (NetworkManager 9,6 s en la cadena crítica). Series de los tres arranques en `series/robot-0.2.0-red-arranque-*.txt` (la de la instalación se sobrescribió al relanzar la prueba; sus cifras se anotaron antes).

@@ -1,0 +1,90 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H===== BLARO-PRUEBAS 2026-12-13T18:36:01+01:00 =====
+PRETTY_NAME="Blaro-UDIT 0.2.0"
+----- systemd-analyze
+Startup finished in 15.152s (kernel) + 28.302s (userspace) = 43.454s 
+multi-user.target reached after 28.118s in userspace.
+10.967s NetworkManager.service
+ 9.080s dev-sda2.device
+ 2.532s keyboard-setup.service
+ 2.268s grub-common.service
+ 1.687s sys-kernel-debug.mount
+ 1.684s dev-hugepages.mount
+ 1.661s sys-kernel-tracing.mount
+ 1.608s dev-mqueue.mount
+ 1.433s wpa_supplicant.service
+ 1.378s systemd-remount-fs.service
+ 1.327s modprobe@drm.service
+ 1.327s modprobe@dm_mod.service
+ 1.313s e2scrub_reap.service
+ 1.294s ssh.service
+ 1.288s systemd-udev-trigger.service
+ 1.249s modprobe@fuse.service
+ 1.192s systemd-logind.service
+ 1.149s systemd-journal-flush.service
+ 1.138s kmod-static-nodes.service
+ 1.125s modprobe@loop.service
+ 1.086s modprobe@efi_pstore.service
+ 1.057s systemd-journald.service
+  982ms modprobe@configfs.service
+  971ms user@1000.service
+  955ms systemd-fsck@dev-disk-by\x2duuid-397D\x2dA61C.service
+----- systemd-analyze critical-chain
+The time when unit became active or started is printed after the "@" character.
+The time the unit took to start is printed after the "+" character.
+
+multi-user.target @28.118s
+└─getty.target @28.116s
+  └─getty@tty1.service @28.114s
+    └─system-getty.slice @28.087s
+      └─setvtrgb.service @27.830s +238ms
+        └─plymouth-quit-wait.service @26.999s +785ms
+          └─systemd-user-sessions.service @26.633s +259ms
+            └─network.target @26.544s
+              └─NetworkManager.service @15.569s +10.967s
+                └─dbus.service @14.568s +834ms
+                  └─basic.target @14.544s
+                    └─sockets.target @14.541s
+                      └─uuidd.socket @14.532s
+                        └─sysinit.target @14.418s
+                          └─systemd-update-utmp.service @14.081s +328ms
+                            └─systemd-tmpfiles-setup.service @13.182s +868ms
+                              └─local-fs.target @12.787s
+                                └─boot-efi.mount @12.389s +395ms
+                                  └─systemd-fsck@dev-disk-by\x2duuid-397D\x2dA61C.service @11.379s +955ms
+                                    └─dev-disk-by\x2duuid-397D\x2dA61C.device @11.152s
+----- servicios con fallos
+----- metricas
+Sistema: Blaro-UDIT 0.2.0 · etiqueta: robot-prueba
+
+RAM en reposo:         215 MB
+
+Disco usado (/):       5163 MB
+
+Arranque:              43,0 s
+
+Núcleo:               7.0.0-44-generic
+
+Paquetes:              1038
+
+Arranque por defecto:  multi-user.target
+
+ROS 2:                 jazzy 
+    10.967s NetworkManager.service
+     9.080s dev-sda2.device
+     2.532s keyboard-setup.service
+     2.268s grub-common.service
+     1.687s sys-kernel-debug.mount
+     1.684s dev-hugepages.mount
+     1.661s sys-kernel-tracing.mount
+     1.608s dev-mqueue.mount
+Guardado en /tmp/metricas.csv
+----- memoria
+               total        used        free      shared  buff/cache   available
+Mem:            3892         215        3568           0         176        3677
+Swap:           2047           0        2047
+----- disco
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        39G  5,1G   32G  14% /
+===== FIN BLARO-PRUEBAS =====
+
+FIN BLARO-PRUEBAS

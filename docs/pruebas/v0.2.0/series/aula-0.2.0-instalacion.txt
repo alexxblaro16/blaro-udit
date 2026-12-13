@@ -1,0 +1,146 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H===== BLARO-PRUEBAS 2026-12-13T19:34:12+01:00 =====
+PRETTY_NAME="Blaro-UDIT 0.2.0"
+----- systemd-analyze
+Startup finished in 15.213s (kernel) + 30.588s (userspace) = 45.801s 
+graphical.target reached after 30.336s in userspace.
+12.543s NetworkManager.service
+ 7.150s dev-sda2.device
+ 4.849s udisks2.service
+ 3.845s lightdm.service
+ 3.702s plymouth-quit-wait.service
+ 2.376s grub-common.service
+ 1.752s keyboard-setup.service
+ 1.726s dbus.service
+ 1.642s dev-mqueue.mount
+ 1.636s sys-kernel-debug.mount
+ 1.615s sys-kernel-tracing.mount
+ 1.575s dev-hugepages.mount
+ 1.552s grub-initrd-fallback.service
+ 1.545s systemd-binfmt.service
+ 1.459s polkit.service
+ 1.424s systemd-user-sessions.service
+ 1.421s systemd-logind.service
+ 1.403s systemd-journald.service
+ 1.391s user@1000.service
+ 1.383s user@104.service
+ 1.362s kmod-static-nodes.service
+ 1.346s systemd-fsck@dev-disk-by\x2duuid-1028\x2d3605.service
+ 1.324s modprobe@configfs.service
+ 1.311s modprobe@dm_mod.service
+ 1.276s modprobe@drm.service
+----- systemd-analyze critical-chain
+The time when unit became active or started is printed after the "@" character.
+The time the unit took to start is printed after the "+" character.
+
+graphical.target @30.336s
+└─multi-user.target @30.336s
+  └─ssh.service @29.112s +1.222s
+    └─network.target @28.935s
+      └─NetworkManager.service @16.390s +12.543s
+        └─dbus.service @14.381s +1.726s
+          └─basic.target @14.355s
+            └─sockets.target @14.349s
+              └─uuidd.socket @14.341s
+                └─sysinit.target @14.225s
+                  └─systemd-update-utmp.service @13.921s +302ms
+                    └─systemd-tmpfiles-setup.service @12.580s +1.239s
+                      └─local-fs.target @12.318s
+                        └─boot-efi.mount @11.555s +757ms
+                          └─systemd-fsck@dev-disk-by\x2duuid-1028\x2d3605.service @10.172s +1.346s
+                            └─dev-disk-by\x2duuid-1028\x2d3605.device @10.116s
+----- servicios con fallos
+----- sin-ubuntu
+  [ok] os-release no dice Ubuntu en NAME/PRETTY_NAME
+  [ok] lsb_release no dice Ubuntu
+  [ok] /etc/issue no dice Ubuntu
+  [ok] el tema de Plymouth no es de Ubuntu
+  [ok] no hay logos de Ubuntu instalados
+  [ok] el menú de GRUB no dice Ubuntu
+  [ok] la bienvenida (motd) no dice Ubuntu
+  [ok] el aviso legal de la consola no dice Ubuntu
+  [ok] no hay snapd
+
+Sin marca de Ubuntu.
+----- herramientas
+  [ok] redes            Wireshark
+  [ok] redes            nmap
+  [ok] redes            tcpdump
+  [ok] redes            iperf3
+  [ok] redes            mtr
+  [ok] redes            traceroute
+  [ok] redes            dig
+  [ok] redes            nslookup
+  [ok] robot            ROS 2
+  [ok] robot            colcon
+  [ok] robot            rosdep
+  [ok] robot            arduino-cli
+  [ok] robot            pyserial
+  [ok] robot            OpenCV
+  [ok] robot            espeak-ng
+  [ok] robot            llama.cpp
+  [ok] robot            git
+  [ok] aula             Firefox
+  [ok] aula             VSCodium
+  [ok] aula             XFCE
+
+20 de 20 herramientas responden.
+----- red
+enp0s3:ethernet:connected
+lo:loopback:connected (externally)
+  [ok] NetworkManager gestiona el cable
+----- clave ssh
+256 SHA256:suPcw62wMUdNCbLb1/FPTX0/rTKW6aXaveg/1ulYkIU root@blaro-udit (ED25519)
+----- blaro-robot-check
+== ROS 2
+  [ok] ROS 2 jazzy instalado (ros2 responde)
+  [ok] talker (C++) y listener (Python) se comunican: 3 mensajes recibidos
+  [ok] colcon disponible
+  [ok] rosdep disponible
+  [ok] rclpy se importa en Python
+== Arduino
+  [ok] arduino-cli 1.6.0
+  [ok] pyserial se importa
+  [i] no hay ningún Arduino conectado (enchúfalo y repite; con --serie se le envía PING)
+== Audio
+  [i] ningún micrófono detectado
+  [i] ningún altavoz detectado
+  [ok] síntesis de voz (espeak-ng) en español
+== IA local
+  [ok] llama.cpp: version: 1
+  [ok] OpenCV 4.6.0
+  [i] voz neuronal y RAG sin instalar: «blaro-ia instalar»
+
+Resultado: 10 bien, 0 fallos
+----- metricas
+Sistema: Blaro-UDIT 0.2.0 · etiqueta: robot-prueba
+
+RAM en reposo:         352 MB
+
+Disco usado (/):       6951 MB
+
+Arranque:              45,0 s
+
+Núcleo:               7.0.0-44-generic
+
+Paquetes:              1369
+
+Arranque por defecto:  graphical.target
+
+ROS 2:                 jazzy 
+    12.543s NetworkManager.service
+     7.150s dev-sda2.device
+     4.849s udisks2.service
+     3.845s lightdm.service
+     3.702s plymouth-quit-wait.service
+     2.376s grub-common.service
+     1.752s keyboard-setup.service
+     1.726s dbus.service
+Guardado en /tmp/metricas.csv
+----- memoria
+               total       usado       libre  compartido   búf/caché  disponible
+Mem:            3892         344        2312           8        1317        3548
+Inter:          2047           0        2047
+----- disco
+S.ficheros     Tamaño Usados  Disp Uso% Montado en
+/dev/sda2         39G   6,8G   30G  19% /
+===== FIN BLARO-PRUEBAS =====

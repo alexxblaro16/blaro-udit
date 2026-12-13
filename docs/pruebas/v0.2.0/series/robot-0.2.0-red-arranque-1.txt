@@ -1,0 +1,89 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H===== BLARO-PRUEBAS 2026-12-13T18:32:24+01:00 =====
+PRETTY_NAME="Blaro-UDIT 0.2.0"
+----- systemd-analyze
+Startup finished in 16.922s (kernel) + 26.650s (userspace) = 43.573s 
+multi-user.target reached after 26.485s in userspace.
+10.465s NetworkManager.service
+ 6.724s dev-sda2.device
+ 2.151s keyboard-setup.service
+ 1.942s grub-common.service
+ 1.790s systemd-binfmt.service
+ 1.607s dev-hugepages.mount
+ 1.590s sys-kernel-tracing.mount
+ 1.587s sys-kernel-debug.mount
+ 1.587s dev-mqueue.mount
+ 1.441s kmod-static-nodes.service
+ 1.440s modprobe@configfs.service
+ 1.426s user@1000.service
+ 1.342s dbus.service
+ 1.340s modprobe@loop.service
+ 1.305s systemd-journald.service
+ 1.264s modprobe@dm_mod.service
+ 1.220s console-setup.service
+ 1.218s systemd-remount-fs.service
+ 1.203s systemd-logind.service
+ 1.194s systemd-udev-trigger.service
+ 1.152s wpa_supplicant.service
+ 1.120s plymouth-read-write.service
+ 1.116s systemd-tmpfiles-setup.service
+ 1.049s systemd-journal-flush.service
+ 1.046s modprobe@drm.service
+----- systemd-analyze critical-chain
+The time when unit became active or started is printed after the "@" character.
+The time the unit took to start is printed after the "+" character.
+
+multi-user.target @26.485s
+└─getty.target @26.482s
+  └─getty@tty1.service @26.478s
+    └─system-getty.slice @26.456s
+      └─setvtrgb.service @26.284s +155ms
+        └─plymouth-quit-wait.service @25.896s +330ms
+          └─systemd-user-sessions.service @25.518s +336ms
+            └─network.target @25.387s
+              └─NetworkManager.service @14.912s +10.465s
+                └─dbus.service @13.415s +1.342s
+                  └─basic.target @13.406s
+                    └─sockets.target @13.404s
+                      └─uuidd.socket @13.395s
+                        └─sysinit.target @13.294s
+                          └─systemd-binfmt.service @11.477s +1.790s
+                            └─proc-sys-fs-binfmt_misc.mount @12.521s +689ms
+                              └─systemd-journald.socket @2.756s
+                                └─-.mount @2.638s
+                                  └─-.slice @2.638s
+----- servicios con fallos
+----- metricas
+Sistema: Blaro-UDIT 0.2.0 · etiqueta: robot-prueba
+
+RAM en reposo:         215 MB
+
+Disco usado (/):       5147 MB
+
+Arranque:              43,0 s
+
+Núcleo:               7.0.0-44-generic
+
+Paquetes:              1038
+
+Arranque por defecto:  multi-user.target
+
+ROS 2:                 jazzy 
+    10.465s NetworkManager.service
+     6.724s dev-sda2.device
+     2.151s keyboard-setup.service
+     1.942s grub-common.service
+     1.790s systemd-binfmt.service
+     1.607s dev-hugepages.mount
+     1.590s sys-kernel-tracing.mount
+     1.587s sys-kernel-debug.mount
+Guardado en /tmp/metricas.csv
+----- memoria
+               total        used        free      shared  buff/cache   available
+Mem:            3892         216        3567           0         177        3676
+Swap:           2047           0        2047
+----- disco
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        39G  5,1G   32G  14% /
+===== FIN BLARO-PRUEBAS =====
+
+FIN BLARO-PRUEBAS

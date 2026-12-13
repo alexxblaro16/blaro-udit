@@ -1,0 +1,86 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H===== BLARO-PRUEBAS 2026-12-13T19:47:14+01:00 =====
+PRETTY_NAME="Blaro-UDIT 0.2.0"
+----- systemd-analyze
+Startup finished in 16.659s (kernel) + 29.281s (userspace) = 45.940s 
+graphical.target reached after 28.976s in userspace.
+13.586s NetworkManager.service
+ 7.017s dev-sda2.device
+ 5.501s udisks2.service
+ 3.615s grub-common.service
+ 3.417s lightdm.service
+ 3.189s plymouth-quit-wait.service
+ 2.898s e2scrub_reap.service
+ 2.527s systemd-logind.service
+ 2.364s keyboard-setup.service
+ 1.930s wpa_supplicant.service
+ 1.730s systemd-udev-trigger.service
+ 1.663s grub-initrd-fallback.service
+ 1.603s systemd-journal-flush.service
+ 1.546s user@104.service
+ 1.539s polkit.service
+ 1.396s user@1000.service
+ 1.285s dev-hugepages.mount
+ 1.277s dev-mqueue.mount
+ 1.264s sys-kernel-debug.mount
+ 1.263s systemd-journald.service
+ 1.259s modprobe@fuse.service
+ 1.226s sys-kernel-tracing.mount
+ 1.209s alsa-restore.service
+ 1.207s systemd-binfmt.service
+ 1.185s systemd-tmpfiles-setup-dev-early.service
+----- systemd-analyze critical-chain
+The time when unit became active or started is printed after the "@" character.
+The time the unit took to start is printed after the "+" character.
+
+graphical.target @28.976s
+└─multi-user.target @28.974s
+  └─ssh.service @28.262s +707ms
+    └─network.target @28.217s
+      └─NetworkManager.service @14.629s +13.586s
+        └─dbus.service @13.577s +758ms
+          └─basic.target @13.515s
+            └─sockets.target @13.515s
+              └─uuidd.socket @13.508s
+                └─sysinit.target @13.419s
+                  └─systemd-update-utmp.service @12.925s +490ms
+                    └─systemd-tmpfiles-setup.service @11.979s +874ms
+                      └─local-fs.target @11.457s
+                        └─boot-efi.mount @10.668s +780ms
+                          └─systemd-fsck@dev-disk-by\x2duuid-1028\x2d3605.service @9.746s +873ms
+                            └─dev-disk-by\x2duuid-1028\x2d3605.device @9.709s
+----- servicios con fallos
+----- metricas
+Sistema: Blaro-UDIT 0.2.0 · etiqueta: robot-prueba
+
+RAM en reposo:         316 MB
+
+Disco usado (/):       6999 MB
+
+Arranque:              45,0 s
+
+Núcleo:               7.0.0-44-generic
+
+Paquetes:              1369
+
+Arranque por defecto:  graphical.target
+
+ROS 2:                 jazzy 
+    13.586s NetworkManager.service
+     7.017s dev-sda2.device
+     5.501s udisks2.service
+     3.615s grub-common.service
+     3.417s lightdm.service
+     3.189s plymouth-quit-wait.service
+     2.898s e2scrub_reap.service
+     2.527s systemd-logind.service
+Guardado en /tmp/metricas.csv
+----- memoria
+               total       usado       libre  compartido   búf/caché  disponible
+Mem:            3892         317        3241           8         410        3575
+Inter:          2047           0        2047
+----- disco
+S.ficheros     Tamaño Usados  Disp Uso% Montado en
+/dev/sda2         39G   6,9G   30G  19% /
+===== FIN BLARO-PRUEBAS =====
+
+FIN BLARO-PRUEBAS
