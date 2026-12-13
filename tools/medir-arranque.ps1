@@ -39,8 +39,11 @@ function EsperaInicio([int]$max, [string]$prefijo) {
     Start-Sleep 10
     $t = [int]((Get-Date) - $ini).TotalSeconds
     $f = Captura ("{0}-{1:D3}s.png" -f $prefijo, $t); $l = (Get-Item $f).Length
-    if ($Modo -eq "aula") { if ($l -gt 150000 -and $t -gt 40) { return $t } ; continue }
     $previos = @($previos + $l | Select-Object -Last 3); $m = $previos | Measure-Object -Minimum -Maximum
+    # Escritorio: captura gráfica (> 100 KB) que ya no cambia (tres seguidas con menos de un 2 % de
+    # diferencia: el reloj del panel cambia unos bytes). Antes se pedían más de 150 KB y, con el fondo
+    # del logo nuevo (más oscuro, comprime mejor: 144 KB), el escritorio no se reconocía nunca.
+    if ($Modo -eq "aula") { if ($t -gt 40 -and $previos.Count -eq 3 -and $m.Minimum -gt 100000 -and ($m.Maximum - $m.Minimum) -lt 0.02 * $m.Minimum) { return $t - 20 } ; continue }
     if ($t -gt 40 -and $previos.Count -eq 3 -and ($m.Maximum - $m.Minimum) -lt 200 -and
         $m.Minimum -gt 5000 -and $m.Maximum -lt 30000) { return $t - 20 }
   }

@@ -40,12 +40,16 @@ function Paso([string]$t) { Write-Host ("[{0:HH:mm:ss}] {1}" -f (Get-Date), $t) 
 
 # Espera a una pantalla gráfica "llena" (el inicio de sesión pesa más de 150 KB en PNG)
 function EsperaPantalla([int]$max, [string]$prefijo) {
-  $ini = Get-Date
+  $ini = Get-Date; $previos = @()
   while (((Get-Date) - $ini).TotalSeconds -lt $max) {
     Start-Sleep 10
     $t = [int]((Get-Date) - $ini).TotalSeconds
     $f = Captura ("{0}-{1:D3}s.png" -f $prefijo, $t)
-    if ((Get-Item $f).Length -gt 150000 -and $t -gt 40) { return $t }
+    # Escritorio: captura gráfica (> 100 KB) que ya no cambia (tres seguidas con menos de un 2 % de
+    # diferencia: el reloj del panel cambia unos bytes). Antes se pedían más de 150 KB y, con el fondo
+    # del logo nuevo (más oscuro, comprime mejor: 144 KB), el escritorio no se reconocía nunca.
+    $previos = @($previos + (Get-Item $f).Length | Select-Object -Last 3); $m = $previos | Measure-Object -Minimum -Maximum
+    if ($t -gt 40 -and $previos.Count -eq 3 -and $m.Minimum -gt 100000 -and ($m.Maximum - $m.Minimum) -lt 0.02 * $m.Minimum) { return $t - 20 }
   }
   throw "No ha llegado a la pantalla de inicio de sesión en $max s"
 }
