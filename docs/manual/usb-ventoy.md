@@ -80,3 +80,7 @@ tools\probar-ventoy.ps1 -Img \\wsl.localhost\Ubuntu\var\tmp\ventoy-prueba.img
 El resultado queda en `out\ventoy-Blaro-UDIT-ventoy\serie.txt`, que acaba en `PERSISTENCIA: OK` o `PERSISTENCIA: FALLO`, con capturas de los menús de Ventoy y de Blaro-UDIT. Los resultados de cada versión se copian a `docs/pruebas/vX.Y.Z/`.
 
 Dos detalles de WSL: su núcleo no trae exFAT (la partición de Ventoy se monta con `exfat-fuse`) y `Ventoy2Disk.sh` necesita `parted`; el script instala los dos si faltan.
+
+## Si Ventoy enseña «Boot in normal mode / Boot in grub2 mode»
+
+En la prueba del 13/12 (versión 0.2.0, en VirtualBox), el segundo arranque con persistencia enseñó ese submenú y «normal mode» falló con `error: cannot load image`. Elige **«Boot in grub2 mode»** y después, en el menú de Blaro-UDIT, **«…guardando los cambios»**: arranca y conserva lo guardado. Falta confirmar si pasa también en un pincho real.

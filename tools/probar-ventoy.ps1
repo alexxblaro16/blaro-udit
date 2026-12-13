@@ -17,7 +17,8 @@
 param(
   [Parameter(Mandatory = $true)][string]$Img,
   [string]$Nombre = "Blaro-UDIT-ventoy",
-  [string]$Salida = ""
+  [string]$Salida = "",
+  [switch]$Ventana   # VM en ventana visible (ver probar-instalacion.ps1)
 )
 $ErrorActionPreference = "Stop"
 $vbox = "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe"
@@ -90,20 +91,32 @@ VB modifyvm $Nombre --memory 4096 --cpus 2 --firmware efi --graphicscontroller v
   --audio-driver none --nic1 nat --boot1 disk --boot2 none --rtc-use-utc on --mouse usbtablet `
   --paravirtprovider kvm --uart1 0x3F8 4 --uartmode1 file $serie | Out-Null
 # El pincho va como disco USB: así lo ve el firmware y así lo ve casper
-VB storagectl $Nombre --name USB --add usb --controller USB --hostiocache on | Out-Null
-VB storageattach $Nombre --storagectl USB --port 0 --device 0 --type hdd --medium $vdi | Out-Null
+# El pincho va como disco SATA: el firmware EFI de VirtualBox no arranca desde su almacenamiento USB
+# emulado («No bootable option or device was found», 13/12). Para Ventoy y la persistencia da igual
+# el bus: el contenido del disco es el mismo que el del pincho de verdad.
+VB storagectl $Nombre --name SATA --add sata --controller IntelAhci --portcount 1 --hostiocache on | Out-Null
+VB storageattach $Nombre --storagectl SATA --port 0 --device 0 --type hdd --medium $vdi | Out-Null
 
 # ---------------------------------------------------------------- 1. primer arranque: escribir
 Paso "1/3 Primer arranque con persistencia"
-VB startvm $Nombre --type headless | Out-Null
+VB startvm $Nombre --type $(if ($Ventana) { "gui" } else { "headless" }) | Out-Null
 ArrancaConPersistencia "1"
 Teclado -Texto "export SYSTEMD_PAGER=cat; M=prueba-`$(date +%s); echo `$M > ~/persistencia.txt; echo `$M | sudo tee /etc/blaro-persistencia >/dev/null; { echo ===== PRIMER ARRANQUE; cat /proc/cmdline; echo escrito: `$M; findmnt -n -o SOURCE,FSTYPE,OPTIONS /; mount | grep -E 'casper-rw|cow' ; cat /etc/blaro-persistencia; echo PRIMER-ARRANQUE-FIN; } 2>&1 | sudo tee /dev/ttyS0 >/dev/null; sync" -Intro -Espera 5
 EsperaSerie "PRIMER-ARRANQUE-FIN" 300
 Captura "1-e-escrito.png" | Out-Null
 
 # ---------------------------------------------------------------- 2. reinicio
-Paso "2/3 Reiniciando"
-Teclado -Texto "sudo reboot" -Intro -Espera 5
+Paso "2/3 Apagando y volviendo a encender"
+# Apagado completo y encendido, como quitar el pincho y volver a ponerlo. Con «sudo reboot»
+# (reinicio en caliente) Ventoy 1.1.18 en el EFI de VirtualBox no volvía a cargar la ISO
+# («error: cannot load image», 13/12); en frío arranca bien
+Teclado -Texto "sudo poweroff" -Intro -Espera 5
+for ($k = 0; $k -lt 90; $k++) {
+  if ((VB showvminfo $Nombre --machinereadable) -match 'VMState="poweroff"') { break }
+  Start-Sleep 2
+}
+Start-Sleep 5
+VB startvm $Nombre --type $(if ($Ventana) { "gui" } else { "headless" }) | Out-Null
 ArrancaConPersistencia "2"
 
 # ---------------------------------------------------------------- 3. segundo arranque: leer

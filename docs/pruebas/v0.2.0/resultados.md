@@ -195,3 +195,23 @@ ISOs con todos los arreglos (incluido os-prober en `grub.d`). VM en ventana (`-V
 Cadena crítica del robot: `multi-user.target @1,8 s ← NetworkManager +0,8 s`. Del aula: `graphical.target @2,1 s ← multi-user.target ← NetworkManager +1,0 s`. Ni el inicio de sesión ni SSH esperan ya a la red.
 
 **Las dos variantes cumplen todos los objetivos.** Ojo al comparar con las medidas anteriores del mismo día (42-46 s): aquellas se hicieron sin ventana y la VM iba con poca CPU; la de Kali (28,1 s, 12/12) también, así que falta repetirla igual para compararlas en igualdad.
+
+## 13/12 · USB con Ventoy y persistencia (ISO aula 0.2.0)
+
+Pincho virtual de 8 GB hecho con `tools/probar-ventoy.sh` (Ventoy 1.1.18 de verdad, la ISO y un fichero de persistencia de 2 GB), arrancado en VirtualBox con EFI. Serie en `series/ventoy-persistencia.txt`.
+
+1. **Primer arranque** (menú de Ventoy → ISO → «…guardando los cambios»): sesión en vivo con `/` en overlay sobre `/cow` (la persistencia). Se escribe `prueba-1797197404` en `~/persistencia.txt` y en `/etc/blaro-persistencia`.
+2. **Apagado y encendido en frío.**
+3. **Segundo arranque:** al elegir la ISO, Ventoy enseña un submenú (captura `capturas/ventoy-submenu-segundo-arranque.png`). En **«Boot in normal mode»** falla con `error: cannot load image` (también con `sudo reboot`). En **«Boot in grub2 mode»** arranca, y con la entrada «…guardando los cambios» lee:
+
+```
+BOOT_IMAGE=/casper/vmlinuz boot=casper persistent quiet splash ... rdinit=/vtoy/vtoy ---
+leido: prueba-1797197404
+sistema: prueba-1797197404
+```
+
+**Resultado: la persistencia funciona** (lo guardado en el directorio personal y en el sistema sobrevive al apagado). Detalles que no son de Blaro-UDIT:
+
+- El firmware EFI de VirtualBox no arranca desde su almacenamiento USB emulado: el pincho virtual se conecta como disco SATA (el contenido es el mismo).
+- El fallo de «normal mode» en el segundo arranque solo se ha visto en VirtualBox; falta probarlo en un pincho real. Si también pasa ahí, el manual dirá que se use «Boot in grub2 mode» (o se fija con `"VTOY_DEFAULT_IMAGE"`/modo grub2 en `ventoy.json`).
+- El segundo arranque se hizo a mano en la VM (la prueba automática aún no elige el modo grub2).

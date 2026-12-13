@@ -1,0 +1,5 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[0m[30m[47m[0m[37m[40m[0m[30m[40m[2J[01;01H[0m[37m[40m[0m[30m[40m[2J[01;01H[0m[37m[40m[0m[30m[40m[2J[01;01H[0m[37m[40m===== GRUB2
+BOOT_IMAGE=/casper/vmlinuz boot=casper persistent quiet splash locale=es_ES.UTF-8 keyboard-configuration/layoutcode=es rdinit=/vtoy/vtoy ---
+leido: prueba-1797197404
+sistema: prueba-1797197404
+GRUB2-FIN

@@ -20,6 +20,10 @@ Plan de versiones hasta la 1.0 (una por fase del proyecto):
 > Robot: arranque 5,6-7,1 s (< 30), RAM 212-221 MB (< 400), disco 5,1 GB (< 6). Instalación en
 > 2-2,5 min. Detalle en `docs/pruebas/v0.2.0/resultados.md` y `docs/pruebas/informe.md`.
 
+### Comprobado (13/12, noche)
+
+- **Persistencia en USB con Ventoy:** lo escrito en el primer arranque (directorio personal y `/etc`) sigue ahí tras apagar y encender. En VirtualBox el segundo arranque necesita «Boot in grub2 mode» en Ventoy (en «normal mode» da `cannot load image`); falta probarlo en un pincho real.
+
 ### Arreglado (13/12, noche)
 
 - `update-grub` seguía lanzando os-prober: la variable de entorno no sirve porque `grub-mkconfig` la pisa. Ahora va en `/etc/default/grub.d/89-blaro-sin-os-prober.cfg` (para siempre en el robot, solo durante la instalación en el aula). La instalación pasó de 13-14 min a 2-2,5 min.
