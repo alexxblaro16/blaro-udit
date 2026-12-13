@@ -33,13 +33,20 @@ function Teclado { param([string]$Texto = "", [switch]$Intro, [int]$Tty = 0, [in
   if ($Texto) { $a.Texto = $Texto }; if ($Intro) { $a.Intro = $true }; if ($Tty) { $a.Tty = $Tty }
   & (Join-Path $aqui "vm-teclado.ps1") @a }
 function Captura([string]$f) { $f = Join-Path $dir $f; VB controlvm $Vm screenshotpng $f | Out-Null; $f }
+# Tamaño de una captura; 0 si no se pudo hacer (la VM aún arrancando o su ventana abriéndose)
+function Tam([string]$f) { if (Test-Path $f) { (Get-Item $f).Length } else { 0 } }
+# Con la VM en ventana, al apagarla la sesión tarda unos segundos en cerrarse y un «startvm»
+# inmediato falla: se espera a que VirtualBox la dé por apagada del todo
+function EsperaApagada { for ($k = 0; $k -lt 60; $k++) {
+    if ((VB showvminfo $Vm --machinereadable) -match 'VMState="(poweroff|aborted|saved)"') { Start-Sleep 5; return }
+    Start-Sleep 2 } }
 # Mismos criterios que probar-instalacion.ps1: pantalla gráfica llena (aula) o consola quieta (robot)
 function EsperaInicio([int]$max, [string]$prefijo) {
   $ini = Get-Date; $previos = @()
   while (((Get-Date) - $ini).TotalSeconds -lt $max) {
     Start-Sleep 10
     $t = [int]((Get-Date) - $ini).TotalSeconds
-    $f = Captura ("{0}-{1:D3}s.png" -f $prefijo, $t); $l = (Get-Item $f).Length
+    $f = Captura ("{0}-{1:D3}s.png" -f $prefijo, $t); $l = Tam $f
     $previos = @($previos + $l | Select-Object -Last 3); $m = $previos | Measure-Object -Minimum -Maximum
     # Escritorio: captura gráfica (> 100 KB) que ya no cambia (tres seguidas con menos de un 2 % de
     # diferencia: el reloj del panel cambia unos bytes). Antes se pedían más de 150 KB y, con el fondo
@@ -58,6 +65,7 @@ for ($i = 1; $i -le $Veces; $i++) {
   if (Test-Path $serie) { Remove-Item $serie }
   VB modifyvm $Vm --uart1 0x3F8 4 --uartmode1 file $serie | Out-Null
   Write-Host ("[{0:HH:mm:ss}] Arranque {1} de {2}" -f (Get-Date), $i, $Veces) -ForegroundColor Yellow
+  EsperaApagada
   VB startvm $Vm --type $(if ($Ventana) { "gui" } else { "headless" }) | Out-Null
   EsperaInicio 600 "$i-arranque" | Out-Null
   Start-Sleep 30
