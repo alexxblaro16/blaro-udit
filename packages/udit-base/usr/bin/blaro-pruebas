@@ -13,6 +13,8 @@ salida() {
   if [ "${1:-}" != metricas ]; then
     echo "----- sin-ubuntu"; bash $P/sin-ubuntu.sh 2>&1
     echo "----- herramientas"; bash $P/herramientas.sh 2>&1
+    # Huella de la clave SSH del equipo: tiene que cambiar de un equipo (o de una instalación) a otro
+    echo "----- clave ssh"; ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub 2>&1 || echo "  [FALLO] sin clave SSH propia"
     command -v blaro-robot-check >/dev/null && { echo "----- blaro-robot-check"; blaro-robot-check 2>&1; }
   fi
   echo "----- metricas"; ESPERA=0 bash $P/metricas.sh "$(hostname)" /tmp/metricas.csv 2>&1

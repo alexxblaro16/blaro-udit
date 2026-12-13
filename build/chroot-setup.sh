@@ -118,6 +118,9 @@ mv /tmp/blaro-udit.sources.apartado /etc/apt/sources.list.d/blaro-udit.sources
 apt-get clean
 rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* /root/.cache
 truncate -s 0 /etc/machine-id
+# Claves SSH del servidor: las genera openssh-server al instalarse en el chroot y serían las mismas
+# en todos los equipos. Fuera: cada equipo crea las suyas al arrancar (blaro-claves-ssh.service)
+rm -f /etc/ssh/ssh_host_*
 rm -f /var/lib/dbus/machine-id
 find /var/log -type f -exec truncate -s 0 {} +
 # Logos de Ubuntu que ya estaban antes de udit-branding (base-files, Papirus);

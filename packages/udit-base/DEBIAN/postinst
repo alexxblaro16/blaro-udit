@@ -1,0 +1,12 @@
+#!/bin/sh
+# udit-base: activa la creación de las claves SSH de cada equipo en el primer arranque
+set -e
+if [ "$1" = configure ]; then
+  if command -v deb-systemd-helper >/dev/null 2>&1; then
+    deb-systemd-helper enable blaro-claves-ssh.service >/dev/null || true
+  else
+    mkdir -p /etc/systemd/system/multi-user.target.wants
+    ln -sf /usr/lib/systemd/system/blaro-claves-ssh.service /etc/systemd/system/multi-user.target.wants/
+  fi
+fi
+exit 0

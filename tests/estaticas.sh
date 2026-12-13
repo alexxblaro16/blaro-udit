@@ -62,6 +62,12 @@ else
 fi
 grep -q '^NAME="Blaro-UDIT"' packages/udit-branding/usr/lib/os-release && ok "os-release con nombre propio" || mal "os-release sin nombre propio"
 
+echo "== Seguridad de la imagen"
+grep -q 'rm -f /etc/ssh/ssh_host_' build/chroot-setup.sh && ok "la ISO no lleva claves SSH de servidor (cada equipo crea las suyas)" \
+  || mal "build/chroot-setup.sh no borra las claves SSH del servidor: todos los equipos tendrían las mismas"
+[ -f packages/udit-base/usr/lib/systemd/system/blaro-claves-ssh.service ] && ok "servicio que crea las claves SSH en el primer arranque" \
+  || mal "falta blaro-claves-ssh.service"
+
 echo "== Documentación obligatoria"
 for d in README.md CHANGELOG.md CONTRIBUTING.md LICENSE docs/01-requisitos-y-diseno.md; do
   [ -s "$d" ] && ok "$d" || mal "falta $d"

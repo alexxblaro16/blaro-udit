@@ -1,0 +1,20 @@
+# Blaro-UDIT · claves de identidad del servidor SSH, propias de cada equipo.
+# La ISO se construye sin ellas (si no, todos los robots y equipos del aula tendrían las mismas
+# y cualquiera podría hacerse pasar por otro en la red del laboratorio). Se crean en el primer
+# arranque en que faltan, antes de que el servidor SSH acepte conexiones.
+[Unit]
+Description=Claves SSH propias de este equipo (Blaro-UDIT)
+ConditionPathExists=/usr/sbin/sshd
+ConditionPathExists=!/etc/ssh/ssh_host_ed25519_key
+Before=ssh.service ssh.socket
+DefaultDependencies=no
+After=local-fs.target
+Wants=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/ssh-keygen -A
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

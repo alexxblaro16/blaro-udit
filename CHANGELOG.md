@@ -27,6 +27,11 @@ Plan de versiones hasta la 1.0 (una por fase del proyecto):
 - `tests/estaticas.sh`: la comprobación de logos de Ubuntu contaba como fallo las líneas que precisamente los borran.
 - Arranque: el mapa de teclado y la letra de la consola se dejan compilados (`setupcon --save-only`) al construir y al instalar; `console-setup` y `keyboard-setup` tardaban 13,9 s y 7,1 s en el perfil aula.
 
+### Seguridad (13/12)
+- **La ISO llevaba las claves SSH del servidor generadas al construirla**: todos los robots y equipos del aula instalados desde ella tenían las mismas, y cualquiera de ellos podía hacerse pasar por otro en la red del laboratorio. Ahora la construcción las borra, `blaro-claves-ssh.service` (en `udit-base`) crea unas propias en el primer arranque y `blaro-instalar-texto` las crea nuevas al instalar. `blaro-pruebas` enseña la huella y `tests/estaticas.sh` comprueba que la ISO no las lleve.
+- Instalador de texto: `update-grub` sin os-prober y con tiempo máximo de 5 min (se quedó bloqueado más de 15 min en la prueba robot).
+- Construcción: `setupcon` se ejecuta sin la variable `VARIANT`, que toma como suya.
+
 ### Añadido (13/12)
 - `tools/probar-ventoy.sh` y `tools/probar-ventoy.ps1`: prueba automática del USB con Ventoy y persistencia en un pincho virtual (Ventoy 1.1.18 oficial, VM con disco USB, escribe, reinicia y comprueba).
 - `tools/vm-teclado.ps1 -Tecla abajo|arriba|esc`: flechas y Esc para los menús de Ventoy y GRUB.

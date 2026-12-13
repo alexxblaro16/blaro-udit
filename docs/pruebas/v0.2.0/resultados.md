@@ -101,3 +101,20 @@ Probado en caliente en la misma VM: **393 MB → 224 MB** usados (`free -m`), ob
 - `03-grub-logo-nuevo.png`: menú de GRUB en negro y amarillo. Se arregló un fallo que venía de antes: la barra de la opción elegida no se dibujaba porque ImageMagick guardaba sus piezas como PNG de paleta y GRUB solo lee PNG de color real (ahora `PNG24:`/`PNG32:` en `artwork/generate.sh`).
 - `04-plymouth-logo-nuevo.png`: pantalla de carga con los puntos en amarillo y el engranaje abajo.
 - `05-escritorio-logo-nuevo.png`: escritorio de la sesión en vivo.
+
+## 13/12 · Prueba robot con los arreglos del instalador (ISO de las 02:18)
+
+Prueba automática relanzada a las 12:05 con el PC en uso normal (`out\probar-instalacion-robot.log`).
+
+| Paso | Resultado |
+|---|---|
+| Sesión en vivo hasta la consola | ~226 s |
+| 1-5 del instalador (particiones, copia, fstab, usuario, quitar casper) | bien; casper se quita sin colgarse (arreglo de la madrugada comprobado) |
+| 6: initramfs y `grub-install` (dos veces, normal y ruta de respaldo) | bien, «Installation finished. No error reported.» |
+| 6: `update-grub` | **se quedó bloqueado más de 15 min** |
+
+Diagnóstico: la CPU de la VM estaba parada (registros a cero en el depurador de VirtualBox), así que no era un bucle, sino un proceso esperando. Lo único que hace `update-grub` que puede esperar indefinidamente es **os-prober**, que monta cada partición que encuentra (también el CD en vivo) con `grub-mount` (FUSE) para buscar otros sistemas. La VM tampoco respondía al teclado, así que no se pudo confirmar con `ps`: es la causa más probable, no la comprobada.
+
+Arreglo (commit `4c7d608`): el instalador de texto ejecuta `update-grub` con `GRUB_DISABLE_OS_PROBER=true` (el equipo solo lleva Blaro-UDIT; el arranque doble queda para Calamares en la variante aula) y con un tiempo máximo de 5 minutos: si no acaba, la instalación falla con un mensaje en vez de quedarse colgada.
+
+También se vio que el script de prueba tecleaba antes de que la consola terminara de cambiar a la distribución de EE. UU. (el «vigilante» salió con los símbolos cambiados): ahora espera 25 s tras entrar y 8 s tras `loadkeys`.
