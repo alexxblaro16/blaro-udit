@@ -15,6 +15,17 @@ Plan de versiones hasta la 1.0 (una por fase del proyecto):
 
 ## [Sin publicar]
 
+> **Estado a 13/12/2026 (03:10):** la ISO robot con los tres arreglos de abajo está construida
+> (02:18). Comprobado en la VM: el paso 5 ya quita casper sin colgarse y el paso 6 instala
+> initramfs y GRUB. Falta la prueba completa (final de la instalación, arranque desde el disco y
+> RAM < 400 MB): dos intentos de madrugada se cortaron porque VirtualBox se quedó sin CPU del
+> anfitrión (reloj de la VM parado, «Guest seems to be unresponsive»), no por el sistema.
+
+### Arreglado (13/12)
+- `blaro-instalar-texto`: `dpkg-query` acaba con error si algún paquete no existe y, con `pipefail`, paraba la instalación en el paso 5.
+- `blaro-instalar-texto`: quitar casper disparaba la regeneración del initramfs dentro de la purga y se quedaba colgada (10 min); ahora el disparador se desactiva durante la purga y el paso 6 lo regenera.
+- `tools/probar-instalacion.ps1`: en modo robot espera a la consola de texto de verdad (ni la pantalla negra ni la de Plymouth) y no teclea antes del indicador.
+
 ### Añadido
 - `blaro-instalar-texto`: instalador sin escritorio para la variante robot (particiones GPT para UEFI o BIOS, copia del sistema, usuario, `fstab`, swap y GRUB) y para las pruebas automáticas.
 - `blaro-pruebas`: ejecuta todas las comprobaciones en el equipo (`systemd-analyze`, sin marca de Ubuntu, herramientas, robot y métricas) y puede volcarlas al puerto serie.
