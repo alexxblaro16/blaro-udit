@@ -35,6 +35,7 @@ Plan de versiones hasta la 1.0 (una por fase del proyecto):
 
 ### Cambiado (13/12)
 - El inicio de sesión (consola y LightDM) ya no espera a que NetworkManager configure la red (ADR-0009): `udit-base` genera una copia de `systemd-user-sessions.service` sin `network.target`, con un disparador de dpkg que la regenera al actualizar systemd. Prueba: `tests/sesiones-sin-red.sh`.
+- SSH activado por socket (`ssh.socket`, lo que trae Ubuntu 24.04) en vez de `ssh.service`, que esperaba a la red y retrasaba todo `multi-user.target` (13,6 s de NetworkManager en la VM del aula). ADR-0009.
 
 ### Añadido (13/12)
 - `tools/probar-ventoy.sh` y `tools/probar-ventoy.ps1`: prueba automática del USB con Ventoy y persistencia en un pincho virtual (Ventoy 1.1.18 oficial, VM con disco USB, escribe, reinicia y comprueba).

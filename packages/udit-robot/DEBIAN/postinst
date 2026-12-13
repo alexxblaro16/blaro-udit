@@ -7,7 +7,11 @@ if [ "$1" = configure ]; then
     rosdep init >/dev/null 2>&1 || true
   fi
   # SSH activo: el robot se maneja en remoto
-  systemctl enable ssh.service >/dev/null 2>&1 || true
+  # SSH activado por socket (lo que trae Ubuntu 24.04): escucha en el puerto 22 desde el principio
+  # y arranca sshd con la primera conexión. Con ssh.service, que va «After=network.target»,
+  # todo multi-user.target esperaba a NetworkManager (13,6 s en la VM del aula; ADR-0009)
+  systemctl disable ssh.service >/dev/null 2>&1 || true
+  systemctl enable ssh.socket >/dev/null 2>&1 || true
   # Servicios que el robot no necesita en reposo (unos 20 MB):
   #  - lttng-sessiond lo trae ros-jazzy-tracetools; «lttng» lo arranca solo cuando se traza
   #  - filter-chain de PipeWire crea dispositivos de audio virtuales que el robot no usa

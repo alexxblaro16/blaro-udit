@@ -175,7 +175,9 @@ if [ "$MODO" = robot ]; then
 else
   enchroot systemctl set-default graphical.target >/dev/null
 fi
-enchroot systemctl enable ssh >/dev/null 2>&1 || true
+# SSH por socket, no como servicio: el servicio espera a la red y retrasaba todo el arranque (ADR-0009)
+enchroot systemctl disable ssh.service >/dev/null 2>&1 || true
+enchroot systemctl enable ssh.socket >/dev/null 2>&1 || true
 # Teclado y letra de la consola compilados una vez: si no, console-setup y keyboard-setup
 # los compilan en cada arranque (13,9 s y 7,1 s medidos en el perfil aula)
 enchroot setupcon --force --save-only >/dev/null 2>&1 || true
