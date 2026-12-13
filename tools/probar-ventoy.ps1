@@ -51,8 +51,9 @@ function EsperaEscritorio([int]$max, [string]$prefijo) {
     # Escritorio: captura gráfica (> 100 KB) que ya no cambia (tres seguidas con menos de un 2 % de
     # diferencia: el reloj del panel cambia unos bytes). Antes se pedían más de 150 KB y, con el fondo
     # del logo nuevo (más oscuro, comprime mejor: 144 KB), el escritorio no se reconocía nunca.
+    # Mínimo 90 s: el menú de GRUB también es una pantalla gráfica quieta de más de 100 KB.
     $previos = @($previos + (Get-Item $f).Length | Select-Object -Last 3); $m = $previos | Measure-Object -Minimum -Maximum
-    if ($t -gt 40 -and $previos.Count -eq 3 -and $m.Minimum -gt 100000 -and ($m.Maximum - $m.Minimum) -lt 0.02 * $m.Minimum) { return $t - 20 }
+    if ($t -gt 90 -and $previos.Count -eq 3 -and $m.Minimum -gt 100000 -and ($m.Maximum - $m.Minimum) -lt 0.02 * $m.Minimum) { return $t - 20 }
   }
   throw "No ha llegado al escritorio en $max s"
 }

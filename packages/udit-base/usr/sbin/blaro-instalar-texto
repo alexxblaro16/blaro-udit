@@ -200,10 +200,17 @@ if [ "$FIRMWARE" = uefi ]; then
 else
   enchroot grub-install --target=i386-pc --recheck "$DISCO" >/dev/null
 fi
-# Sin os-prober: busca otros sistemas montando cada partición con grub-mount (FUSE) y, en la
-# sesión en vivo, se quedó bloqueado para siempre (13/12, prueba robot). Un equipo instalado con
-# este instalador solo lleva Blaro-UDIT; el arranque doble se hace con Calamares (variante aula).
-largo 300 env GRUB_DISABLE_OS_PROBER=true update-grub >/dev/null || falla "update-grub ha fallado o no ha acabado en 5 min (mira $REGISTRO)"
+# Sin os-prober: busca otros sistemas montando cada partición con grub-mount (FUSE) y, desde la
+# sesión en vivo, se quedó colgado dos veces (13/12). OJO: no vale pasarlo como variable de entorno
+# («env GRUB_DISABLE_OS_PROBER=true update-grub»): grub-mkconfig la pisa con «auto» antes de leer la
+# configuración. Tiene que ir en /etc/default/grub.d/.
+#  - robot: para siempre (nunca hay otro sistema; así tampoco se cuelga al actualizar el núcleo)
+#  - aula: solo durante la instalación; después se quita para que el arranque doble siga funcionando
+SIN_OSPROBER="$DESTINO/etc/default/grub.d/89-blaro-sin-os-prober.cfg"
+printf '%s\n' "# Creado por blaro-instalar-texto: GRUB no busca otros sistemas operativos (os-prober)" \
+  'GRUB_DISABLE_OS_PROBER=true' > "$SIN_OSPROBER"
+largo 300 update-grub >/dev/null || falla "update-grub ha fallado o no ha acabado en 5 min (mira $REGISTRO)"
+if [ "$MODO" != robot ]; then rm -f "$SIN_OSPROBER"; fi
 grep -q "menuentry" "$DESTINO/boot/grub/grub.cfg" || falla "update-grub no ha generado entradas"
 sync
 

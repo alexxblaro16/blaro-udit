@@ -167,3 +167,11 @@ Instalación correcta; cable «connected» con IP; 12 de 12; RAM 215-218 MB; dis
 En la prueba definitiva del aula (ISO de las 19:58) el instalador iba por el paso 6 y la VM dejó de recibir CPU: `VBox.log` registra «Guest seems to be unresponsive. Last heartbeat received 524 seconds ago» y un retraso de reloj de 383 s. No hubo suspensión del PC (sin eventos de energía, enchufado). Coincide con lo de la madrugada: con el PC sin usar, Windows da muy poca CPU a los procesos de fondo sin ventana, y la VM sin ventana (`--type headless`) lo es. La prueba se cortó por tiempo (25 min) sin fallo del sistema.
 
 Cambio en las herramientas: `probar-instalacion.ps1` y `medir-arranque.ps1` aceptan `-Ventana` (VM en una ventana visible de VirtualBox), y la espera de la instalación sube a 40 min.
+
+### El arreglo de os-prober de la mañana no funcionaba (13/12, 20:50)
+
+La prueba definitiva del aula (con ventana) acabó en `FIN-INSTALACION 1`: «update-grub ha fallado o no ha acabado en 5 min». El registro del instalador, leído desde la propia VM, decía «Warning: os-prober will be executed…» y después «Terminated»: os-prober se ejecutaba aunque se le pasaba `GRUB_DISABLE_OS_PROBER=true`. En `/usr/sbin/grub-mkconfig` (línea 144) la variable se fija a `"auto"` antes de leer `/etc/default/grub` y `/etc/default/grub.d/`, así que la que viene del entorno se pierde. La instalación robot de la tarde pasó solo porque esa vez os-prober no se colgó.
+
+Arreglo: `blaro-instalar-texto` escribe `GRUB_DISABLE_OS_PROBER=true` en `/etc/default/grub.d/89-blaro-sin-os-prober.cfg` del disco nuevo; en el robot se queda, en el aula se borra al terminar. Lección: comprobar en el registro que un arreglo hace efecto, no solo que el síntoma desaparece una vez.
+
+También se subió de 40 a 90 s el mínimo para dar por bueno el escritorio en las pruebas: el menú de GRUB también es una pantalla gráfica quieta de más de 100 KB y se tomaba por el escritorio.
