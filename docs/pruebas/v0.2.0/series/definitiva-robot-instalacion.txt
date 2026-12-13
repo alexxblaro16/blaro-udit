@@ -1,0 +1,135 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H===== BLARO-PRUEBAS 2026-12-13T21:39:51+01:00 =====
+PRETTY_NAME="Blaro-UDIT 0.2.0"
+----- systemd-analyze
+Startup finished in 2.496s (kernel) + 1.840s (userspace) = 4.337s 
+multi-user.target reached after 1.818s in userspace.
+779ms NetworkManager.service
+467ms dev-sda2.device
+146ms keyboard-setup.service
+146ms grub-common.service
+126ms systemd-udev-trigger.service
+103ms systemd-logind.service
+101ms dev-hugepages.mount
+ 97ms dev-mqueue.mount
+ 96ms sys-kernel-debug.mount
+ 91ms user@1000.service
+ 86ms wpa_supplicant.service
+ 83ms sys-kernel-tracing.mount
+ 82ms e2scrub_reap.service
+ 79ms systemd-binfmt.service
+ 77ms systemd-journald.service
+ 76ms modprobe@dm_mod.service
+ 75ms kmod-static-nodes.service
+ 74ms modprobe@configfs.service
+ 74ms modprobe@drm.service
+ 74ms systemd-fsck@dev-disk-by\x2duuid-1A6B\x2d1DE1.service
+ 72ms plymouth-quit-wait.service
+ 70ms systemd-tmpfiles-setup-dev-early.service
+ 69ms modprobe@efi_pstore.service
+ 65ms plymouth-quit.service
+ 64ms systemd-journal-flush.service
+----- systemd-analyze critical-chain
+The time when unit became active or started is printed after the "@" character.
+The time the unit took to start is printed after the "+" character.
+
+multi-user.target @1.818s
+└─NetworkManager.service @1.038s +779ms
+  └─dbus.service @1.007s +24ms
+    └─basic.target @994ms
+      └─sockets.target @994ms
+        └─uuidd.socket @994ms
+          └─sysinit.target @983ms
+            └─systemd-update-utmp.service @951ms +31ms
+              └─systemd-tmpfiles-setup.service @892ms +57ms
+                └─local-fs.target @853ms
+                  └─boot-efi.mount @828ms +22ms
+                    └─systemd-fsck@dev-disk-by\x2duuid-1A6B\x2d1DE1.service @747ms +74ms
+                      └─dev-disk-by\x2duuid-1A6B\x2d1DE1.device @734ms
+----- servicios con fallos
+----- sin-ubuntu
+  [ok] os-release no dice Ubuntu en NAME/PRETTY_NAME
+  [ok] lsb_release no dice Ubuntu
+  [ok] /etc/issue no dice Ubuntu
+  [ok] el tema de Plymouth no es de Ubuntu
+  [ok] no hay logos de Ubuntu instalados
+  [ok] el menú de GRUB no dice Ubuntu
+  [ok] la bienvenida (motd) no dice Ubuntu
+  [ok] el aviso legal de la consola no dice Ubuntu
+  [ok] no hay snapd
+
+Sin marca de Ubuntu.
+----- herramientas
+  [ok] robot            ROS 2
+  [ok] robot            colcon
+  [ok] robot            rosdep
+  [ok] robot            arduino-cli
+  [ok] robot            pyserial
+  [ok] robot            OpenCV
+  [ok] robot            espeak-ng
+  [ok] robot            llama.cpp
+  [ok] robot            git
+
+9 de 9 herramientas responden.
+----- red
+enp0s3:ethernet:connected
+lo:loopback:connected (externally)
+  [ok] NetworkManager gestiona el cable
+----- ssh
+enabled disabled
+  [ok] SSH escuchando (ssh.socket)
+----- clave ssh
+256 SHA256:GXqIw4o8OFXnxxHS2zAUA1BWrICH/CGIYp5FGSuboF0 root@blaro-udit (ED25519)
+----- blaro-robot-check
+== ROS 2
+  [ok] ROS 2 jazzy instalado (ros2 responde)
+  [ok] talker (C++) y listener (Python) se comunican: 6 mensajes recibidos
+  [ok] colcon disponible
+  [ok] rosdep disponible
+  [ok] rclpy se importa en Python
+== Arduino
+  [ok] arduino-cli 1.6.0
+  [ok] pyserial se importa
+  [i] no hay ningún Arduino conectado (enchúfalo y repite; con --serie se le envía PING)
+== Audio
+  [ok] 2 dispositivo(s) de captura (micrófono)
+  [ok] 1 dispositivo(s) de reproducción (altavoz)
+  [ok] síntesis de voz (espeak-ng) en español
+== IA local
+  [ok] llama.cpp: version: 1
+  [ok] OpenCV 4.6.0
+  [i] voz neuronal y RAG sin instalar: «blaro-ia instalar»
+
+Resultado: 12 bien, 0 fallos
+----- metricas
+Sistema: Blaro-UDIT 0.2.0 · etiqueta: robot-prueba
+
+RAM en reposo:         262 MB
+
+Disco usado (/):       5131 MB
+
+Arranque:              4,0 s
+
+Núcleo:               7.0.0-44-generic
+
+Paquetes:              1038
+
+Arranque por defecto:  multi-user.target
+
+ROS 2:                 jazzy 
+    779ms NetworkManager.service
+    467ms dev-sda2.device
+    146ms keyboard-setup.service
+    146ms grub-common.service
+    126ms systemd-udev-trigger.service
+    103ms systemd-logind.service
+    101ms dev-hugepages.mount
+     97ms dev-mqueue.mount
+Guardado en /tmp/metricas.csv
+----- memoria
+               total        used        free      shared  buff/cache   available
+Mem:            3892         263        3061           0         638        3628
+Swap:           2047           0        2047
+----- disco
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        39G  5,1G   32G  14% /
+===== FIN BLARO-PRUEBAS =====

@@ -63,9 +63,10 @@ $resumen = @()
 for ($i = 1; $i -le $Veces; $i++) {
   $serie = Join-Path $dir "serie-$i.txt"
   if (Test-Path $serie) { Remove-Item $serie }
-  VB modifyvm $Vm --uart1 0x3F8 4 --uartmode1 file $serie | Out-Null
   Write-Host ("[{0:HH:mm:ss}] Arranque {1} de {2}" -f (Get-Date), $i, $Veces) -ForegroundColor Yellow
+  # Primero esperar a que esté apagada: con la sesión aún abierta, modifyvm no cambia nada
   EsperaApagada
+  VB modifyvm $Vm --uart1 0x3F8 4 --uartmode1 file $serie | Out-Null
   VB startvm $Vm --type $(if ($Ventana) { "gui" } else { "headless" }) | Out-Null
   EsperaInicio 600 "$i-arranque" | Out-Null
   Start-Sleep 30

@@ -68,9 +68,37 @@ El primer arranque de las dos hace trabajo que no se repite: Kali, recién impor
 
 Cambios ya hechos para la siguiente medida: initramfs con zstd y, en el equipo instalado, solo los módulos de su hardware (`MODULES=dep`).
 
+### 5.4 Versión 0.2.0 (13/12): las dos variantes, instaladas en disco
+
+Misma VM de referencia, **con la ventana de VirtualBox abierta** (`-Ventana`). Sin ventana, Windows deja sin CPU a la VM cuando el PC está sin usar y las medidas salían 2-3 veces más lentas (ver `v0.2.0/resultados.md`). Instalación con `blaro-instalar-texto` y tres arranques seguidos con `tools/medir-arranque.ps1`.
+
+| Métrica | Aula 0.2.0 | Robot 0.2.0 | Objetivo Aula | Objetivo Robot |
+|---|---|---|---|---|
+| Arranque (3 medidas) | 5,8 · 6,7 · 7,3 s | 7,1 · 6,8 · 5,6 s | < 45 s ✔ | < 30 s ✔ |
+| RAM en reposo | 319-337 MB | 212-221 MB | < 900 MB ✔ | < 400 MB ✔ |
+| Disco usado | 6,95 GB | 5,1 GB | < 12 GB ✔ | < 6 GB ✔ |
+| Tamaño de la ISO | 1,94 GB | 1,51 GB | < 4 GB ✔ | < 4 GB ✔ |
+| Instalación | 2 min 30 s | 2 min | | |
+| `blaro-robot-check` | 10 de 10 | 12 de 12 | | |
+
+Qué ha bajado el arranque de 51 s a unos 7 s:
+
+1. initramfs con zstd y solo los módulos del equipo (`MODULES=dep`).
+2. Inicio de sesión y SSH que ya no esperan a la red (ADR-0009): ahora `multi-user.target` llega en unos 2 s y NetworkManager tarda menos de 1 s.
+3. NetworkManager gestiona el cable (antes lo dejaba «unmanaged» y el robot no tenía IP).
+4. Medir con la VM en ventana: parte de la mejora es del método, no del sistema. **Kali se midió (28,1 s) sin ventana**; para comparar en igualdad hay que volver a medirla así.
+
 ## 6. Conclusiones
+
+- **Versión 0.2.0:** Blaro-UDIT cumple **todos** los objetivos medibles del enunciado en las dos variantes (arranque, RAM, disco, ISO, ROS 2), medidos en la VM de referencia.
+- Frente a Kali usa **menos de la mitad de disco** y la mitad de paquetes, con RAM parecida, llevando ROS 2 y su escritorio.
+- Pendiente: repetir la medida de Kali con la VM en ventana, y medir en el mini PC real (disco NVMe, sin virtualización).
+
+<details><summary>Conclusiones de la versión 0.1.0 (12/12)</summary>
 
 - Blaro-UDIT cumple los objetivos de RAM, disco, tamaño de ISO y ROS 2 del perfil Aula, con **menos de la mitad de disco que Kali** y la mitad de paquetes.
 - En RAM está a la par de Kali (+26 MB), aunque Blaro-UDIT lleva ROS 2 y su escritorio cargado.
 - El **arranque es el punto débil**: 51 s frente a 28 s de Kali y por encima de los 45 s pedidos. Está identificado (initramfs, aparición del disco, NetworkManager) y se vuelve a medir con los cambios del apartado 5.3.
 - Falta medir el perfil Robot (sin escritorio; objetivo < 30 s y < 400 MB) y el arranque en el mini PC real, donde el disco es NVMe y no virtual.
+
+</details>

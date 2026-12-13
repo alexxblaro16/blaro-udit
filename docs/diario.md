@@ -66,3 +66,10 @@ Registro cronológico de lo que se ha hecho, lo que ha fallado y por qué se ha 
 - **El cable de red no funcionaba.** Diagnosticando por qué NetworkManager tardaba 10 s, su registro mostró la tarjeta Ethernet como «unmanaged»: el robot instalado no tenía IP ni SSH por cable. Ubuntu solo se la cede a NetworkManager si netplan lo dice, y no había ningún fichero de netplan. Arreglado y añadido a `blaro-pruebas`.
 - **Arranque.** Medidos tres arranques del robot instalado: 42-43 s, cuando el 12/12 dio 15,8 s. Todo va 2-3 veces más lento hoy en la VM, también el núcleo, y VirtualBox está en modo NEM (sin VT-x directo, porque Hyper-V está activo): la medida en la VM no es fiable para el objetivo de 30 s, que hay que medir en el mini PC. Aun así se quitó del camino crítico lo que sobraba: el inicio de sesión ya no espera a NetworkManager (ADR-0009). Se descartaron con medidas quitar el complemento `ifupdown` (no cambia nada) y pasar a systemd-networkd (rompería la Wi-Fi del aula y los manuales).
 - **Herramientas nuevas:** `tools/medir-arranque.ps1` (varios arranques seguidos, y con `-Orden` sirve para diagnosticar dentro de la VM sin tocarla a mano), `tools/construir-en-wsl.sh`, `tools/probar-ventoy.sh/.ps1`.
+
+## Noche del 13/12 · versión 0.2.0 cerrada
+
+- La prueba definitiva del aula se paraba en el paso 6. Al leer el registro del instalador desde la propia VM salió que **os-prober se seguía ejecutando**: `grub-mkconfig` pone `GRUB_DISABLE_OS_PROBER="auto"` antes de leer la configuración, así que pasarla como variable de entorno no hace nada. Va en `/etc/default/grub.d/`. La instalación baja de 14 min a 2,5 min.
+- La VM sin ventana se congelaba (524 s sin latido) con el PC sin usar: Windows le quitaba la CPU. Con `-Ventana` las medidas son estables y mucho más rápidas.
+- Con todo junto: aula 6-7 s y robot 6-7 s de arranque, RAM 320 y 215 MB, 10/10 y 12/12. **Todos los objetivos del enunciado se cumplen.** Etiqueta v0.2.0.
+- Pendiente: Kali con la VM en ventana para comparar igual, persistencia en Ventoy con la ISO 0.2.0, prueba BIOS y el mini PC real.

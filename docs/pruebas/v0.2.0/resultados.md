@@ -175,3 +175,23 @@ La prueba definitiva del aula (con ventana) acabó en `FIN-INSTALACION 1`: «upd
 Arreglo: `blaro-instalar-texto` escribe `GRUB_DISABLE_OS_PROBER=true` en `/etc/default/grub.d/89-blaro-sin-os-prober.cfg` del disco nuevo; en el robot se queda, en el aula se borra al terminar. Lección: comprobar en el registro que un arreglo hace efecto, no solo que el síntoma desaparece una vez.
 
 También se subió de 40 a 90 s el mínimo para dar por bueno el escritorio en las pruebas: el menú de GRUB también es una pantalla gráfica quieta de más de 100 KB y se tomaba por el escritorio.
+
+## 13/12 · Prueba definitiva de la versión 0.2.0 (ISOs de las 21:02 y 21:10)
+
+ISOs con todos los arreglos (incluido os-prober en `grub.d`). VM en ventana (`-Ventana`). Series en `series/definitiva-*.txt`.
+
+| | Aula | Robot |
+|---|---|---|
+| Sesión en vivo lista | ~71 s | ~30 s |
+| Instalación | **2 min 30 s**, correcta | **2 min**, correcta |
+| `blaro-robot-check` | 10 bien, 0 fallos | 12 bien, 0 fallos |
+| NetworkManager gestiona el cable | sí | sí |
+| SSH escuchando (ssh.socket) | sí | sí |
+| Arranque, 1.ª vez tras instalar | 7,2 s | 4,3 s |
+| Arranques medidos | 5,8 · 6,7 · 7,3 s | 7,1 · 6,8 · 5,6 s |
+| RAM en reposo | 319-337 MB (397 en el primero) | 212-221 MB (262 en el primero) |
+| Disco | 6,95 GB | 5,1 GB |
+
+Cadena crítica del robot: `multi-user.target @1,8 s ← NetworkManager +0,8 s`. Del aula: `graphical.target @2,1 s ← multi-user.target ← NetworkManager +1,0 s`. Ni el inicio de sesión ni SSH esperan ya a la red.
+
+**Las dos variantes cumplen todos los objetivos.** Ojo al comparar con las medidas anteriores del mismo día (42-46 s): aquellas se hicieron sin ventana y la VM iba con poca CPU; la de Kali (28,1 s, 12/12) también, así que falta repetirla igual para compararlas en igualdad.

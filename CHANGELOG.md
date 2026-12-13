@@ -13,13 +13,17 @@ Plan de versiones hasta la 1.0 (una por fase del proyecto):
 | 0.5.0 | 5. USB y mini PC | Persistencia con Ventoy e instalación en disco |
 | 1.0.0 | 6. Entrega | Métricas frente a Kali, manual y demostración |
 
-## [Sin publicar]
+## [0.2.0] - 2026-12-13
 
-> **Estado a 13/12/2026 (03:10):** la ISO robot con los tres arreglos de abajo está construida
-> (02:18). Comprobado en la VM: el paso 5 ya quita casper sin colgarse y el paso 6 instala
-> initramfs y GRUB. Falta la prueba completa (final de la instalación, arranque desde el disco y
-> RAM < 400 MB): dos intentos de madrugada se cortaron porque VirtualBox se quedó sin CPU del
-> anfitrión (reloj de la VM parado, «Guest seems to be unresponsive»), no por el sistema.
+> **Resultado:** las dos variantes cumplen todos los objetivos medibles del enunciado en la VM de
+> referencia. Aula: arranque 5,8-7,3 s (< 45), RAM 319-337 MB (< 900), disco 6,95 GB (< 12).
+> Robot: arranque 5,6-7,1 s (< 30), RAM 212-221 MB (< 400), disco 5,1 GB (< 6). Instalación en
+> 2-2,5 min. Detalle en `docs/pruebas/v0.2.0/resultados.md` y `docs/pruebas/informe.md`.
+
+### Arreglado (13/12, noche)
+
+- `update-grub` seguía lanzando os-prober: la variable de entorno no sirve porque `grub-mkconfig` la pisa. Ahora va en `/etc/default/grub.d/89-blaro-sin-os-prober.cfg` (para siempre en el robot, solo durante la instalación en el aula). La instalación pasó de 13-14 min a 2-2,5 min.
+- Pruebas en VM: opción `-Ventana` (sin ventana la VM se quedaba sin CPU con el PC sin usar), espera de 40 min para la instalación, escritorio aceptado a partir de 90 s (el menú de GRUB se confundía con él) y `medir-arranque.ps1` espera a que la VM esté apagada antes de tocar su configuración.
 
 ### Arreglado (13/12, mañana)
 - CI: los scripts habían perdido el permiso de ejecución al subirlos desde Windows («Permission denied» en todas las ejecuciones desde el 12/12); `udit-branding` no se construía en un clon nuevo porque git no guarda carpetas vacías. La CI vuelve a estar en verde.
