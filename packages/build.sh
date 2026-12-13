@@ -52,6 +52,8 @@ construir() {
   done
   # Las librerías .so tienen que poder leerse
   find "$copia" -name '*.so*' -type f -exec chmod 755 {} +
+  # netplan exige que su configuración solo la lea root (si no, avisa en cada arranque)
+  [ -d "$copia/etc/netplan" ] && find "$copia/etc/netplan" -type f -exec chmod 600 {} +
 
   # Tamaño instalado (lo pide la política de Debian)
   local kb

@@ -14,6 +14,10 @@ salida() {
     echo "----- sin-ubuntu"; bash $P/sin-ubuntu.sh 2>&1
     echo "----- herramientas"; bash $P/herramientas.sh 2>&1
     # Huella de la clave SSH del equipo: tiene que cambiar de un equipo (o de una instalación) a otro
+    # La red por cable tiene que gestionarla NetworkManager (si sale «unmanaged», no hay IP ni SSH)
+    echo "----- red"; nmcli -t -f DEVICE,TYPE,STATE device 2>&1
+    nmcli -t -f TYPE,STATE device 2>/dev/null | grep -q '^ethernet:unmanaged' \
+      && echo "  [FALLO] el cable está sin gestionar (unmanaged)" || echo "  [ok] NetworkManager gestiona el cable"
     echo "----- clave ssh"; ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub 2>&1 || echo "  [FALLO] sin clave SSH propia"
     command -v blaro-robot-check >/dev/null && { echo "----- blaro-robot-check"; blaro-robot-check 2>&1; }
   fi

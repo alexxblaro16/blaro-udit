@@ -1,0 +1,6 @@
+# Blaro-UDIT: NetworkManager gestiona todas las tarjetas de red (cable, Wi-Fi, móvil).
+# Sin este fichero, Ubuntu (10-globally-managed-devices.conf) deja el cable como «unmanaged»:
+# el robot instalado no pedía IP por Ethernet y no se podía entrar por SSH (prueba del 13/12).
+network:
+  version: 2
+  renderer: NetworkManager

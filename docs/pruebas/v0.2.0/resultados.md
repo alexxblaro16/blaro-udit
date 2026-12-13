@@ -118,3 +118,24 @@ Diagnóstico: la CPU de la VM estaba parada (registros a cero en el depurador de
 Arreglo (commit `4c7d608`): el instalador de texto ejecuta `update-grub` con `GRUB_DISABLE_OS_PROBER=true` (el equipo solo lleva Blaro-UDIT; el arranque doble queda para Calamares en la variante aula) y con un tiempo máximo de 5 minutos: si no acaba, la instalación falla con un mensaje en vez de quedarse colgada.
 
 También se vio que el script de prueba tecleaba antes de que la consola terminara de cambiar a la distribución de EE. UU. (el «vigilante» salió con los símbolos cambiados): ahora espera 25 s tras entrar y 8 s tras `loadkeys`.
+
+## 13/12 · ISO robot 0.2.0 (17:20): instalación completa y tres arranques
+
+Prueba automática completa con `tools/probar-instalacion.ps1 -Modo robot` (`out\probar-instalacion-robot-0.2.0.log`): **instalación correcta** (el arreglo de `update-grub` funciona), 12 de 12 en `blaro-robot-check`, 9 de 9 herramientas, sin marca de Ubuntu, clave SSH propia del equipo.
+
+Después, `tools/medir-arranque.ps1 -Veces 3` (arranques 2.º a 4.º del sistema instalado):
+
+| Arranque | Núcleo | Espacio de usuario | Total | RAM en reposo |
+|---|---|---|---|---|
+| 1 | 18,6 s | 23,9 s | 42,5 s | 212 MB |
+| 2 | 15,4 s | 26,8 s | 42,2 s | 213 MB |
+| 3 | 16,6 s | 26,2 s | 42,8 s | 212 MB |
+
+- **RAM: 212 MB** (objetivo < 400 MB): cumple con margen; el ajuste de la reserva del núcleo funciona en una instalación nueva.
+- **Disco: 5,1 GB** (objetivo < 6 GB): cumple.
+- **Arranque: ~42,5 s** (objetivo < 30 s): **no cumple**. El 12/12 la misma variante dio 15,8 s. Hoy todo va unas 2-3 veces más lento en la VM, también el núcleo (7,5 s → 15-18 s), que no ha cambiado, así que buena parte es la propia VM (VirtualBox sobre Hyper-V). Lo que más pesa dentro del sistema es NetworkManager (9-10 s, en la cadena crítica).
+- `keyboard-setup` baja de 7,1 a 3 s y `console-setup` desaparece de la lista: la caché de `setupcon` funciona.
+
+### NetworkManager: diagnóstico y un fallo grave que no se veía
+
+Con `tools/medir-arranque.ps1 -Orden …` se sacó su registro: tras cargar los complementos de configuración se queda parado 6,6 s en el arranque (2,1-3,2 s reiniciándolo con el sistema en reposo). Quitar el complemento `ifupdown` no cambia nada (descartado). Pero el mismo registro mostró que **la tarjeta de cable estaba «unmanaged»**: NetworkManager no la gestionaba, el robot no tenía IP por Ethernet y no se habría podido entrar por SSH. Ubuntu solo deja el cable a NetworkManager si netplan se lo encarga, y Blaro-UDIT no traía ningún fichero de netplan. Arreglado en `udit-base` (`/etc/netplan/01-blaro-udit-network-manager.yaml`); probado en la VM: el cable pasa a «connected» con IP. `blaro-pruebas` lo comprueba desde ahora.

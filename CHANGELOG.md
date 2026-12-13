@@ -29,6 +29,7 @@ Plan de versiones hasta la 1.0 (una por fase del proyecto):
 
 ### Seguridad (13/12)
 - **La ISO llevaba las claves SSH del servidor generadas al construirla**: todos los robots y equipos del aula instalados desde ella tenían las mismas, y cualquiera de ellos podía hacerse pasar por otro en la red del laboratorio. Ahora la construcción las borra, `blaro-claves-ssh.service` (en `udit-base`) crea unas propias en el primer arranque y `blaro-instalar-texto` las crea nuevas al instalar. `blaro-pruebas` enseña la huella y `tests/estaticas.sh` comprueba que la ISO no las lleve.
+- **El cable de red no funcionaba en el sistema instalado**: NetworkManager dejaba la tarjeta Ethernet como «unmanaged» (Ubuntu solo se la da si netplan se lo encarga, y `/etc/netplan` estaba vacío), así que el robot no pedía IP y no se podía entrar por SSH. `udit-base` instala `/etc/netplan/01-blaro-udit-network-manager.yaml` (`renderer: NetworkManager`, modo 600) y `blaro-pruebas` comprueba que el cable esté gestionado. Probado en la VM: el cable pasa a «connected» con IP por DHCP.
 - Instalador de texto: `update-grub` sin os-prober y con tiempo máximo de 5 min (se quedó bloqueado más de 15 min en la prueba robot).
 - Construcción: `setupcon` se ejecuta sin la variable `VARIANT`, que toma como suya.
 
