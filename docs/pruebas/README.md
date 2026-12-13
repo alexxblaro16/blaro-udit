@@ -4,6 +4,8 @@
 |---|---|---|---|
 | `tests/estaticas.sh` | Paquetes bien formados, herramientas obligatorias en cada perfil, sintaxis de los scripts, sin logos de Ubuntu en los fuentes, documentación | `make pruebas` | Repositorio (CI en cada cambio) |
 | `tools/probar-vm.ps1` | La ISO arranca en BIOS y UEFI; capturas de GRUB, Plymouth y LightDM | PowerShell, VirtualBox | Windows |
+| `tools/probar-instalacion.ps1` | Instalación automática en un disco vacío, arranque desde el disco y `blaro-pruebas` (aula o robot) | PowerShell, VirtualBox | Windows |
+| `tools/probar-ventoy.sh` + `.ps1` | USB con Ventoy: arranca con persistencia, escribe, reinicia y comprueba que lo escrito sigue | WSL + VirtualBox | Windows |
 | `blaro-robot-check` | ROS 2 (talker/listener), colcon, rosdep, rclpy, Arduino y puerto serie, audio, voz, IA | En el sistema arrancado | Blaro-UDIT |
 | `tests/herramientas.sh` | Las herramientas de cada perfil instalado se ejecutan | En el sistema arrancado | Blaro-UDIT |
 | `tests/sin-ubuntu.sh` | No aparece la marca de Ubuntu | En el sistema arrancado | Blaro-UDIT |

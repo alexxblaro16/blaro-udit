@@ -39,6 +39,15 @@ sudo OUT_DIR=/var/tmp/blaro-out build/build-iso.sh
 cp /var/tmp/blaro-out/*.iso /mnt/c/Users/<usuario>/Downloads/
 ```
 
+Si se lanza desde una terminal de Windows y la terminal se cierra, WSL mata la construcción a medias. Para que siga sola, con su registro:
+
+```powershell
+wsl -d Ubuntu -u root -- "/mnt/c/.../blaro-udit/tools/construir-en-wsl.sh" robot   # o aula
+wsl -d Ubuntu -- tail -f /var/tmp/blaro-build.log    # acaba en «FIN rc=0» si ha ido bien
+```
+
+Ojo: en Windows con Docker Desktop, la distribución de WSL por defecto es `docker-desktop`; hay que nombrar la de Ubuntu (`-d Ubuntu`).
+
 ## Qué hace la receta (`build/build-iso.sh`)
 
 | Paso | Qué hace | Dónde |

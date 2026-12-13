@@ -1,4 +1,4 @@
-<#
+﻿<#
   probar-instalacion.ps1 · Prueba completa de una ISO de Blaro-UDIT en VirtualBox, sin tocar nada.
 
   1. Arranca la ISO en una máquina virtual con un disco vacío.
@@ -88,10 +88,11 @@ function EntraEnConsola([string]$u, [string]$clave) {
   if ($clave) { Teclado -Texto $clave -Intro -Espera 5 }
   # El mensaje de bienvenida tarda: lo que se teclee antes de que salga el indicador se
   # traduce ya con el teclado español, aunque luego se ejecute después de «loadkeys us»
-  Start-Sleep 12
+  # (13/12: con 12 s no bastó en la sesión en vivo del robot y el vigilante salió con símbolos cambiados)
+  Start-Sleep 25
   # VirtualBox teclea con la distribución de EE. UU.; la consola usa la española
   # Hasta cambiar la distribución solo se teclean letras, números y espacios (iguales en las dos)
-  Teclado -Texto "sudo loadkeys us" -Intro -Espera 4
+  Teclado -Texto "sudo loadkeys us" -Intro -Espera 8
   if ($clave) { Teclado -Texto $clave -Intro -Espera 4 }
   Teclado -Texto "export SYSTEMD_PAGER=cat" -Intro
 }

@@ -21,7 +21,17 @@ Plan de versiones hasta la 1.0 (una por fase del proyecto):
 > RAM < 400 MB): dos intentos de madrugada se cortaron porque VirtualBox se quedó sin CPU del
 > anfitrión (reloj de la VM parado, «Guest seems to be unresponsive»), no por el sistema.
 
-### Arreglado (13/12)
+### Arreglado (13/12, mañana)
+- CI: los scripts habían perdido el permiso de ejecución al subirlos desde Windows («Permission denied» en todas las ejecuciones desde el 12/12); `udit-branding` no se construía en un clon nuevo porque git no guarda carpetas vacías. La CI vuelve a estar en verde.
+- CI: sin el secreto `APT_GPG_PRIVATE_KEY` avisa y no publica el repositorio APT, en vez de fallar.
+- `tests/estaticas.sh`: la comprobación de logos de Ubuntu contaba como fallo las líneas que precisamente los borran.
+- Arranque: el mapa de teclado y la letra de la consola se dejan compilados (`setupcon --save-only`) al construir y al instalar; `console-setup` y `keyboard-setup` tardaban 13,9 s y 7,1 s en el perfil aula.
+
+### Añadido (13/12)
+- `tools/probar-ventoy.sh` y `tools/probar-ventoy.ps1`: prueba automática del USB con Ventoy y persistencia en un pincho virtual (Ventoy 1.1.18 oficial, VM con disco USB, escribe, reinicia y comprueba).
+- `tools/vm-teclado.ps1 -Tecla abajo|arriba|esc`: flechas y Esc para los menús de Ventoy y GRUB.
+
+### Arreglado (13/12, madrugada)
 - `blaro-instalar-texto`: `dpkg-query` acaba con error si algún paquete no existe y, con `pipefail`, paraba la instalación en el paso 5.
 - `blaro-instalar-texto`: quitar casper disparaba la regeneración del initramfs dentro de la purga y se quedaba colgada (10 min); ahora el disparador se desactiva durante la purga y el paso 6 lo regenera.
 - `tools/probar-instalacion.ps1`: en modo robot espera a la consola de texto de verdad (ni la pantalla negra ni la de Plymouth) y no teclea antes del indicador.

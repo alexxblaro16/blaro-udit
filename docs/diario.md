@@ -31,3 +31,28 @@ Registro cronológico de lo que se ha hecho, lo que ha fallado y por qué se ha 
 - **Fallo 3:** la sesión en vivo no entraba sola. casper configura el inicio automático en LightDM, pero sin `user-session` LightDM no sabe qué escritorio abrir (en Ubuntu lo pone el paquete de cada sabor). Solución: `50-blaro-udit.conf` en `udit-aula` con `user-session=xfce`.
 - **Fallo 4:** el indicador de idioma del inicio de sesión mostraba «[language_code]»: quitado.
 - **Pendiente:** el arranque en vivo tardó unos 5 minutos en la VM. Para investigarlo se añade un puerto serie a la VM (`--uart1 … file`) y se vuelca la salida de `systemd-analyze` a `/dev/ttyS0`, que acaba en un fichero de Windows.
+
+### Tarde del 12/12 · instalación automática y medidas frente a Kali
+
+- **Instalador de texto** (`blaro-instalar-texto`): hace falta para la variante robot (sin escritorio no hay Calamares) y para probar sin tocar nada a mano. Se escribió `tools/probar-instalacion.ps1`: arranca la ISO, entra en la consola por teclado virtual, instala, arranca desde el disco y ejecuta `blaro-pruebas`, que lo vuelca todo al puerto serie (un fichero de Windows).
+- **Fallo: el instalador colgaba la sesión en vivo** al quitar casper. El chroot compartía `/run` con la sesión en vivo y el script de casper ejecutaba `systemctl daemon-reload` sobre el systemd de fuera. Arreglo: `/run` propio (tmpfs).
+- **Fallo: la VM se congelaba** con mucho disco. No era la distro: VirtualBox va en modo NEM sobre Hyper-V (WSL2 lo activa). Con caché de disco del anfitrión y reloj KVM pasó a la primera.
+- **Primera medida (aula, UEFI):** 49,7-51 s de arranque (objetivo < 45 s), 502-522 MB de RAM, 7,0 GB de disco. Kali en la misma VM: 28,1 s, 476 MB y 16,4 GB. Initramfs con zstd y `MODULES=dep`: el núcleo pasa de 19,6 a 15,7 s, pero el espacio de usuario varía mucho en la VM.
+- **Variante robot:** 15,8 s, 5,2 GB, 9/9 herramientas, pero 438 MB de RAM (objetivo < 400). Investigado: los procesos solo sumaban 200 MB; el resto era la reserva del núcleo que sube sola con las páginas grandes transparentes (`vm.min_free_kbytes` = 66 MB). Fijada a 16 MB y quitados dos servicios que sobran en reposo (`lttng-sessiond`, `filter-chain`): 393 → 224 MB en caliente.
+
+### Noche del 12/12 · logo nuevo
+
+- Alejandro pidió un logo propio (diseño de Blaro Studio): engranaje amarillo con la U de UDIT convertida en cara de robot. Se probaron varias versiones (`artwork/logo/descartados`). La identidad de arranque entera pasa a negro y amarillo.
+- **Fallo:** la barra de la opción elegida de GRUB seguía sin verse. ImageMagick guardaba sus piezas como PNG de paleta y GRUB solo lee color real (`PNG24:`/`PNG32:`).
+
+### Madrugada del 13/12 · dos fallos del instalador en la variante robot
+
+- `dpkg-query` acaba con error si le preguntas por un paquete que no existe (la variante robot no lleva Calamares); con `pipefail` paraba la instalación en el paso 5.
+- Quitar casper disparaba la regeneración del initramfs **dentro** de la purga y se quedaba colgada 10 min. Como el paso 6 lo regenera igual, se desactiva durante la purga.
+- La prueba completa no se pudo terminar: VirtualBox se quedaba sin CPU del anfitrión de madrugada (el reloj de la VM se paraba). No era un fallo del sistema.
+
+## Domingo 13/12/2026 · Cierre de la fase 2
+
+- **Prueba robot completa** relanzada con el PC en uso normal.
+- **Arranque del aula:** en la VM, `console-setup` (13,9 s) y `keyboard-setup` (7,1 s) compilaban el mapa de teclado con `ckbcomp` (perl) en cada arranque, y con 2 núcleos eso retrasa a todos los demás (NetworkManager tardaba 13 s en el aula y 3 s en el robot). Arreglo: `setupcon --force --save-only` al construir y al instalar deja el mapa compilado en `/etc/console-setup/cached_*`.
+- **Persistencia con Ventoy sin pincho real:** `tools/probar-ventoy.sh` hace en un fichero de disco lo mismo que el manual hace en el pincho (Ventoy 1.1.18 oficial con su SHA256, GPT, ISO en `/iso`, `casper-rw` en `/persistence`, `ventoy.json`); `tools/probar-ventoy.ps1` lo arranca en VirtualBox como disco USB, escribe en el directorio personal y en `/etc`, reinicia y comprueba que sigue ahí. Problemas al montarlo: el núcleo de WSL no trae exFAT (se monta con FUSE) y Ventoy2Disk necesita `parted`.

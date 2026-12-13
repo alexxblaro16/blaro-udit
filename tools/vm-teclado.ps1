@@ -14,6 +14,8 @@ param(
   [switch]$Intro,
   [int]$Tty = 0,
   [string]$Captura = "",
+  [ValidateSet("", "abajo", "arriba", "esc")][string]$Tecla = "",
+  [int]$Veces = 1,
   [int]$Espera = 1
 )
 $ErrorActionPreference = "Continue"
@@ -27,6 +29,9 @@ if ($Tty -gt 0) {
   Teclas @("1d", "38", $f, $fr, "b8", "9d")
   Start-Sleep 2
 }
+# Teclas especiales (menús de Ventoy y GRUB): flechas con prefijo e0, Esc = 01
+$especiales = @{ abajo = @("e0", "50", "e0", "d0"); arriba = @("e0", "48", "e0", "c8"); esc = @("01", "81") }
+if ($Tecla) { for ($i = 0; $i -lt $Veces; $i++) { Teclas $especiales[$Tecla]; Start-Sleep -Milliseconds 300 } }
 if ($Texto) {
   & $vb controlvm $Vm keyboardputstring $Texto 2>&1 | Out-Null
 }

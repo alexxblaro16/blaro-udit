@@ -63,3 +63,20 @@ Reinicia, vuelve a arrancar con persistencia y comprueba que `~/prueba-persisten
 | Pantalla negra tras el menú | Entrada «Modo seguro (gráficos básicos)» (`nomodeset`) |
 | Secure Boot bloquea Ventoy | La primera vez Ventoy pide registrar su clave (`Enroll key`); Blaro-UDIT ya va firmada |
 | El USB va lento | Usa un pincho USB 3 y conéctalo a un puerto azul; la persistencia escribe mucho |
+
+## Prueba automática sin pincho (para el desarrollo)
+
+Para comprobar la persistencia en cada versión sin borrar un pincho de verdad, el repositorio la simula en una máquina virtual:
+
+```powershell
+# 1. «Pincho» de 8 GB en un fichero, con Ventoy 1.1.18 oficial (se comprueba su SHA256),
+#    la ISO en /iso, 2 GB de persistencia casper-rw en /persistence y ventoy.json
+wsl -d Ubuntu -u root -- tools/probar-ventoy.sh /var/tmp/blaro-out/blaro-udit-X.Y.Z-aula-amd64.iso /var/tmp/ventoy-prueba.img 8 2048
+# 2. Lo arranca en VirtualBox como disco USB, elige la ISO y «…guardando los cambios», escribe
+#    un fichero en el directorio personal y otro en /etc, reinicia y comprueba que siguen ahí
+tools\probar-ventoy.ps1 -Img \\wsl.localhost\Ubuntu\var\tmp\ventoy-prueba.img
+```
+
+El resultado queda en `out\ventoy-Blaro-UDIT-ventoy\serie.txt`, que acaba en `PERSISTENCIA: OK` o `PERSISTENCIA: FALLO`, con capturas de los menús de Ventoy y de Blaro-UDIT. Los resultados de cada versión se copian a `docs/pruebas/vX.Y.Z/`.
+
+Dos detalles de WSL: su núcleo no trae exFAT (la partición de Ventoy se monta con `exfat-fuse`) y `Ventoy2Disk.sh` necesita `parted`; el script instala los dos si faltan.
