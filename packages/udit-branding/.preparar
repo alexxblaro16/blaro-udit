@@ -2,6 +2,9 @@
 # Mete en el paquete las imágenes generadas por artwork/generate.sh ($ARTE).
 set -euo pipefail
 P="$1"
+# Git no guarda carpetas vacías: se crean aquí (en un clon nuevo, como el de la CI, no existen)
+mkdir -p "$P/usr/share/blaro-udit" "$P/usr/share/pixmaps" "$P/usr/share/plymouth/themes/blaro-udit" \
+  "$P/usr/share/grub/themes/blaro-udit"
 
 # Logos y fondos de uso general
 install -m644 "$ARTE"/logo-*.png "$ARTE"/escritorio*.png "$ARTE"/icono*.png "$ARTE"/icono.svg \
