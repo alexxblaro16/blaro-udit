@@ -33,6 +33,9 @@ Plan de versiones hasta la 1.0 (una por fase del proyecto):
 - Instalador de texto: `update-grub` sin os-prober y con tiempo máximo de 5 min (se quedó bloqueado más de 15 min en la prueba robot).
 - Construcción: `setupcon` se ejecuta sin la variable `VARIANT`, que toma como suya.
 
+### Cambiado (13/12)
+- El inicio de sesión (consola y LightDM) ya no espera a que NetworkManager configure la red (ADR-0009): `udit-base` genera una copia de `systemd-user-sessions.service` sin `network.target`, con un disparador de dpkg que la regenera al actualizar systemd. Prueba: `tests/sesiones-sin-red.sh`.
+
 ### Añadido (13/12)
 - `tools/probar-ventoy.sh` y `tools/probar-ventoy.ps1`: prueba automática del USB con Ventoy y persistencia en un pincho virtual (Ventoy 1.1.18 oficial, VM con disco USB, escribe, reinicia y comprueba).
 - `tools/vm-teclado.ps1 -Tecla abajo|arriba|esc`: flechas y Esc para los menús de Ventoy y GRUB.

@@ -1,0 +1,8 @@
+#!/bin/sh
+# udit-base: al desinstalarlo, vuelve la unidad original de systemd-user-sessions
+set -e
+if [ "$1" = remove ] || [ "$1" = purge ]; then
+  grep -q "Generado por udit-base" /etc/systemd/system/systemd-user-sessions.service 2>/dev/null \
+    && rm -f /etc/systemd/system/systemd-user-sessions.service
+fi
+exit 0

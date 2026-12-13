@@ -68,6 +68,10 @@ grep -q 'rm -f /etc/ssh/ssh_host_' build/chroot-setup.sh && ok "la ISO no lleva 
 [ -f packages/udit-base/usr/lib/systemd/system/blaro-claves-ssh.service ] && ok "servicio que crea las claves SSH en el primer arranque" \
   || mal "falta blaro-claves-ssh.service"
 
+echo "== Inicio de sesión sin esperar a la red"
+if bash tests/sesiones-sin-red.sh > /tmp/blaro-sesiones.txt 2>&1; then ok "sesiones-sin-esperar-red quita network.target y conserva lo demás"
+else cat /tmp/blaro-sesiones.txt; mal "sesiones-sin-esperar-red no hace lo que debe"; fi
+
 echo "== Documentación obligatoria"
 for d in README.md CHANGELOG.md CONTRIBUTING.md LICENSE docs/01-requisitos-y-diseno.md; do
   [ -s "$d" ] && ok "$d" || mal "falta $d"

@@ -1,6 +1,11 @@
 #!/bin/sh
 # udit-base: activa la creación de las claves SSH de cada equipo en el primer arranque
 set -e
+# El inicio de sesión no espera a la red (ver /usr/lib/blaro-udit/sesiones-sin-esperar-red);
+# «triggered» llega cuando systemd actualiza su unidad original
+if [ "$1" = configure ] || [ "$1" = triggered ]; then
+  /usr/lib/blaro-udit/sesiones-sin-esperar-red || true
+fi
 if [ "$1" = configure ]; then
   if command -v deb-systemd-helper >/dev/null 2>&1; then
     deb-systemd-helper enable blaro-claves-ssh.service >/dev/null || true

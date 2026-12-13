@@ -1,0 +1,24 @@
+#!/bin/sh
+# Blaro-UDIT · el inicio de sesión no espera a que la red esté configurada.
+#
+# systemd-user-sessions (que deja entrar en la consola y en LightDM) va «After=network.target»
+# por si los directorios personales están en la red (NFS). En Blaro-UDIT no lo están, y esa
+# espera ponía NetworkManager (9-10 s en la VM) en el camino crítico del arranque: el inicio de
+# sesión salía cuando la red ya tenía IP, aunque nadie la necesitara para entrar.
+# NetworkManager sigue arrancando a la vez; lo que cambia es que no se le espera.
+#
+# Se genera una copia de la unidad original sin network.target en /etc/systemd/system (las
+# dependencias After= no se pueden quitar con un fichero .d). Un disparador de dpkg
+# (DEBIAN/triggers) vuelve a generarla cada vez que systemd actualiza la original.
+# Para deshacerlo: rm /etc/systemd/system/systemd-user-sessions.service && systemctl daemon-reload
+set -e
+ORIGEN=/usr/lib/systemd/system/systemd-user-sessions.service
+DESTINO=/etc/systemd/system/systemd-user-sessions.service
+[ -f "$ORIGEN" ] || exit 0
+{
+  echo "# Generado por udit-base (/usr/lib/blaro-udit/sesiones-sin-esperar-red): copia de"
+  echo "# $ORIGEN sin «network.target» en After=. No lo edites: se regenera al actualizar systemd."
+  sed '/^After=/ s/ *network\.target//' "$ORIGEN"
+} > "$DESTINO.nuevo"
+mv -f "$DESTINO.nuevo" "$DESTINO"
+if [ -d /run/systemd/system ]; then systemctl daemon-reload || true; fi
