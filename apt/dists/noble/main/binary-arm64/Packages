@@ -1,8 +1,8 @@
 Package: udit-aula
-Version: 0.4.1
+Version: 1.0.0
 Architecture: all
 Maintainer: Alejandro Blanco Rodríguez <blaro-udit@robita-lab.invalid>
-Depends: udit-base (= 0.4.1), udit-branding (= 0.4.1),
+Depends: udit-base (= 1.0.0), udit-branding (= 1.0.0),
  xserver-xorg-core, xserver-xorg-video-all, xserver-xorg-input-all, x11-xserver-utils,
  lightdm, lightdm-gtk-greeter,
  xfce4-session, xfwm4, xfce4-panel, xfdesktop4, xfce4-settings, xfconf, thunar,
@@ -16,11 +16,11 @@ Depends: udit-base (= 0.4.1), udit-branding (= 0.4.1),
 Homepage: https://github.com/alexxblaro16/blaro-udit
 Priority: optional
 Section: metapackages
-Filename: pool/main/u/udit-aula/udit-aula_0.4.1_all.deb
+Filename: pool/main/u/udit-aula/udit-aula_1.0.0_all.deb
 Size: 4676
-SHA256: f31992ad65572dced61a3d3e643ae11e056030a9120d9634056339f9470982be
-SHA1: 2c95bc623af84302a5dc3b9a76a2faaea1a2db0c
-MD5sum: 445d43a4c6078e54cad411a439d597d5
+SHA256: b22035897304a759888730fc787985641fca5e1c26df237610e12c315ae05e43
+SHA1: c5fb6b075e3651a82c39f8607614eddb7a27b12e
+MD5sum: fb6e749673b876d4dc86467130d5d273
 Description: Perfil Aula de Blaro-UDIT (escritorio ligero para clase)
  Escritorio XFCE con inicio de sesión LightDM, navegador (Firefox en .deb),
  editor de código VSCodium (VS Code libre, con extensiones de ROS 2 y
@@ -29,18 +29,18 @@ Description: Perfil Aula de Blaro-UDIT (escritorio ligero para clase)
 Installed-Size: 28
 
 Package: udit-base
-Version: 0.4.1
+Version: 1.0.0
 Architecture: all
 Maintainer: Alejandro Blanco Rodríguez <blaro-udit@robita-lab.invalid>
-Depends: systemd-resolved, libnss-resolve, ca-certificates, curl, gnupg, sudo, bash-completion, nano, less, squashfs-tools, zstd, fdisk, dosfstools, e2fsprogs, udit-branding (= 0.4.1)
+Depends: systemd-resolved, libnss-resolve, ca-certificates, curl, gnupg, sudo, bash-completion, nano, less, squashfs-tools, zstd, fdisk, dosfstools, e2fsprogs, udit-branding (= 1.0.0)
 Homepage: https://github.com/alexxblaro16/blaro-udit
 Priority: optional
 Section: misc
-Filename: pool/main/u/udit-base/udit-base_0.4.1_all.deb
-Size: 19308
-SHA256: d6bccfcafbc62f60c77566a342cc510c1cce399470d50e3ffe7216bfdb049677
-SHA1: 5b210d1e375f8334949ef1c12cde99384096d963
-MD5sum: c5c1aa98a5a882cd6143620ce4de9fae
+Filename: pool/main/u/udit-base/udit-base_1.0.0_all.deb
+Size: 19320
+SHA256: 1b22b8b64209d6e9e2e06a694da2eec971f6113acd64b661068a74b0e081360a
+SHA1: e6c8828db05f336f284282548b709e9c77a0ea37
+MD5sum: 4bf00c986a50406ca389822c79cc5317
 Description: Base común de Blaro-UDIT: repositorios, entorno y herramientas
  Repositorios de ROS 2, VSCodium, Firefox (.deb de Mozilla), Metasploit y el
  propio de Blaro-UDIT, con sus claves. Entorno común (ROS 2 en cada terminal,
@@ -49,7 +49,7 @@ Description: Base común de Blaro-UDIT: repositorios, entorno y herramientas
 Installed-Size: 100
 
 Package: udit-branding
-Version: 0.4.1
+Version: 1.0.0
 Architecture: all
 Maintainer: Alejandro Blanco Rodríguez <blaro-udit@robita-lab.invalid>
 Depends: plymouth, plymouth-label, grub-common, base-files
@@ -57,11 +57,11 @@ Recommends: lightdm-gtk-greeter
 Homepage: https://github.com/alexxblaro16/blaro-udit
 Priority: optional
 Section: misc
-Filename: pool/main/u/udit-branding/udit-branding_0.4.1_all.deb
-Size: 596384
-SHA256: 6762ebd2fd32df4a4d9bd743d0376cbff439811d150c2c6dc98a6f2490200141
-SHA1: 6c96ac56e99e81b01f6934f21793cea588dbc38a
-MD5sum: 14b89775f5ab1806f6efdd1e70fa78f0
+Filename: pool/main/u/udit-branding/udit-branding_1.0.0_all.deb
+Size: 595764
+SHA256: 43d4a2a2cd5e954d233b001a54f9a43e6dc867129c58e903299064467e3e5097
+SHA1: a12f7ad946ef8217c6f212f6b3bbfcfe953770d3
+MD5sum: 7984247a3c17fed5e8d333e7b45166aa
 Description: Identidad visual de Blaro-UDIT (UDIT · ROBITA-LAB)
  Logos de UDIT y ROBITA-LAB desde el primer segundo del arranque:
  tema de GRUB, animación de Plymouth, fondo del inicio de sesión (LightDM)
@@ -71,18 +71,18 @@ Description: Identidad visual de Blaro-UDIT (UDIT · ROBITA-LAB)
 Installed-Size: 1508
 
 Package: udit-instalador
-Version: 0.4.1
+Version: 1.0.0
 Architecture: all
 Maintainer: Alejandro Blanco Rodríguez <blaro-udit@robita-lab.invalid>
-Depends: calamares, rsync, cryptsetup, squashfs-tools, udit-branding (= 0.4.1)
+Depends: calamares, rsync, cryptsetup, squashfs-tools, udit-branding (= 1.0.0)
 Homepage: https://github.com/alexxblaro16/blaro-udit
 Priority: optional
 Section: admin
-Filename: pool/main/u/udit-instalador/udit-instalador_0.4.1_all.deb
-Size: 76556
-SHA256: 606a633e80d358e1739437874454c45310cfc80ea19efe08937fee4be5ecbcd7
-SHA1: cf76b63f07a88e4234b1616707e5c09412b2c371
-MD5sum: 2307735d613c64072ad308e9797a625c
+Filename: pool/main/u/udit-instalador/udit-instalador_1.0.0_all.deb
+Size: 76528
+SHA256: 1097babd70dd698ddc788c912c9a7f4b2dd85f71695fef261aa42e9dbef6e20e
+SHA1: d5826172c8f0571d6e8e3d6f9f367ed0a368d7e4
+MD5sum: 07949636673336c63866b30a149ba8e1
 Description: Instalador gráfico de Blaro-UDIT (solo en la sesión en vivo)
  Configuración de Calamares para instalar Blaro-UDIT en el disco del mini PC:
  idioma, teclado, particiones (borrar el disco, junto a otro sistema o a mano,
@@ -91,21 +91,21 @@ Description: Instalador gráfico de Blaro-UDIT (solo en la sesión en vivo)
 Installed-Size: 172
 
 Package: udit-redes
-Version: 0.4.1
+Version: 1.0.0
 Architecture: all
 Maintainer: Alejandro Blanco Rodríguez <blaro-udit@robita-lab.invalid>
-Depends: udit-base (= 0.4.1),
+Depends: udit-base (= 1.0.0),
  wireshark, tshark, nmap, tcpdump, iperf3, mtr-tiny, traceroute, bind9-dnsutils,
  netcat-openbsd, arp-scan, ethtool, whois, iputils-ping, iproute2, curl
 Recommends: net-tools, nload, iftop
 Homepage: https://github.com/alexxblaro16/blaro-udit
 Priority: optional
 Section: metapackages
-Filename: pool/main/u/udit-redes/udit-redes_0.4.1_all.deb
+Filename: pool/main/u/udit-redes/udit-redes_1.0.0_all.deb
 Size: 1280
-SHA256: c98557d9fc18b3865c37cea547ae8d267192e1992c3cbe9ec685e53e2f706e60
-SHA1: 0535cc4fa698378670fee469b1e9f2d169e93f84
-MD5sum: 1355c141605863ef54acf2fb0e9410c6
+SHA256: c8137909a0e847b71863da03c65a920c1454d2d70370266f6204aea19b637477
+SHA1: 4f1a453758223f38bff6dcc246718917cb2a1b58
+MD5sum: 25c566cf979ad86b8ef36bb91afc8fb8
 Description: Perfil Redes de Blaro-UDIT (análisis de redes para clase)
  Captura y análisis de tráfico (Wireshark, tshark, tcpdump), descubrimiento
  de equipos y puertos (nmap, arp-scan), diagnóstico de conectividad y de la
@@ -113,10 +113,10 @@ Description: Perfil Redes de Blaro-UDIT (análisis de redes para clase)
 Installed-Size: 0
 
 Package: udit-robot
-Version: 0.4.1
+Version: 1.0.0
 Architecture: all
 Maintainer: Alejandro Blanco Rodríguez <blaro-udit@robita-lab.invalid>
-Depends: udit-base (= 0.4.1),
+Depends: udit-base (= 1.0.0),
  ros-jazzy-ros-base, ros-jazzy-demo-nodes-cpp, ros-jazzy-demo-nodes-py,
  python3-colcon-common-extensions, python3-rosdep, python3-pip, python3-venv,
  python3-serial, python3-numpy, python3-opencv,
@@ -126,11 +126,11 @@ Depends: udit-base (= 0.4.1),
 Homepage: https://github.com/alexxblaro16/blaro-udit
 Priority: optional
 Section: metapackages
-Filename: pool/main/u/udit-robot/udit-robot_0.4.1_all.deb
-Size: 6512
-SHA256: 4a2f57f6bd048c2e3035687891b8c607af1cd1cafe989597ee9430a22291433a
-SHA1: eb785240f5184886cd3ea43c3d9fd147a2568c51
-MD5sum: d0ae795c2d73ba1154446671810ba0c2
+Filename: pool/main/u/udit-robot/udit-robot_1.0.0_all.deb
+Size: 6520
+SHA256: ef27ba2fd7030fa8fe8cbaf8d685aa53f438bbf3e8e2090bc8f4abef85ab5ad1
+SHA1: ee9430dfc4817659ee56d2fbaf935ab4eae13e59
+MD5sum: 73375fdd6dd40347dbd450404e6a25e1
 Description: Perfil Robot de Blaro-UDIT (núcleo del robot de ROBITA-LAB)
  ROS 2 Jazzy (ros-base y nodos de demostración), colcon y rosdep, Python 3
  con rclpy, comunicación con los Arduinos (arduino-cli, pyserial y reglas
@@ -142,10 +142,10 @@ Description: Perfil Robot de Blaro-UDIT (núcleo del robot de ROBITA-LAB)
 Installed-Size: 24
 
 Package: udit-seguridad
-Version: 0.4.1
+Version: 1.0.0
 Architecture: all
 Maintainer: Alejandro Blanco Rodríguez <blaro-udit@robita-lab.invalid>
-Depends: udit-base (= 0.4.1),
+Depends: udit-base (= 1.0.0),
  ufw, nftables, suricata, lynis, fail2ban, gvm, openssh-server,
  metasploit-framework, john, hydra, aircrack-ng,
  sleuthkit, autopsy, python3-pandas, default-jre
@@ -153,11 +153,11 @@ Recommends: zenity
 Homepage: https://github.com/alexxblaro16/blaro-udit
 Priority: optional
 Section: metapackages
-Filename: pool/main/u/udit-seguridad/udit-seguridad_0.4.1_all.deb
-Size: 3716
-SHA256: a064c62509111cd5c91a09dd909b020834f6e1017c4145dca195fcc61fb96def
-SHA1: 3bef3a550976edf77b2a92822386cd2ef1aad028
-MD5sum: 36faa83fe69d1e7857c36a64be01f444
+Filename: pool/main/u/udit-seguridad/udit-seguridad_1.0.0_all.deb
+Size: 3700
+SHA256: a8737375c0c0bc7bd2ec79c5100e46bef921599498cbee9a24f6753e73fb0626
+SHA1: b1c4c5947ed6ed70d46438a3cbea1e32fefc4920
+MD5sum: 5c5e6e1e13f0c69e8d531895ce33cb6f
 Description: Perfil Seguridad de Blaro-UDIT (defensa y hacking ético de laboratorio)
  Defensa: cortafuegos (ufw, nftables), detección de intrusiones (Suricata),
  auditoría (Lynis), bloqueo de ataques de fuerza bruta (fail2ban), escaneo

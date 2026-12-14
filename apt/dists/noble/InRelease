@@ -6,35 +6,35 @@ Label: Blaro-UDIT
 Suite: noble
 Codename: noble
 Version: 24.04
-Date: Mon, 14 Dec 2026 11:52:36 UTC
+Date: Mon, 14 Dec 2026 13:19:59 UTC
 Architectures: amd64 arm64
 Components: main
 Description: Repositorio de Blaro-UDIT (UDIT · ROBITA-LAB): perfiles y herramientas
 MD5Sum:
- 3602f92e7e708be2d4cb299979acebf8 9846 main/binary-amd64/Packages
- 12877d790cb3d5d84ed209d780ff810c 4163 main/binary-amd64/Packages.gz
+ d69bb5250977cc01a8dfc8f1b7b49159 9846 main/binary-amd64/Packages
+ 75612c0011412bca83b656b96699c16e 4152 main/binary-amd64/Packages.gz
  5229b69d24da1f3b6b5c5c3ffbc6e157 188 main/binary-amd64/Release
- d4268a762ac9580ef00c5ae038fcd777 8121 main/binary-arm64/Packages
- 076f60181bc32151769d8fc637b89ba9 3508 main/binary-arm64/Packages.gz
+ 1c85b8c04574395efb737ec73ab02d33 8121 main/binary-arm64/Packages
+ 2a0215a860b0cb9d9836082351ac37fb 3504 main/binary-arm64/Packages.gz
  8099840699fd38013b0df56c130d3e00 188 main/binary-arm64/Release
 SHA1:
- 6c4f117c48ab84f87a4f4c7588233c0da68414f8 9846 main/binary-amd64/Packages
- e46e5a00cfa5732fc7c96d67490a42c7861a124b 4163 main/binary-amd64/Packages.gz
+ 67a960b969ea519048e5cffa2fc82a9fef7a8050 9846 main/binary-amd64/Packages
+ 5cc351eb003d9dce1ba65c5518b727d120fcef6a 4152 main/binary-amd64/Packages.gz
  4835052cd706d3fb346d7028b99066a79137a0d9 188 main/binary-amd64/Release
- 06630d35807aa30ea64e8b57b922631beb64d04e 8121 main/binary-arm64/Packages
- 5631f4ffae65217e4043dd0a073acbe0c2b84c7a 3508 main/binary-arm64/Packages.gz
+ 56dc2edbacc808f72ebb4660b71cb521ece93da2 8121 main/binary-arm64/Packages
+ 5f604e5d121e6ef7e522936fc1306aab26319e66 3504 main/binary-arm64/Packages.gz
  3cb47ff3d6be9b601a1626bc9ba587f34ed955b8 188 main/binary-arm64/Release
 SHA256:
- 3ff4841ec3a61a52b2da76a46e7f764a26d0fece3283571eae61ebfc409eb92c 9846 main/binary-amd64/Packages
- 4ee81a3d6c5b9509166f20ad2aa3d8fc26bab4e89224a6b02af119aa1c11bfb6 4163 main/binary-amd64/Packages.gz
+ f86a2b19f17bfc9ccdcee5e860a963bd3d400951ecfd79219426a2c9312b91ab 9846 main/binary-amd64/Packages
+ 129eda9ce7dbe8623ed2aabde45b06a83ff87fac2c42fdf775e31a7a9646ab1d 4152 main/binary-amd64/Packages.gz
  77f5fdd02121800ce136625c165ac59649a9e1a9fd878f7c5f42504dd75a7b49 188 main/binary-amd64/Release
- db1d6ab28df9bb9849dbfa5a41fea7533a71c693c52a59f22f1137a349724891 8121 main/binary-arm64/Packages
- 1be3863babf60cc6565b8252d096658401328d75d015e621bd9941718c3c3b61 3508 main/binary-arm64/Packages.gz
+ 672dcbcdd8dd63efdfdf9f15937fe96929fa4a581fd0a899a7981c9b4d45a6e7 8121 main/binary-arm64/Packages
+ 95c7bcbc75f82680b9e5f02e3f1b79301cee7aadeecedfc92513515e8f5d39c9 3504 main/binary-arm64/Packages.gz
  3663022ab707f176140d584ee9858c7c5653436cb35d764311718f891c021cad 188 main/binary-arm64/Release
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQTTOTgA+q1xwzl9aEbD4AqNBIejVgUCax/YhAAKCRDD4AqNBIej
-Vi4bAQCifjtHh5B0Kp1YwRiOPsLfF5qL1HebsvANmNFsGeIhwQEAjpHbs0PJ39BW
-JHAY3JN6UCytwjrrK560fUj3KYyQqAc=
-=BesR
+iHUEARYKAB0WIQTTOTgA+q1xwzl9aEbD4AqNBIejVgUCax/s/wAKCRDD4AqNBIej
+VrfSAQDpIkj3wG7bRVhi1+9qY+jEymOEgm535tMWdKqss7In5AD9EgqLdUsIcXfV
+lLkaeGbPkM5zksweC9j2j7j+BXStswQ=
+=iiwR
 -----END PGP SIGNATURE-----
