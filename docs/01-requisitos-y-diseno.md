@@ -168,7 +168,7 @@ Ver §6.
 | Escritorio | Fondo y nombre | `udit-branding` + `blaro-fondo` |
 | Terminal | Nombre del sistema y bienvenida | `/etc/os-release`, `/etc/issue`, `update-motd.d` |
 
-Los logos actuales son **provisionales** y propios (SVG en `artwork/src`). Para cambiarlos por los oficiales basta con sustituir `udit-provisional.svg` y `robita-lab.svg` y reconstruir: todas las pantallas se generan a partir de ellos. El logo oficial de UDIT necesita la autorización del área de comunicación.
+El logo de UDIT es el **oficial** (`artwork/src/udit-oficial.png`, en blanco para fondo oscuro, envuelto en `udit.svg`). El de ROBITA-LAB sigue siendo **provisional** (`robita-lab.svg`): para cambiarlo basta con sustituir ese fichero y reconstruir, porque todas las pantallas se generan a partir de los SVG de `artwork/src`.
 
 ## 7. Mantenimiento
 
@@ -217,6 +217,6 @@ La Jetson Orin usa la base de NVIDIA (JetPack 6: Ubuntu 22.04 y ROS 2 Humble). C
 | Fechas de cada fase | Todo para el 15/12/2026 (§9) |
 | Modelo del mini PC | Pendiente; la ISO usa el núcleo HWE para cubrir hardware reciente |
 | Nombre de la distribución | Blaro-UDIT |
-| Logo oficial de UDIT | Pendiente de autorización; logos provisionales propios |
+| Logo oficial de UDIT | Puesto el 14/12 (GRUB, Plymouth, escritorio y documentos); el de ROBITA-LAB sigue provisional |
 | Repositorio de ROBITA-LAB | Empieza en la cuenta del responsable y se transfiere después |
 | Jetson Orin en una fase 2 | Pendiente de decidir; diseño en §10 |

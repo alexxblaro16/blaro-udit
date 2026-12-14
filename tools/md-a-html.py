@@ -35,7 +35,7 @@ a { color: #0b7285; text-decoration: none; }
 .portada { height: 245mm; display: flex; flex-direction: column; justify-content: center; text-align: center; page-break-after: always; }
 .portada .bloque { background: #0f1724; border-radius: 14px; padding: 34px 20px 30px; margin: 0 10mm; }
 .portada .logos { display: flex; justify-content: center; gap: 40px; align-items: center; margin-bottom: 28px; }
-.portada .logos img { border: none; height: 70px; }
+.portada .logos img { border: none; height: 60px; flex: none; }
 .portada h1 { border: none; font-size: 28pt; margin: 10px 0; }
 .portada .sub { font-size: 14pt; color: #4a5568; }
 .portada .meta { margin-top: 60px; font-size: 10.5pt; color: #4a5568; line-height: 1.8; }
@@ -74,7 +74,7 @@ def main() -> None:
     portada = f"""
 <div class="portada">
   <div class="bloque"><div class="logos">
-    <img src="{uri_windows(logos / 'logo-udit.png')}" alt="UDIT">
+    <img src="{uri_windows(logos / 'logo-udit.png')}" alt="UDIT" style="width:230px;height:auto;flex:none">
     <img src="{uri_windows(logos / 'logo-robita.png')}" alt="ROBITA-LAB">
   </div>
   <img src="{uri_windows(logos / 'logo-blaro.png')}" alt="Blaro-UDIT" style="height:90px;border:none;margin:0 auto"></div>

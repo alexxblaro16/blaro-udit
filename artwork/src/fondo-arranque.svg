@@ -12,7 +12,7 @@
   </defs>
   <rect width="1920" height="1080" fill="url(#g)"/>
   <rect width="1920" height="1080" fill="url(#rejilla)"/>
-  <image xlink:href="udit-provisional.svg" x="500" y="90" width="336" height="160"/>
+  <image xlink:href="udit.svg" x="430" y="140" width="440" height="58"/>
   <image xlink:href="robita-lab.svg" x="900" y="90" width="512" height="160"/>
   <rect x="460" y="290" width="1000" height="3" fill="#eee865"/>
   <image xlink:href="blaro-udit.svg" x="1440" y="960" width="432" height="120"/>

@@ -16,6 +16,6 @@
   <circle cx="960" cy="470" r="330" fill="none" stroke="#7d7a2c" stroke-opacity="0.10" stroke-width="2"/>
   <circle cx="960" cy="470" r="420" fill="none" stroke="#eee865" stroke-opacity="0.07" stroke-width="2"/>
   <image xlink:href="blaro-udit.svg" x="600" y="370" width="720" height="200"/>
-  <image xlink:href="udit-provisional.svg" x="610" y="900" width="210" height="100"/>
+  <image xlink:href="udit.svg" x="560" y="930" width="300" height="40"/>
   <image xlink:href="robita-lab.svg" x="880" y="900" width="320" height="100"/>
 </svg>

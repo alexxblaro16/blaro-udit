@@ -27,7 +27,8 @@ x0 = (ancho - total) / 2;
 y0 = alto * 0.30;
 
 s_udit = Sprite(udit);
-s_udit.SetPosition(x0, y0, 1);
+# El logo de UDIT es apaisado: se centra en altura con el de ROBITA-LAB
+s_udit.SetPosition(x0, y0 + (robita.GetHeight() - udit.GetHeight()) / 2, 1);
 s_robita = Sprite(robita);
 s_robita.SetPosition(x0 + udit.GetWidth() + hueco, y0, 1);
 
@@ -38,7 +39,7 @@ s_blaro.SetPosition((ancho - blaro.GetWidth()) / 2, alto - blaro.GetHeight() - 4
 n = 10;
 radio = 46 * escala;
 cx = ancho / 2;
-cy = y0 + udit.GetHeight() + 150 * escala;
+cy = y0 + robita.GetHeight() + 150 * escala;
 amarillo = Image("punto-amarillo.png");
 tostado = Image("punto-tostado.png");
 for (i = 0; i < n; i++) {

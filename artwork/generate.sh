@@ -17,7 +17,7 @@ svg() { # svg <entrada.svg> <salida.png> <ancho> [alto]
 }
 
 # Logos sueltos (Plymouth los coloca en pantalla)
-svg udit-provisional.svg logo-udit.png 336
+svg udit.svg logo-udit.png 480
 svg robita-lab.svg logo-robita.png 512
 svg blaro-udit.svg logo-blaro.png 576
 svg blaro-udit.svg logo-blaro-peq.png 288

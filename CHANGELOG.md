@@ -13,6 +13,12 @@ Plan de versiones hasta la 1.0 (una por fase del proyecto):
 | 0.5.0 | 5. USB y mini PC | Persistencia con Ventoy e instalación en disco |
 | 1.0.0 | 6. Entrega | Métricas frente a Kali, manual y demostración |
 
+## [1.0.1] - 2026-12-14
+
+### Cambiado
+- El logo de UDIT pasa a ser el **oficial** (`artwork/src/udit-oficial.png`, en blanco, envuelto en `udit.svg`) en el menú de GRUB, la animación de Plymouth, el fondo del escritorio e inicio de sesión y la portada de los PDF. Se elimina el rótulo provisional `udit-provisional.svg`.
+- Plymouth centra en altura el logo de UDIT (apaisado) con el de ROBITA-LAB.
+
 ## [1.0.0] - 2026-12-14
 
 > **Entrega.** Las seis fases del plan están hechas en la VM de referencia: requisitos y diseño,
