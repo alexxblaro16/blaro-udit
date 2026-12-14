@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Repositorio APT de Blaro-UDIT</title>
+<h1>Repositorio APT de Blaro-UDIT</h1>
+<p>Los equipos con Blaro-UDIT ya lo tienen configurado. Para añadirlo a mano en Ubuntu 24.04:</p>
+<pre>sudo curl -fsSL https://alexxblaro16.github.io/blaro-udit/apt/blaro-udit.gpg -o /usr/share/keyrings/blaro-udit.gpg
+echo "deb [signed-by=/usr/share/keyrings/blaro-udit.gpg] https://alexxblaro16.github.io/blaro-udit/apt noble main" | sudo tee /etc/apt/sources.list.d/blaro-udit.list
+sudo apt update && sudo apt install udit-robot</pre>
+<p>Huella de la clave: <code>D3393800FAAD71C3397D6846C3E00A8D0487A356</code></p>

@@ -1,0 +1,30 @@
+Origin: Blaro-UDIT
+Label: Blaro-UDIT
+Suite: noble
+Codename: noble
+Version: 24.04
+Date: Mon, 14 Dec 2026 11:32:43 UTC
+Architectures: amd64 arm64
+Components: main
+Description: Repositorio de Blaro-UDIT (UDIT · ROBITA-LAB): perfiles y herramientas
+MD5Sum:
+ 4a6641bd74d437583bc037aa26eb1d79 9846 main/binary-amd64/Packages
+ e33eb272a345e3a2a5239a74e3251505 4155 main/binary-amd64/Packages.gz
+ 5229b69d24da1f3b6b5c5c3ffbc6e157 188 main/binary-amd64/Release
+ e045110cb7dffd033963175c4e7a3563 8121 main/binary-arm64/Packages
+ 0c4edeb2a8b7320f48d2eeb4467dd835 3509 main/binary-arm64/Packages.gz
+ 8099840699fd38013b0df56c130d3e00 188 main/binary-arm64/Release
+SHA1:
+ 7511cb1d7998cfabd503e3c2629b2f78a4823b38 9846 main/binary-amd64/Packages
+ 4b6809216682a755c3b7d9bfbb57f1a1e40eff65 4155 main/binary-amd64/Packages.gz
+ 4835052cd706d3fb346d7028b99066a79137a0d9 188 main/binary-amd64/Release
+ ebfb6afc07b4d41724bed75bb21b7adf1bb3c01b 8121 main/binary-arm64/Packages
+ 361d18d3621698a35028f7075b04c500dc361277 3509 main/binary-arm64/Packages.gz
+ 3cb47ff3d6be9b601a1626bc9ba587f34ed955b8 188 main/binary-arm64/Release
+SHA256:
+ c9466d68362966cfa23befb9c1ef5f06bc3d54865904eac8c495f513265a9a38 9846 main/binary-amd64/Packages
+ 76ea8114e3ac908ea359c909b1f98a150e75d4f2c451f3d2a8417a960e15b67c 4155 main/binary-amd64/Packages.gz
+ 77f5fdd02121800ce136625c165ac59649a9e1a9fd878f7c5f42504dd75a7b49 188 main/binary-amd64/Release
+ e64d532880185760bcab699374d96e30d1d081070397443d2cf6abb9e8f06226 8121 main/binary-arm64/Packages
+ abc38a902ccce1cc39e214e64af015ec52e717acf4220ccaed9e4d359a5f460e 3509 main/binary-arm64/Packages.gz
+ 3663022ab707f176140d584ee9858c7c5653436cb35d764311718f891c021cad 188 main/binary-arm64/Release
