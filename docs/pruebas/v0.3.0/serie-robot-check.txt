@@ -1,0 +1,24 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H== ROS 2
+  [ok] ROS 2 jazzy instalado (ros2 responde)
+  [ok] talker (C++) y listener (Python) se comunican: 6 mensajes recibidos
+  [ok] colcon disponible
+  [ok] rosdep disponible
+  [ok] rclpy se importa en Python
+== Arduino
+  [ok] arduino-cli 1.6.0
+  [ok] pyserial se importa
+  [ok] puertos serie: /dev/ttyS1
+      Descargando el índice: library_index.tar.bz2 Error al descargar: performing HEAD request: Head "https://downloads.arduino.cc/libraries/library_index.tar.bz2": dial tcp: lookup downloads.arduino.cc on [::1]:53: read udp [::1]:42151->[::1]:53: read: connection refused
+      No se encontraron placas.
+  [ok] /dev/ttyS1 responde a PING: PONG 89933
+== Audio
+  [ok] 2 dispositivo(s) de captura (micrófono)
+  [ok] 1 dispositivo(s) de reproducción (altavoz)
+  [ok] síntesis de voz (espeak-ng) en español
+== IA local
+  [ok] llama.cpp: version: 1
+  [ok] OpenCV 4.6.0
+  [i] voz neuronal y RAG sin instalar: «blaro-ia instalar»
+
+Resultado: 14 bien, 0 fallos
+FIN BLARO-ROBOT 0

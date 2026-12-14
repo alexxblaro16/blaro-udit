@@ -73,3 +73,12 @@ Registro cronológico de lo que se ha hecho, lo que ha fallado y por qué se ha 
 - La VM sin ventana se congelaba (524 s sin latido) con el PC sin usar: Windows le quitaba la CPU. Con `-Ventana` las medidas son estables y mucho más rápidas.
 - Con todo junto: aula 6-7 s y robot 6-7 s de arranque, RAM 320 y 215 MB, 10/10 y 12/12. **Todos los objetivos del enunciado se cumplen.** Etiqueta v0.2.0.
 - Pendiente: Kali con la VM en ventana para comparar igual, persistencia en Ventoy con la ISO 0.2.0, prueba BIOS y el mini PC real.
+
+## Lunes 14/12/2026 · Fase 3: perfil Robot (0.3.0)
+
+- El robot instalado ya pasaba `blaro-robot-check` (ROS 2, talker/listener), pero la parte del Arduino no se había probado nunca: no hay placa en el PC de pruebas y el PING solo se mostraba, sin contar como acierto o fallo.
+- **Arduino simulado:** VirtualBox expone el segundo puerto serie de la VM como servidor TCP y `tools/arduino-falso.py` responde como el sketch. Dentro del robot es `/dev/ttyS1`, así que `blaro-robot-check` admite ahora `--puerto`.
+- **Dos fallos de la prueba, no del sistema:** PowerShell 5.1 partía la ruta del simulador por el espacio de «AÑO 2» (no arrancaba y parecía que el robot no respondía), y el firmware UEFI de VirtualBox ensucia los puertos serie con borrados de pantalla que se pegaban al `PING`. Lección: antes de culpar al sistema, mirar si el otro extremo de la prueba está vivo (el registro del simulador ni existía).
+- **Resultado:** 14 bien, 0 fallos; `PONG 89933`; ROS 2 a los 135 s de encender (< 5 min). El sketch real compila con el `arduino-cli` de la ISO.
+- Pendiente para la prueba real: Arduino por USB (`/dev/ttyACM*`, enlace `/dev/arduino/<serie>`, subir el sketch).
+

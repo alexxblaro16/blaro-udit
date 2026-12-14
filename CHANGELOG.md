@@ -13,6 +13,27 @@ Plan de versiones hasta la 1.0 (una por fase del proyecto):
 | 0.5.0 | 5. USB y mini PC | Persistencia con Ventoy e instalación en disco |
 | 1.0.0 | 6. Entrega | Métricas frente a Kali, manual y demostración |
 
+## [0.3.0] - 2026-12-14
+
+> **Resultado:** fase 3 cerrada. `blaro-robot-check --serie` da 14 bien y 0 fallos en el robot
+> instalado: ROS 2 Jazzy (talker C++ y listener Python), Arduino por puerto serie (simulado),
+> audio, voz e IA local. ROS 2 comprobado a los 135 s de encender (RNF-05: < 5 min).
+> Detalle en `docs/pruebas/v0.3.0/resultados.md`.
+
+### Añadido
+
+- `tools/arduino-falso.py`: Arduino simulado que responde como el sketch `eco_blaro`, conectado al segundo puerto serie de la VM por TCP.
+- `tools/probar-robot.ps1`: enciende el robot instalado con el Arduino simulado, ejecuta `blaro-robot-check --serie --puerto /dev/ttyS1` y cronometra RNF-05.
+- `blaro-robot-check --puerto DEV` para probar un puerto concreto (por ejemplo `/dev/ttyS1`).
+
+### Cambiado
+
+- `blaro-robot-check --serie` exige `PONG` como respuesta (antes solo lo mostraba) y falla si no hay ningún Arduino.
+
+### Comprobado
+
+- El sketch `tests/arduino/eco_blaro` compila con el `arduino-cli` 1.6.0 de la ISO para Arduino Uno (3.814 bytes, 11 %).
+
 ## [0.2.0] - 2026-12-13
 
 > **Resultado:** las dos variantes cumplen todos los objetivos medibles del enunciado en la VM de
