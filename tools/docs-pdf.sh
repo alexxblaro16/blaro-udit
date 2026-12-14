@@ -26,6 +26,7 @@ pdf "01-Requisitos-y-diseno" "Requisitos y diseño" "Entregable 1 · distribuci�
   01-requisitos-y-diseno.md adr/000*.md
 pdf "07-Manual" "Manual de uso" "Entregable 7 · construir, instalar y usar Blaro-UDIT" "${base}manual/" \
   manual/README.md manual/construir.md manual/usb-ventoy.md manual/instalar.md manual/perfiles.md manual/repositorio-apt.md
+pdf "08-Guion-de-la-demostracion" "Guion de la demostración" "Entregable 8 · qué enseñar, en qué orden y plan B" "$base" demostracion.md
 if ls pruebas/informe*.md >/dev/null 2>&1; then
   pdf "06-Informe-de-pruebas" "Informe de pruebas" "Entregable 6 · Blaro-UDIT frente a Kali Linux" "${base}pruebas/" pruebas/informe*.md
 fi

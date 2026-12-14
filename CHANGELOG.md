@@ -13,7 +13,22 @@ Plan de versiones hasta la 1.0 (una por fase del proyecto):
 | 0.5.0 | 5. USB y mini PC | Persistencia con Ventoy e instalación en disco |
 | 1.0.0 | 6. Entrega | Métricas frente a Kali, manual y demostración |
 
-## [Sin publicar]
+## [1.0.0] - 2026-12-14
+
+> **Entrega.** Las seis fases del plan están hechas en la VM de referencia: requisitos y diseño,
+> ISO con identidad propia, perfil Robot (ROS 2 + Arduino por serie), repositorio APT con
+> actualizaciones, instalación en UEFI y BIOS y persistencia con Ventoy, e informe frente a Kali
+> con guion de la demostración. Los paquetes y las ISO de la 1.0.0 solo cambian la versión
+> respecto a los de la 0.4.x, que son los que se probaron.
+>
+> **Pendiente con hardware:** mini PC (NVMe, sin virtualización), Arduino por USB y pincho real
+> con Ventoy.
+
+### Añadido
+
+- Guion de la demostración (`docs/demostracion.md` y entregable 08 en PDF).
+
+
 
 ### Comprobado
 
