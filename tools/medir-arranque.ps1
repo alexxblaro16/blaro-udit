@@ -75,12 +75,14 @@ for ($i = 1; $i -le $Veces; $i++) {
   Teclado -Texto $Clave -Intro -Espera 25
   Teclado -Texto "sudo loadkeys us" -Intro -Espera 4
   Teclado -Texto $Clave -Intro -Espera 8
-  Teclado -Texto "{ $Orden; echo; echo FIN BLARO-PRUEBAS; } 2>&1 | cut -c1-220 | sudo tee /dev/ttyS0 >/dev/null" -Intro -Espera 5
+  Teclado -Texto "{ $Orden; echo; sync; echo FIN BLARO-PRUEBAS; } 2>&1 | cut -c1-220 | sudo tee /dev/ttyS0 >/dev/null" -Intro -Espera 5
   $ini = Get-Date
   while (-not ((Test-Path $serie) -and (Select-String -Path $serie -SimpleMatch "FIN BLARO-PRUEBAS" -Quiet))) {
     if (((Get-Date) - $ini).TotalSeconds -gt 300) { throw "blaro-pruebas no ha terminado en 5 min (arranque $i)" }
     Start-Sleep 10
   }
+  # «sync» antes de FIN: el apagado es en caliente (como desenchufar) y el 14/12 dejó cortado a 60 MiB
+  # un índice de APT que el sistema había descargado en segundo plano y aún no había escrito entero
   VB controlvm $Vm poweroff | Out-Null; Start-Sleep 5
   $t = Get-Content $serie -Raw
   $linea = ([regex]::Match($t, "Startup finished in [^\r\n]*")).Value

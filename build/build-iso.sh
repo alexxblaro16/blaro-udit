@@ -49,6 +49,10 @@ debootstrap --arch="$ARCH" --variant=minbase --components="$BASE_COMPONENTS" \
 paso "3/6 Configuración dentro del chroot (variante $VARIANT)"
 montar_chroot
 cp /etc/resolv.conf "$CHROOT/etc/resolv.conf"
+# systemd-resolved (dependencia de udit-base) convierte /etc/resolv.conf en un enlace a su fichero
+# de /run al instalarse: se deja ese fichero preparado para que el chroot no se quede sin DNS
+mkdir -p "$CHROOT/run/systemd/resolve"
+cp /etc/resolv.conf "$CHROOT/run/systemd/resolve/stub-resolv.conf"
 mkdir -p "$CHROOT/tmp/blaro"
 cp -r "$WORK_DIR/debs" "$CHROOT/tmp/blaro/debs"
 cp "$LISTA" "$CHROOT/tmp/blaro/paquetes.list"

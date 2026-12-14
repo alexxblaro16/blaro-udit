@@ -13,6 +13,32 @@ Plan de versiones hasta la 1.0 (una por fase del proyecto):
 | 0.5.0 | 5. USB y mini PC | Persistencia con Ventoy e instalación en disco |
 | 1.0.0 | 6. Entrega | Métricas frente a Kali, manual y demostración |
 
+## [0.4.1] - 2026-12-14
+
+> Versión publicada para la prueba de actualización de la fase 4: un equipo con la 0.4.0 la recibe
+> con `apt upgrade` desde el repositorio.
+
+### Cambiado
+
+- `blaro-robot-check` solo ejecuta `arduino-cli board list` si hay placas USB (sin ellas, `arduino-cli` intentaba descargar su índice y llenaba la salida de errores).
+
+## [0.4.0] - 2026-12-14
+
+> **Resultado:** fase 4 cerrada. Repositorio APT firmado y publicado en
+> https://alexxblaro16.github.io/blaro-udit/apt. Desde el robot instalado: Redes se instala,
+> Seguridad (353 paquetes) y Aula (531) se resuelven sin errores, y `apt upgrade` lleva de 0.4.0 a
+> 0.4.1. Detalle en `docs/pruebas/v0.4.0/resultados.md`.
+
+### Arreglado
+
+- **DNS:** ningún equipo instalado resolvía nombres. `udit-base` depende de `systemd-resolved` y `libnss-resolve` (el enlace `/etc/resolv.conf` apuntaba a un fichero que nunca existía) y la construcción prepara ese fichero en el chroot. `blaro-pruebas` comprueba el DNS.
+- Pruebas en VM: `sync` antes del apagado en caliente (cortaba a 60 MiB un índice de APT recién descargado).
+
+### Añadido
+
+- `tools/publicar-apt.sh`: firma y genera el repositorio desde el PC con la clave local (anillo temporal) en la rama `gh-pages`, mientras la CI no tenga el secreto.
+- Rama `gh-pages` con GitHub Pages y `.gitattributes` sin conversión de finales de línea.
+
 ## [0.3.0] - 2026-12-14
 
 > **Resultado:** fase 3 cerrada. `blaro-robot-check --serie` da 14 bien y 0 fallos en el robot

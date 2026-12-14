@@ -58,7 +58,10 @@ PUERTOS=$(echo $PUERTOS $EXTRA)
 if [ -n "$PUERTOS" ]; then
   bien "puertos serie: $(echo $PUERTOS)"
   ls -l /dev/arduino/ 2>/dev/null | tail -n +2 | sed 's/^/      /'
-  arduino-cli board list 2>/dev/null | sed 's/^/      /'
+  # Solo con placas USB: sin ellas, arduino-cli intenta descargar su índice y llena la salida de errores
+  if ls /dev/ttyACM* /dev/ttyUSB* >/dev/null 2>&1; then
+    arduino-cli board list 2>/dev/null | sed 's/^/      /'
+  fi
   if [ "$SERIE" = 1 ]; then
     for p in $PUERTOS; do
       R=$(python3 - "$p" <<'PY'

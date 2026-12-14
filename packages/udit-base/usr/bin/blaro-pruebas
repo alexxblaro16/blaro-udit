@@ -18,6 +18,10 @@ salida() {
     echo "----- red"; nmcli -t -f DEVICE,TYPE,STATE device 2>&1
     nmcli -t -f TYPE,STATE device 2>/dev/null | grep -q '^ethernet:unmanaged' \
       && echo "  [FALLO] el cable está sin gestionar (unmanaged)" || echo "  [ok] NetworkManager gestiona el cable"
+    echo "----- dns"
+    [ -e /etc/resolv.conf ] && echo "  [ok] /etc/resolv.conf existe" || echo "  [FALLO] /etc/resolv.conf no existe (¿systemd-resolved parado?)"
+    systemctl is-active systemd-resolved >/dev/null 2>&1 && echo "  [ok] systemd-resolved activo" || echo "  [FALLO] systemd-resolved no está activo"
+    getent ahosts alexxblaro16.github.io >/dev/null 2>&1 && echo "  [ok] resuelve nombres (alexxblaro16.github.io)" || echo "  [i] no resuelve nombres (¿sin Internet?)"
     echo "----- ssh"; systemctl is-enabled ssh.socket ssh.service 2>&1 | paste -sd' '
     systemctl is-active ssh.socket >/dev/null 2>&1 && echo "  [ok] SSH escuchando (ssh.socket)" || echo "  [FALLO] ssh.socket no está activo"
     echo "----- clave ssh"; ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub 2>&1 || echo "  [FALLO] sin clave SSH propia"

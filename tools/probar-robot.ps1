@@ -66,7 +66,7 @@ try {
   Teclado -Texto $Clave -Intro -Espera 20
   Teclado -Texto "sudo loadkeys us" -Intro -Espera 4
   Teclado -Texto $Clave -Intro -Espera 6
-  Teclado -Texto "{ blaro-robot-check --serie --puerto /dev/ttyS1; echo FIN BLARO-ROBOT `$?; } 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | sudo tee /dev/ttyS0 >/dev/null" -Intro -Espera 5
+  Teclado -Texto "{ blaro-robot-check --serie --puerto /dev/ttyS1; r=`$?; sync; echo FIN BLARO-ROBOT `$r; } 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | sudo tee /dev/ttyS0 >/dev/null" -Intro -Espera 5
 
   while (-not ((Test-Path $serie) -and (Select-String -Path $serie -SimpleMatch "FIN BLARO-ROBOT" -Quiet))) {
     if (((Get-Date) - $t0).TotalSeconds -gt 900) { throw "blaro-robot-check no ha terminado" }

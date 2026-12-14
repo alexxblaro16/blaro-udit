@@ -82,3 +82,11 @@ Registro cronológico de lo que se ha hecho, lo que ha fallado y por qué se ha 
 - **Resultado:** 14 bien, 0 fallos; `PONG 89933`; ROS 2 a los 135 s de encender (< 5 min). El sketch real compila con el `arduino-cli` de la ISO.
 - Pendiente para la prueba real: Arduino por USB (`/dev/ttyACM*`, enlace `/dev/arduino/<serie>`, subir el sketch).
 
+## Lunes 14/12/2026 (mediodía) · Fase 4: repositorio APT y perfiles (0.4.0 y 0.4.1)
+
+- **Fallo gordo: el robot no resolvía nombres.** Al preparar `apt update` salió que no existía `/etc/resolv.conf`: la construcción lo enlaza a `systemd-resolved`, pero ese paquete nunca se instalaba. Afectaba a todas las ISO desde la 0.1.0 y ninguna prueba lo vio porque ninguna salía a Internet. Lección: una prueba de «tiene red» no basta; hay que resolver un nombre.
+- **Repositorio publicado** desde el PC (`tools/publicar-apt.sh`) en GitHub Pages, firmado con la clave de Blaro-UDIT; la CI sigue sin el secreto.
+- **Redes instalado desde el repositorio** en el robot; nmap y tshark funcionan.
+- **Actualización:** publicada la 0.4.1 (un arreglo real de `blaro-robot-check`) y recibida con `apt upgrade`.
+- **Seguridad y Aula «no instalables».** Engañoso: el índice de `universe` medía justo 60 MiB. Mis pruebas apagan la VM en caliente y cortaban el índice que el sistema acababa de bajar. Comprobado dos veces (antes 62.914.560 bytes, después 73.379.142). Con `sync` antes de apagar, Seguridad (353 paquetes) y Aula (531) se resuelven sin errores.
+

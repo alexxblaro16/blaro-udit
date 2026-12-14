@@ -197,8 +197,8 @@ Plazo fijado: todo listo el **martes 15/12/2026** para la entrega del 16/12.
 |---|---|---|---|
 | 1. Requisitos y diseño | 0.1.0 | 12/12 | Este documento |
 | 2. ISO base con identidad | 0.2.0 | 12-13/12 | Arranca en VirtualBox (BIOS y UEFI) con los logos en GRUB, Plymouth y LightDM |
-| 3. Perfil Robot | 0.3.0 | 13/12 | `blaro-robot-check` en verde; Arduino por serie |
-| 4. Redes, Seguridad y Aula | 0.4.0 | 13-14/12 | Metapaquetes instalables desde el repositorio APT; `apt upgrade` de prueba |
+| 3. Perfil Robot | 0.3.0 | 14/12 (hecha) | `blaro-robot-check` en verde; Arduino por serie |
+| 4. Redes, Seguridad y Aula | 0.4.0 | 14/12 (hecha) | Metapaquetes instalables desde el repositorio APT; `apt upgrade` de prueba |
 | 5. USB y mini PC | 0.5.0 | 14/12 | Ventoy con persistencia; instalación en disco |
 | 6. Pruebas y entrega | 1.0.0 | 15/12 | Informe frente a Kali, manual, ensayo de la demostración |
 
