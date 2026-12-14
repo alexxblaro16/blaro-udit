@@ -1,21 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Logo PROVISIONAL de ROBITA-LAB, dibujado para Blaro-UDIT (no es el oficial). -->
+<!-- Logo de ROBITA-LAB dibujado para Blaro-UDIT (no es un logo oficial del laboratorio).
+     Cabeza de robot maciza con visor y sombra dura (como el rótulo de Blaro Studio),
+     "ROBITA" en blanco y "LAB" en una placa cian. Pensado para fondo oscuro. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="200" viewBox="0 0 640 200">
-  <g transform="translate(20,20)">
+  <g transform="translate(14,16)">
+    <!-- sombra dura -->
+    <rect x="16" y="46" width="140" height="118" rx="30" fill="#0e7490"/>
     <!-- antena -->
-    <line x1="80" y1="8" x2="80" y2="34" stroke="#22d3ee" stroke-width="8" stroke-linecap="round"/>
-    <circle cx="80" cy="8" r="9" fill="#f5b301"/>
+    <rect x="76" y="14" width="10" height="26" rx="5" fill="#22d3ee"/>
+    <circle cx="81" cy="12" r="11" fill="#eee865"/>
+    <circle cx="77" cy="8" r="3.5" fill="#ffffff" fill-opacity="0.85"/>
+    <!-- orejas (tornillos) -->
+    <rect x="0" y="78" width="16" height="40" rx="7" fill="#22d3ee"/>
+    <rect x="146" y="78" width="16" height="40" rx="7" fill="#22d3ee"/>
     <!-- cabeza -->
-    <rect x="18" y="34" width="124" height="104" rx="30" fill="none" stroke="#22d3ee" stroke-width="10"/>
-    <!-- ojos -->
-    <circle cx="57" cy="80" r="13" fill="#22d3ee"/>
-    <circle cx="103" cy="80" r="13" fill="#22d3ee"/>
-    <!-- sonrisa -->
-    <path d="M55 110 Q80 128 105 110" fill="none" stroke="#f5b301" stroke-width="8" stroke-linecap="round"/>
-    <!-- orejas -->
-    <rect x="2" y="70" width="14" height="32" rx="6" fill="#22d3ee"/>
-    <rect x="144" y="70" width="14" height="32" rx="6" fill="#22d3ee"/>
+    <rect x="10" y="38" width="142" height="118" rx="30" fill="#22d3ee"/>
+    <!-- visor -->
+    <rect x="26" y="60" width="110" height="58" rx="22" fill="#121212"/>
+    <!-- ojos LED -->
+    <rect x="46" y="74" width="22" height="30" rx="11" fill="#22d3ee"/>
+    <rect x="94" y="74" width="22" height="30" rx="11" fill="#22d3ee"/>
+    <circle cx="53" cy="82" r="4" fill="#ffffff"/>
+    <circle cx="101" cy="82" r="4" fill="#ffffff"/>
+    <!-- boca -->
+    <rect x="58" y="128" width="46" height="12" rx="6" fill="#121212"/>
+    <rect x="66" y="131" width="8" height="6" rx="3" fill="#eee865"/>
+    <rect x="77" y="131" width="8" height="6" rx="3" fill="#eee865"/>
+    <rect x="88" y="131" width="8" height="6" rx="3" fill="#eee865"/>
   </g>
-  <text x="200" y="112" font-family="DejaVu Sans" font-weight="bold" font-size="58" fill="#e6edf5">ROBITA<tspan fill="#22d3ee">-LAB</tspan></text>
-  <text x="202" y="150" font-family="DejaVu Sans" font-size="22" fill="#8aa0b8">laboratorio de robótica · UDIT</text>
+  <text x="200" y="108" font-family="DejaVu Sans" font-weight="bold" font-size="52" fill="#f4f4f4">ROBITA</text>
+  <rect x="428" y="60" width="132" height="60" rx="13" fill="#22d3ee"/>
+  <text x="494" y="108" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="46" fill="#121212">LAB</text>
+  <text x="202" y="152" font-family="DejaVu Sans" font-weight="bold" font-size="15" letter-spacing="2.6" fill="#8aa0b8">LABORATORIO DE ROBÓTICA · UDIT</text>
 </svg>

@@ -108,7 +108,7 @@ sed -e "s/@NOMBRE@/$DISTRO_NAME/g" -e "s/@VERSION@/$DISTRO_VERSION/g" \
   "$RAIZ/build/grub-live.cfg" > "$IMAGEN/boot/grub/grub.cfg"
 if [ "$VARIANT" = robot ]; then
   # La variante robot arranca por defecto sin escritorio
-  sed -i 's/^set default=.*/set default=2/' "$IMAGEN/boot/grub/grub.cfg"
+  sed -i 's/^set default=.*/set default=robot/' "$IMAGEN/boot/grub/grub.cfg"
 fi
 # El GRUB firmado de Ubuntu lee también EFI/ubuntu/grub.cfg en algunos firmwares
 mkdir -p "$IMAGEN/EFI/ubuntu"

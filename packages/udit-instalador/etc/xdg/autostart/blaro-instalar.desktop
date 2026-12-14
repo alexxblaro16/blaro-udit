@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Instalador de Blaro-UDIT (arranque automático)
+Comment=Abre el instalador al entrar en la sesión en vivo si se eligió «Instalar» en el menú de arranque
+Exec=sh -c 'grep -qw blaro.instalar /proc/cmdline && exec blaro-instalar'
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

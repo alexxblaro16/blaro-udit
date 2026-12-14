@@ -11,8 +11,8 @@
 
 1. Enchufa el USB y arranca el mini PC pulsando la tecla del menú de arranque (en la mayoría de mini PC es **F7, F11 o F12**; si no, entra en la BIOS con **Supr** o **F2** y pon el USB el primero).
    Secure Boot puede quedarse activado: la ISO usa el cargador firmado.
-2. En el menú con los logos de UDIT y ROBITA-LAB, elige **«Probar Blaro-UDIT»**.
-3. En el escritorio, doble clic en **«Instalar Blaro-UDIT»** (o ejecuta `blaro-instalar`).
+2. En el menú con los logos de UDIT y ROBITA-LAB, deja la primera opción, **«Instalar Blaro-UDIT»** (se elige sola a los 10 s).
+3. Al cargar el escritorio, el instalador se abre solo. Si eliges «Probar Blaro-UDIT», ábrelo cuando quieras con el icono **«Instalar Blaro-UDIT»** del escritorio (o con `blaro-instalar`).
 4. El instalador pregunta: idioma (español), zona horaria (Madrid), teclado (español), disco (recomendado: «Borrar disco»; se puede cifrar), y el usuario y la contraseña.
 5. Al terminar, marca «Reiniciar ahora» y **quita el USB** cuando lo pida.
 6. El mini PC arranca solo desde el disco: menú de GRUB con los logos, carga con Plymouth e inicio de sesión.

@@ -18,6 +18,10 @@ Plan de versiones hasta la 1.0 (una por fase del proyecto):
 ### Cambiado
 - El logo de UDIT pasa a ser el **oficial** (`artwork/src/udit-oficial.png`, en blanco, envuelto en `udit.svg`) en el menú de GRUB, la animación de Plymouth, el fondo del escritorio e inicio de sesión y la portada de los PDF. Se elimina el rótulo provisional `udit-provisional.svg`.
 - Plymouth centra en altura el logo de UDIT (apaisado) con el de ROBITA-LAB.
+- Logo de ROBITA-LAB rehecho: cabeza de robot maciza con visor, ojos LED y sombra dura, «ROBITA» en blanco y «LAB» en una placa cian.
+
+### Añadido
+- **Meter el USB e instalar:** la primera opción del menú de arranque, la que se elige sola, es «Instalar Blaro-UDIT». Arranca la sesión en vivo y abre el instalador por sí mismo (parámetro `blaro.instalar` + `/etc/xdg/autostart/blaro-instalar.desktop`). «Probar» sigue disponible. La variante robot arranca por defecto en «Modo robot» (ahora por su identificador, no por su posición).
 
 ## [1.0.0] - 2026-12-14
 
