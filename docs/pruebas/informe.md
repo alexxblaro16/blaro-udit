@@ -42,13 +42,13 @@ Diferencias que no se pueden igualar y que se tienen en cuenta al leer los resul
 
 ## 5. Resultados
 
-Medidas del 12/12/2026 (versión 0.2.0 en preparación). Datos completos en `docs/pruebas/v0.2.0/`.
+Los apartados 5.2 y 5.3 son la primera medida (12/12, sin ventana) y se conservan como historia; las cifras vigentes son las de 5.4 y 5.5. Datos completos en `docs/pruebas/v0.2.0/`.
 
 ### 5.1 Por qué el segundo arranque
 
 El primer arranque de las dos hace trabajo que no se repite: Kali, recién importada, ejecutó `ldconfig` durante 40 s (76,3 s en total); Blaro-UDIT acababa de instalarse. Por eso se comparan los segundos arranques; los primeros quedan en los ficheros de serie.
 
-### 5.2 Blaro-UDIT (perfil Aula) frente a Kali
+### 5.2 Versión 0.1.0 (12/12): perfil Aula frente a Kali, sin ventana (histórico)
 
 | Métrica | Blaro-UDIT | Kali 2026.3 | Objetivo del enunciado (Aula) |
 |---|---|---|---|
@@ -88,11 +88,45 @@ Qué ha bajado el arranque de 51 s a unos 7 s:
 3. NetworkManager gestiona el cable (antes lo dejaba «unmanaged» y el robot no tenía IP).
 4. Medir con la VM en ventana: parte de la mejora es del método, no del sistema. **Kali se midió (28,1 s) sin ventana**; para comparar en igualdad hay que volver a medirla así.
 
+### 5.5 Versiones 0.3 y 0.4 (14/12) y Kali medida igual
+
+Misma VM y mismo método (`-Ventana`, tres arranques seguidos). **Kali se ha vuelto a medir con la
+VM en ventana**: los 28,1 s del 12/12 eran, como los 42-51 s de Blaro-UDIT de entonces, efecto de
+medir sin ventana. Kali sigue en BIOS (es la máquina oficial) y Blaro-UDIT en UEFI.
+
+| Métrica | Aula 0.4.1 | Robot 0.4.0 | Kali 2026.3 | Objetivo Aula / Robot |
+|---|---|---|---|---|
+| Arranque (3 medidas) | 6,0 · 7,1 · 6,7 s | 5,0 s* | 7,6 · 6,6 · 8,8 s | < 45 s ✔ / < 30 s ✔ |
+| RAM en reposo | 305-337 MB | 214 MB* | 486-507 MB | < 900 MB ✔ / < 400 MB ✔ |
+| Disco usado | 7,0 GB | 5,1 GB | 16,4 GB | < 12 GB ✔ / < 6 GB ✔ |
+| Paquetes | 1.371 | 1.040 | 2.915 | |
+| Tamaño de la ISO | 1,94 GB | 1,51 GB | (sin ISO propia) | < 4 GB ✔ |
+| Instalación | 2 min 20 s | 2 min | (máquina ya instalada) | |
+| ROS 2 talker/listener desde que se enciende | (incluido) | 135 s (v0.3.0) | no incluido | < 5 min ✔ |
+| DNS y repositorio APT | ✔ | ✔ (`apt upgrade` 0.4.0 → 0.4.1) | ✔ | |
+
+\* Medida de `blaro-pruebas` tras instalar (primer arranque desde el disco).
+
+Además, en estas versiones:
+
+- **Perfil Robot (0.3.0):** `blaro-robot-check --serie` 14 bien y 0 fallos, con un Arduino simulado por el segundo puerto serie de la VM (`tools/arduino-falso.py`); el sketch de prueba compila con el `arduino-cli` de la ISO.
+- **Repositorio APT (0.4.x):** firmado y publicado; desde el robot se instala Redes, Seguridad y Aula se resuelven sin errores y la 0.4.1 llega con `apt upgrade`.
+- **Fallo encontrado:** hasta la 0.4.0 ningún equipo instalado resolvía nombres (faltaba `systemd-resolved`). No lo detectó ninguna medida de arranque, RAM o disco: solo salió al probar el repositorio. Añadirlo no cambia el arranque (aula 0.2.0: 5,8-7,3 s; 0.4.1: 6,0-7,1 s).
+
+Detalle en `v0.3.0/resultados.md`, `v0.4.0/resultados.md` y `v0.4.0/series/`.
+
 ## 6. Conclusiones
 
-- **Versión 0.2.0:** Blaro-UDIT cumple **todos** los objetivos medibles del enunciado en las dos variantes (arranque, RAM, disco, ISO, ROS 2), medidos en la VM de referencia.
-- Frente a Kali usa **menos de la mitad de disco** y la mitad de paquetes, con RAM parecida, llevando ROS 2 y su escritorio.
-- Pendiente: repetir la medida de Kali con la VM en ventana, y medir en el mini PC real (disco NVMe, sin virtualización).
+- Blaro-UDIT **cumple todos los objetivos medibles del enunciado** en las dos variantes (arranque, RAM, disco, ISO, ROS 2 en menos de 5 min), medidos en la VM de referencia.
+- **Frente a Kali, medidas en igualdad:** arranque a la par (6-7 s frente a 6,6-8,8 s), unos **170 MB menos de RAM** con el escritorio cargado, **menos de la mitad de disco** (7,0 frente a 16,4 GB) y menos de la mitad de paquetes, llevando ROS 2, el perfil Robot y su propia identidad. Kali trae cientos de herramientas de seguridad; Blaro-UDIT las ofrece en el perfil Seguridad, instalable desde su repositorio.
+- Lo que la VM no puede demostrar y queda para el hardware real: Arduino por USB, mini PC (NVMe, sin virtualización) y pincho USB real con Ventoy.
+
+<details><summary>Conclusiones de la versión 0.2.0 (13/12)</summary>
+
+- Blaro-UDIT cumple todos los objetivos medibles en las dos variantes.
+- Frente a Kali usa menos de la mitad de disco y la mitad de paquetes. Pendiente entonces: medir Kali con la VM en ventana (hecho el 14/12, apartado 5.5).
+
+</details>
 
 <details><summary>Conclusiones de la versión 0.1.0 (12/12)</summary>
 

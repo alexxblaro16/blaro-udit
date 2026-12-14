@@ -11,6 +11,7 @@ Lista y gestión: `blaro-perfil` · Chuleta: `blaro-ayuda` · Guías en el menú
 | Espacio de trabajo | `mkdir -p ~/ros2_ws/src && cd ~/ros2_ws && colcon build` |
 | Dependencias de un paquete | `rosdep update && rosdep install --from-paths src -y --ignore-src` |
 | Arduinos conectados | `arduino-cli board list` · `ls /dev/arduino/` |
+| Probar un puerto concreto | `blaro-robot-check --serie --puerto /dev/ttyS1` (por ejemplo, el Arduino simulado de `tools/probar-robot.ps1` en una VM) |
 | Subir un programa | `arduino-cli compile --fqbn arduino:avr:uno CARPETA && arduino-cli upload -p /dev/ttyACM0 --fqbn arduino:avr:uno CARPETA` |
 | Voz e IA | `sudo blaro-ia instalar` · `blaro-ia decir "hola"` · `blaro-ia escuchar 5` · `blaro-ia preguntar "..."` |
 

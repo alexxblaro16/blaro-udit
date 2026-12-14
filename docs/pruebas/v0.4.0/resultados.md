@@ -16,6 +16,14 @@ Ed25519 `D339 3800 FAAD 71C3 397D 6846 C3E0 0A8D 0487 A356`. Sistema de prueba: 
 
 Seguridad y Aula se comprobaron con simulación (`-s`) porque bajan varios GB; Redes se instaló de verdad.
 
+## También en esta versión (fase 5, lo que se puede hacer sin hardware)
+
+| Prueba | Resultado |
+|---|---|
+| Robot instalado en **BIOS** (hasta ahora solo UEFI) | Instalación en 2 min 10 s, `blaro-pruebas` 12/12, arranque 7,0 s |
+| Aula 0.4.1 en UEFI, tres arranques | 6,0 · 7,1 · 6,7 s; RAM 305-337 MB; disco 7,0 GB; resuelve nombres |
+| Kali 2026.3 en la misma VM, en ventana | 7,6 · 6,6 · 8,8 s; RAM 486-507 MB; disco 16,4 GB |
+
 ## Fallos encontrados
 
 1. **Ningún equipo instalado resolvía nombres** (aula y robot, también en la 0.2.0 y la 0.3.0).

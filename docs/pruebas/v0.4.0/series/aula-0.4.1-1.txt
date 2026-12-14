@@ -1,0 +1,84 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H===== BLARO-PRUEBAS 2026-12-14T13:48:04+01:00 =====
+PRETTY_NAME="Blaro-UDIT 0.4.1"
+----- systemd-analyze
+Startup finished in 3.899s (kernel) + 2.103s (userspace) = 6.003s 
+graphical.target reached after 2.069s in userspace.
+939ms NetworkManager.service
+468ms dev-sda2.device
+364ms udisks2.service
+197ms grub-common.service
+196ms lightdm.service
+183ms plymouth-quit-wait.service
+176ms keyboard-setup.service
+143ms e2scrub_reap.service
+127ms user@104.service
+124ms systemd-udev-trigger.service
+100ms wpa_supplicant.service
+ 99ms grub-initrd-fallback.service
+ 95ms systemd-random-seed.service
+ 94ms dev-hugepages.mount
+ 94ms dev-mqueue.mount
+ 87ms sys-kernel-debug.mount
+ 85ms sys-kernel-tracing.mount
+ 84ms user@1000.service
+ 84ms systemd-user-sessions.service
+ 84ms polkit.service
+ 82ms systemd-sysctl.service
+ 80ms systemd-logind.service
+ 80ms sys-fs-fuse-connections.mount
+ 78ms systemd-journald.service
+ 76ms systemd-journal-flush.service
+----- systemd-analyze critical-chain
+The time when unit became active or started is printed after the "@" character.
+The time the unit took to start is printed after the "+" character.
+
+graphical.target @2.069s
+└─multi-user.target @2.069s
+  └─NetworkManager.service @1.130s +939ms
+    └─dbus.service @1.043s +55ms
+      └─basic.target @1.039s
+        └─sockets.target @1.039s
+          └─uuidd.socket @1.039s
+            └─sysinit.target @1.027s
+              └─systemd-resolved.service @965ms +61ms
+                └─systemd-tmpfiles-setup.service @916ms +40ms
+                  └─local-fs.target @878ms
+                    └─boot-efi.mount @849ms +28ms
+                      └─systemd-fsck@dev-disk-by\x2duuid-352D\x2dD298.service @771ms +65ms
+                        └─dev-disk-by\x2duuid-352D\x2dD298.device @763ms
+----- servicios con fallos
+----- metricas
+Sistema: Blaro-UDIT 0.4.1 · etiqueta: robot-prueba
+
+RAM en reposo:         337 MB
+
+Disco usado (/):       6968 MB
+
+Arranque:              6,0 s
+
+Núcleo:               7.0.0-44-generic
+
+Paquetes:              1371
+
+Arranque por defecto:  graphical.target
+
+ROS 2:                 jazzy 
+    939ms NetworkManager.service
+    468ms dev-sda2.device
+    364ms udisks2.service
+    197ms grub-common.service
+    196ms lightdm.service
+    183ms plymouth-quit-wait.service
+    176ms keyboard-setup.service
+    143ms e2scrub_reap.service
+Guardado en /tmp/metricas.csv
+----- memoria
+               total       usado       libre  compartido   búf/caché  disponible
+Mem:            3892         335        3224           8         410        3557
+Inter:          2047           0        2047
+----- disco
+S.ficheros     Tamaño Usados  Disp Uso% Montado en
+/dev/sda2         39G   6,9G   30G  19% /
+===== FIN BLARO-PRUEBAS =====
+
+FIN BLARO-PRUEBAS

@@ -13,6 +13,14 @@ Plan de versiones hasta la 1.0 (una por fase del proyecto):
 | 0.5.0 | 5. USB y mini PC | Persistencia con Ventoy e instalación en disco |
 | 1.0.0 | 6. Entrega | Métricas frente a Kali, manual y demostración |
 
+## [Sin publicar]
+
+### Comprobado
+
+- Robot instalado en BIOS: 12/12, arranque 7,0 s.
+- Aula 0.4.1: arranque 6,0-7,1 s y RAM 305-337 MB (el arreglo del DNS no cuesta nada).
+- Kali medida en igualdad (VM en ventana): 6,6-8,8 s y 486-507 MB. El informe frente a Kali se ha actualizado (apartado 5.5).
+
 ## [0.4.1] - 2026-12-14
 
 > Versión publicada para la prueba de actualización de la fase 4: un equipo con la 0.4.0 la recibe

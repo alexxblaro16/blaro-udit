@@ -1,0 +1,27 @@
+metricas.sh
+Sistema: Kali GNU/Linux Rolling · etiqueta: kali
+
+RAM en reposo:         507 MB
+
+Disco usado (/):       16438 MB
+
+Arranque:              7.6 s
+
+Núcleo:               7.1.5+kali-amd64
+
+Paquetes:              2915
+
+Arranque por defecto:  graphical.target
+
+ROS 2:                 no
+    1.577s dev-sda1.device
+    1.016s systemd-udevd.service
+     941ms networking.service
+     884ms systemd-binfmt.service
+     803ms systemd-userdbd.service
+     489ms virtualbox-guest-utils.service
+     474ms accounts-daemon.service
+     441ms apt-daily.service
+Guardado en /tmp/m.csv
+
+FIN BLARO-PRUEBAS

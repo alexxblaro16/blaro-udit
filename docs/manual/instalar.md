@@ -27,6 +27,8 @@ blaro-perfil instalar seguridad # si hace falta el perfil de seguridad
 blaro-perfil modo robot         # que arranque sin escritorio (menos memoria)
 ```
 
+`blaro-pruebas` comprueba también que el equipo resuelve nombres (sección «dns»): sin eso no funcionan `apt update` ni el repositorio de Blaro-UDIT.
+
 El usuario creado ya está en los grupos `dialout` (Arduinos), `audio`, `video` y `wireshark`.
 
 ## Manejar el robot en remoto
